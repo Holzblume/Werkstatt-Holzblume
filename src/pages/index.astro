@@ -79,7 +79,7 @@ main,header,footer,.preview{position:relative; z-index:1}
 /* Kopf */
 nav.top{display:flex; justify-content:space-between; align-items:center; gap:16px; padding-block:22px}
 .brand{display:flex; align-items:center; gap:12px; text-decoration:none; font-family:var(--display); font-weight:600; font-size:1.3rem}
-.brand svg{width:40px; height:40px; flex:none; filter:drop-shadow(0 0 10px color-mix(in srgb, var(--glow) 70%, transparent))}
+.brand svg{width:40px; height:40px; flex:none; filter:drop-shadow(0 0 8px rgba(255,95,162,.5))}
 .links{display:flex; gap:22px; font-size:.95rem; color:var(--muted)}
 .links a{text-decoration:none}
 .links a:hover{color:var(--fg)}
@@ -385,7 +385,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   <div class="wrap">
     <nav class="top">
       <a class="brand" href="#start">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 31C9 17 17 8 32 7c-1 15-9 24-23 24z" fill="var(--glow)"/><path d="M9 31 27 12" stroke="#2a1a10" stroke-width="1.8" fill="none"/><path d="M15 25l-2-6M19 21l-1-6M22 17l4 1M18 22l5 1" stroke="#2a1a10" stroke-width="1.1" fill="none"/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 69Q51 82 48 93" stroke="#e85d97" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M50 70C45 60 26 46 14 35C18 19 33 11 46 13L50 22L54 13C67 11 82 19 86 35C74 46 55 60 50 70Z" fill="#ff6fa8"/></svg>
         Werkstatt Holzblume
       </a>
       <a class="btn btn-wa btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich möchte gern etwas bestellen.">WhatsApp</a>
@@ -761,49 +761,19 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   /* Emblem: Blüte aus Holzscheiben, Blütenblätter leuchten in der Saisonfarbe */
   var fc = document.getElementById("flower"), fx = fc.getContext("2d"), FW = 0;
   function sizeFlower(){ var r = fc.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); FW = r.width; fc.width = FW*dpr; fc.height = FW*dpr; fx.setTransform(dpr,0,0,dpr,0,0); }
-  /* Emblem: modernes Ginkgoblatt in Pink, schwingt sanft, Adern leuchten */
+  /* Emblem: schlichtes Ginkgoblatt in Pink, eine ruhige Form, schwingt kaum merklich */
+  var LEAF = new Path2D("M50 70C45 60 26 46 14 35C18 19 33 11 46 13L50 22L54 13C67 11 82 19 86 35C74 46 55 60 50 70Z");
   function drawFlower(t){
     var s = FW; if (!s) { if (!reduce) requestAnimationFrame(drawFlower); return; }
     fx.clearRect(0,0,s,s);
-    var R = s*.46, bx = s/2, by = s*.7;
-    var sway = reduce ? 0 : Math.sin(t/2200)*.06, breath = reduce ? 1 : 1 + Math.sin(t/1700)*.012;
+    var k = s/100, sway = reduce ? 0 : Math.sin(t/2600)*.035;
     fx.save();
-    fx.translate(bx, s*.95); fx.rotate(sway); fx.scale(breath, breath); fx.translate(-bx, -s*.95);
-    /* Stiel */
-    fx.strokeStyle = "#c2507f"; fx.lineWidth = s*.012; fx.lineCap = "round";
-    fx.beginPath(); fx.moveTo(bx, by); fx.quadraticCurveTo(bx + s*.02, by + s*.15, bx - s*.03, s*.93); fx.stroke();
-    /* Blattrand: Facher mit Kerbe oben */
-    function edge(ang, notch){
-      var r = R*(1 + .012*Math.sin(ang*14));
-      if (notch) r *= .62;
-      return [bx + Math.cos(ang)*r, by + Math.sin(ang)*r];
-    }
-    var a0 = -Math.PI*.86, a1 = -Math.PI*.14, mid = -Math.PI/2, gap = .07;
-    var pts = [];
-    for (var k = 0; k <= 40; k++) pts.push(edge(a0 + (mid - gap - a0)*k/40));
-    pts.push([bx, by - R*.6]);
-    for (var k2 = 0; k2 <= 40; k2++) pts.push(edge(mid + gap + (a1 - mid - gap)*k2/40));
-    fx.beginPath(); fx.moveTo(bx, by);
-    fx.quadraticCurveTo(bx - R*.28, by - R*.05, pts[0][0], pts[0][1]);
-    pts.forEach(function(q){ fx.lineTo(q[0], q[1]); });
-    fx.quadraticCurveTo(bx + R*.28, by - R*.05, bx, by);
-    fx.closePath();
-    var g = fx.createRadialGradient(bx, by, R*.05, bx, by - R*.2, R*1.05);
-    g.addColorStop(0, "#ffd3e6"); g.addColorStop(.45, "#ff7fb6"); g.addColorStop(1, "#e0337a");
-    fx.shadowColor = "#ff5fa2"; fx.shadowBlur = s*.09;
-    fx.fillStyle = g; fx.fill();
-    fx.shadowBlur = 0;
-    /* Adern: gabelige Linien, leuchten wellenformig */
-    fx.save(); fx.clip();
-    for (var v = 0; v < 34; v++){
-      var ang = a0 + (a1 - a0)*v/33, e = edge(ang, Math.abs(ang - mid) < gap*1.6);
-      var pulse = reduce ? .35 : .22 + .25*Math.max(0, Math.sin(t/900 - v*.35));
-      fx.strokeStyle = "rgba(255,240,248," + pulse.toFixed(2) + ")"; fx.lineWidth = s*.0028;
-      fx.beginPath(); fx.moveTo(bx, by); fx.quadraticCurveTo(bx + (e[0]-bx)*.35, by + (e[1]-by)*.55, e[0], e[1]); fx.stroke();
-    }
-    fx.restore();
-    /* feine helle Kante */
-    fx.strokeStyle = "rgba(255,220,236,.55)"; fx.lineWidth = s*.004; fx.stroke();
+    fx.translate(50*k, 92*k); fx.rotate(sway); fx.translate(-50*k, -92*k);
+    fx.translate(11*k, 10*k); fx.scale(k*.78, k*.78);
+    fx.strokeStyle = "#e85d97"; fx.lineWidth = 2.2; fx.lineCap = "round";
+    fx.beginPath(); fx.moveTo(50, 69); fx.quadraticCurveTo(51, 82, 48, 93); fx.stroke();
+    fx.shadowColor = "rgba(255,95,162,.6)"; fx.shadowBlur = 9*k;
+    fx.fillStyle = "#ff6fa8"; fx.fill(LEAF);
     fx.restore();
     if (!reduce) requestAnimationFrame(drawFlower);
   }
