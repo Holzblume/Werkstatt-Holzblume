@@ -385,7 +385,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   <div class="wrap">
     <nav class="top">
       <a class="brand" href="#start">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 69Q51 82 48 93" stroke="#e85d97" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M50 70C45 60 26 46 14 35C18 19 33 11 46 13L50 22L54 13C67 11 82 19 86 35C74 46 55 60 50 70Z" fill="#ff6fa8"/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 69Q51 82 48 93" stroke="#e85d97" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M50 70C45 60 26 46 14 35Q12 27 18 24Q19 16 27 16Q30 9 38 12Q43 8 46 13L50 22L54 13Q57 8 62 12Q70 9 73 16Q81 16 82 24Q88 27 86 35C74 46 55 60 50 70Z" fill="#ff6fa8"/></svg>
         Werkstatt Holzblume
       </a>
       <a class="btn btn-wa btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich möchte gern etwas bestellen.">WhatsApp</a>
@@ -762,7 +762,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   var fc = document.getElementById("flower"), fx = fc.getContext("2d"), FW = 0;
   function sizeFlower(){ var r = fc.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); FW = r.width; fc.width = FW*dpr; fc.height = FW*dpr; fx.setTransform(dpr,0,0,dpr,0,0); }
   /* Emblem: schlichtes Ginkgoblatt in Pink, eine ruhige Form, schwingt kaum merklich */
-  var LEAF = new Path2D("M50 70C45 60 26 46 14 35C18 19 33 11 46 13L50 22L54 13C67 11 82 19 86 35C74 46 55 60 50 70Z");
+  var LEAF = new Path2D("M50 70C45 60 26 46 14 35Q12 27 18 24Q19 16 27 16Q30 9 38 12Q43 8 46 13L50 22L54 13Q57 8 62 12Q70 9 73 16Q81 16 82 24Q88 27 86 35C74 46 55 60 50 70Z");
   function drawFlower(t){
     var s = FW; if (!s) { if (!reduce) requestAnimationFrame(drawFlower); return; }
     fx.clearRect(0,0,s,s);
