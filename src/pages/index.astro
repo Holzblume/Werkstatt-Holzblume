@@ -97,7 +97,7 @@ nav.top{display:flex; justify-content:space-between; align-items:center; gap:16p
 .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:30px}
 .emblem{position:relative; aspect-ratio:1; max-width:100%; width:min(460px,100%); justify-self:center}
 .emblem canvas{position:absolute; inset:0; width:100%; height:100%}
-.emblem .halo{position:absolute; inset:18%; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--glow) 70%, transparent) 0%, color-mix(in srgb, var(--glow-2) 35%, transparent) 45%, transparent 70%); filter:blur(30px); opacity:calc(var(--glow-strength) + .25); animation:breathe 6s ease-in-out infinite}
+.emblem .halo{position:absolute; inset:18%; border-radius:50%; background:radial-gradient(circle, rgba(255,95,162,.6) 0%, rgba(224,51,122,.28) 45%, transparent 70%); filter:blur(30px); opacity:calc(var(--glow-strength) + .25); animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.08); opacity:calc(var(--glow-strength) + .4)}}
 @media (prefers-reduced-motion: reduce){.emblem .halo{animation:none}}
 
@@ -761,40 +761,50 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   /* Emblem: Blüte aus Holzscheiben, Blütenblätter leuchten in der Saisonfarbe */
   var fc = document.getElementById("flower"), fx = fc.getContext("2d"), FW = 0;
   function sizeFlower(){ var r = fc.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); FW = r.width; fc.width = FW*dpr; fc.height = FW*dpr; fx.setTransform(dpr,0,0,dpr,0,0); }
+  /* Emblem: modernes Ginkgoblatt in Pink, schwingt sanft, Adern leuchten */
   function drawFlower(t){
-    var s = FW, cx = s/2, cy = s/2, R = s*.36;
-    var glow = cssVar("--glow"), glow2 = cssVar("--glow-2"), wa = "#e6c595", wb = "#a8703f";
+    var s = FW; if (!s) { if (!reduce) requestAnimationFrame(drawFlower); return; }
     fx.clearRect(0,0,s,s);
-    var rot = reduce ? 0 : t/26000;
-    for (var i = 0; i < 6; i++){
-      var ang = rot + i*Math.PI/3;
-      var bob = reduce ? 0 : Math.sin(t/1600 + i)*s*.006;
-      fx.save(); fx.translate(cx, cy); fx.rotate(ang);
-      fx.shadowColor = glow; fx.shadowBlur = s*.08;
-      var g = fx.createLinearGradient(0, 0, 0, -R);
-      g.addColorStop(0, wb); g.addColorStop(1, wa);
-      fx.fillStyle = g;
-      fx.beginPath(); fx.moveTo(0, -s*.04);
-      fx.bezierCurveTo(R*.55, -R*.3 - bob, R*.45, -R*.95, 0, -R - bob);
-      fx.bezierCurveTo(-R*.45, -R*.95, -R*.55, -R*.3 - bob, 0, -s*.04);
-      fx.fill();
-      fx.shadowBlur = 0;
-      fx.strokeStyle = "rgba(70,35,10,.35)"; fx.lineWidth = 1;
-      for (var k = 1; k < 5; k++){ fx.beginPath(); fx.ellipse(0, -R*.55, R*.08*k, R*.11*k, 0, 0, Math.PI*2); fx.stroke(); }
-      fx.strokeStyle = glow; fx.globalAlpha = .55; fx.lineWidth = 1.5;
-      fx.beginPath(); fx.moveTo(0, -s*.05); fx.lineTo(0, -R*.88 - bob); fx.stroke();
-      fx.globalAlpha = 1;
-      fx.restore();
+    var R = s*.46, bx = s/2, by = s*.7;
+    var sway = reduce ? 0 : Math.sin(t/2200)*.06, breath = reduce ? 1 : 1 + Math.sin(t/1700)*.012;
+    fx.save();
+    fx.translate(bx, s*.95); fx.rotate(sway); fx.scale(breath, breath); fx.translate(-bx, -s*.95);
+    /* Stiel */
+    fx.strokeStyle = "#c2507f"; fx.lineWidth = s*.012; fx.lineCap = "round";
+    fx.beginPath(); fx.moveTo(bx, by); fx.quadraticCurveTo(bx + s*.02, by + s*.15, bx - s*.03, s*.93); fx.stroke();
+    /* Blattrand: Facher mit Kerbe oben */
+    function edge(ang, notch){
+      var r = R*(1 + .012*Math.sin(ang*14));
+      if (notch) r *= .62;
+      return [bx + Math.cos(ang)*r, by + Math.sin(ang)*r];
     }
-    var cg = fx.createRadialGradient(cx, cy, 0, cx, cy, s*.1);
-    cg.addColorStop(0, "#fff6d8"); cg.addColorStop(.45, glow); cg.addColorStop(1, glow2);
-    fx.shadowColor = glow; fx.shadowBlur = s*.12;
-    fx.fillStyle = cg; fx.beginPath(); fx.arc(cx, cy, s*.085, 0, Math.PI*2); fx.fill();
+    var a0 = -Math.PI*.86, a1 = -Math.PI*.14, mid = -Math.PI/2, gap = .07;
+    var pts = [];
+    for (var k = 0; k <= 40; k++) pts.push(edge(a0 + (mid - gap - a0)*k/40));
+    pts.push([bx, by - R*.6]);
+    for (var k2 = 0; k2 <= 40; k2++) pts.push(edge(mid + gap + (a1 - mid - gap)*k2/40));
+    fx.beginPath(); fx.moveTo(bx, by);
+    fx.quadraticCurveTo(bx - R*.28, by - R*.05, pts[0][0], pts[0][1]);
+    pts.forEach(function(q){ fx.lineTo(q[0], q[1]); });
+    fx.quadraticCurveTo(bx + R*.28, by - R*.05, bx, by);
+    fx.closePath();
+    var g = fx.createRadialGradient(bx, by, R*.05, bx, by - R*.2, R*1.05);
+    g.addColorStop(0, "#ffd3e6"); g.addColorStop(.45, "#ff7fb6"); g.addColorStop(1, "#e0337a");
+    fx.shadowColor = "#ff5fa2"; fx.shadowBlur = s*.09;
+    fx.fillStyle = g; fx.fill();
     fx.shadowBlur = 0;
-    for (var p = 0; p < 14; p++){
-      var pa = p*2.4 + rot*3, pr = s*.035*Math.sqrt(p/14)*2;
-      fx.fillStyle = "rgba(90,50,20,.55)"; fx.beginPath(); fx.arc(cx + Math.cos(pa)*pr, cy + Math.sin(pa)*pr, s*.006, 0, Math.PI*2); fx.fill();
+    /* Adern: gabelige Linien, leuchten wellenformig */
+    fx.save(); fx.clip();
+    for (var v = 0; v < 34; v++){
+      var ang = a0 + (a1 - a0)*v/33, e = edge(ang, Math.abs(ang - mid) < gap*1.6);
+      var pulse = reduce ? .35 : .22 + .25*Math.max(0, Math.sin(t/900 - v*.35));
+      fx.strokeStyle = "rgba(255,240,248," + pulse.toFixed(2) + ")"; fx.lineWidth = s*.0028;
+      fx.beginPath(); fx.moveTo(bx, by); fx.quadraticCurveTo(bx + (e[0]-bx)*.35, by + (e[1]-by)*.55, e[0], e[1]); fx.stroke();
     }
+    fx.restore();
+    /* feine helle Kante */
+    fx.strokeStyle = "rgba(255,220,236,.55)"; fx.lineWidth = s*.004; fx.stroke();
+    fx.restore();
     if (!reduce) requestAnimationFrame(drawFlower);
   }
   sizeFlower(); requestAnimationFrame(drawFlower);
