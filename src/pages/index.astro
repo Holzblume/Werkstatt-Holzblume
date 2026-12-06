@@ -1,0 +1,1027 @@
+---
+// Werkstatt Holzblume – Startseite (eine Seite mit Hash-Navigation: #start, #woche, #stoebern, #anlaesse, #impressum)
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Werkstatt Holzblume · Blumen & Holz aus Mering</title>
+<meta name="description" content="Sträuße, Kränze und gravierte Holzunikate aus Mering. Auf Bestellung per WhatsApp, Abholung in der Kirchstraße 9.">
+<meta name="theme-color" content="#140d09">
+<meta property="og:title" content="Werkstatt Holzblume">
+<meta property="og:description" content="Blumen treffen Holz. Auf Bestellung, von Hand gemacht, Abholung in Mering.">
+<meta property="og:image" content="img/kranz.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Figtree:wght@400;500;600&display=swap">
+<style is:inline>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<style is:inline>
+/* Layout: Abendlicht in der Werkstatt. Dunkles Nussholz als Grund, alles Wichtige leuchtet (Ambilight) in der Farbe der Jahreszeit.
+   Eine 1100px-Spalte; Holz-Flächen tragen Inhalte wie gravierte Schilder; Bilder werfen ihr eigenes Licht auf den Grund. */
+:root{
+  /* Fester Abendlicht-Look: immer dunkel, unabhängig von der Geräte-Einstellung */
+  --bg:#140d09; --bg-2:#1c130d; --fg:#f2e7da; --muted:#bfa992; --line:rgba(255,225,190,.12);
+  --wood-a:#4a2e1c; --wood-b:#341f13; --engrave:#f0cf9a; --panel:rgba(30,20,14,.66);
+  --glow:#e0b44c; --glow-2:#c84a5a; --glow-strength:.6; color-scheme:dark;
+  --display:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --body:"Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#140d09; --bg-2:#1c130d; --fg:#f2e7da; --muted:#bfa992; --line:rgba(255,225,190,.12);
+  --wood-a:#4a2e1c; --wood-b:#341f13; --engrave:#f0cf9a; --panel:rgba(30,20,14,.66); --glow-strength:.6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#140d09; --bg-2:#1c130d; --fg:#f2e7da; --muted:#bfa992; --line:rgba(255,225,190,.12);
+  --wood-a:#4a2e1c; --wood-b:#341f13; --engrave:#f0cf9a; --panel:rgba(30,20,14,.66); --glow-strength:.6; color-scheme:dark}
+:root[data-season="fruehling"]{--glow:#f2a6c0; --glow-2:#9fd17a}
+:root[data-season="sommer"]{--glow:#f6c945; --glow-2:#5fc6d8}
+:root[data-season="herbst"]{--glow:#ea8a3f; --glow-2:#b5452b}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg); color:var(--fg); font-family:var(--body); font-size:16px; line-height:1.6; overflow-x:hidden}
+.wrap{max-width:1100px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); position:relative}
+h1,h2,h3{font-family:var(--display); font-weight:600; line-height:1.08; text-wrap:balance; margin:0; letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,5vw,3.4rem); letter-spacing:-.02em}
+h2 em,h1 em{font-style:italic; font-weight:400; color:var(--glow); text-shadow:0 0 28px color-mix(in srgb, var(--glow) 55%, transparent)}
+h3{font-size:1.25rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow); outline-offset:3px; border-radius:8px}
+.eyebrow{font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:var(--muted)}
+
+/* Holz-Textur (per Script erzeugt) */
+.wood{background-color:var(--wood-b); background-image:var(--wood-tex, linear-gradient(90deg,var(--wood-a),var(--wood-b))); background-size:600px auto}
+
+/* Umgebungslicht, folgt dem Zeiger */
+.ambient{position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(600px 420px at var(--mx,70%) var(--my,20%), color-mix(in srgb, var(--glow) calc(var(--glow-strength)*40%), transparent), transparent 70%),
+    radial-gradient(700px 500px at 8% 85%, color-mix(in srgb, var(--glow-2) calc(var(--glow-strength)*28%), transparent), transparent 70%);
+  transition:background .6s}
+main,header,footer,.preview{position:relative; z-index:1}
+
+/* Vorschau-Leiste */
+.preview{font-size:.85rem; border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter:blur(8px)}
+.preview .wrap{display:flex; gap:8px 16px; flex-wrap:wrap; justify-content:space-between; align-items:center; padding-block:8px}
+.preview span{color:var(--muted)}
+.seasons{display:flex; gap:6px; flex-wrap:wrap}
+.seasons button{font:500 .8rem var(--body); border:1px solid var(--line); background:transparent; color:var(--fg); border-radius:999px; padding:4px 12px; cursor:pointer; display:inline-flex; gap:6px; align-items:center}
+.seasons button i{width:9px; height:9px; border-radius:50%; display:inline-block}
+.seasons button[aria-pressed="true"]{border-color:var(--glow); box-shadow:0 0 14px color-mix(in srgb, var(--glow) 60%, transparent)}
+
+/* Kopf */
+nav.top{display:flex; justify-content:space-between; align-items:center; gap:16px; padding-block:22px}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none; font-family:var(--display); font-weight:600; font-size:1.3rem}
+.brand svg{width:40px; height:40px; flex:none; filter:drop-shadow(0 0 10px color-mix(in srgb, var(--glow) 70%, transparent))}
+.links{display:flex; gap:22px; font-size:.95rem; color:var(--muted)}
+.links a{text-decoration:none}
+.links a:hover{color:var(--fg)}
+.btn{display:inline-flex; align-items:center; gap:8px; font:600 1rem var(--body); text-decoration:none; border-radius:999px; padding:13px 24px; border:0; cursor:pointer; transition:transform .2s, box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-wa{background:#25d366; color:#0b2a17; box-shadow:0 0 0 0 transparent, 0 8px 30px rgba(37,211,102,.35)}
+.btn-wa:hover{box-shadow:0 10px 40px rgba(37,211,102,.55)}
+.btn-ghost{background:transparent; color:var(--fg); border:1px solid var(--line)}
+.btn-sm{padding:9px 16px; font-size:.9rem}
+
+/* Hero */
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:32px; align-items:center; padding-block:28px 70px}
+.hero h1{font-size:clamp(3rem,8.6vw,6.4rem); letter-spacing:-.025em; line-height:1}
+.hero .lead{margin-top:20px; max-width:31em; color:var(--muted); font-size:1.12rem}
+.cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:30px}
+.emblem{position:relative; aspect-ratio:1; max-width:100%; width:min(460px,100%); justify-self:center}
+.emblem canvas{position:absolute; inset:0; width:100%; height:100%}
+.emblem .halo{position:absolute; inset:18%; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--glow) 70%, transparent) 0%, color-mix(in srgb, var(--glow-2) 35%, transparent) 45%, transparent 70%); filter:blur(30px); opacity:calc(var(--glow-strength) + .25); animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08); opacity:calc(var(--glow-strength) + .4)}}
+@media (prefers-reduced-motion: reduce){.emblem .halo{animation:none}}
+
+/* Holzschild Abholung */
+.sign{border-radius:var(--r); padding:22px 24px; position:relative; box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 18px 50px rgba(0,0,0,.25), 0 0 60px color-mix(in srgb, var(--glow) calc(var(--glow-strength)*35%), transparent)}
+.sign *{color:var(--engrave); text-shadow:0 1px 0 rgba(255,255,255,.12), 0 -1px 0 rgba(0,0,0,.35)}
+.sign .eyebrow{color:var(--engrave); opacity:.8}
+.sign dl{margin:10px 0 0; display:grid; grid-template-columns:auto 1fr; gap:6px 16px; font-variant-numeric:tabular-nums}
+.sign dt{opacity:.75}
+.sign dd{margin:0; font-weight:600}
+.sign .note{margin-top:12px; font-size:.88rem; opacity:.85}
+.pickup-strip{margin-top:-28px}
+.pickup-row{display:grid; grid-template-columns:1.2fr 1fr; gap:20px; align-items:stretch}
+.silke-mini{border:1px solid var(--line); border-radius:var(--r); padding:22px 24px; background:var(--panel); backdrop-filter:blur(6px); display:flex; flex-direction:column; justify-content:center; gap:6px}
+.silke-mini strong{font-family:var(--display); font-size:1.35rem; font-weight:600}
+.num{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px}
+.num b{font-size:1.25rem; font-variant-numeric:tabular-nums; user-select:all; letter-spacing:.02em}
+.copy{font:600 .82rem var(--body); background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:6px 13px; cursor:pointer}
+
+section{padding-block:80px}
+.sec-head{display:flex; justify-content:space-between; align-items:end; gap:16px; flex-wrap:wrap; margin-bottom:34px}
+.sec-head p{color:var(--muted); max-width:30em}
+
+/* Ambilight-Karten */
+.week{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; max-width:860px}
+/* Produktbühne: Bild bleibt stehen, Texte wechseln mit dem Scrollen */
+.pstage{height:300vh; position:relative}
+.pstick{position:sticky; top:0; height:100vh; height:100svh; display:grid; align-items:center; overflow:hidden}
+.pgrid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; width:100%}
+.pimg{position:relative; aspect-ratio:4/5; max-height:76vh; justify-self:center; width:100%; max-width:560px; isolation:isolate}
+.pimg img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:28px}
+.pmain{transform:scale(calc(1.1 - var(--p,0)*.1)); transition:transform .1s linear; box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.pglow{z-index:-1; filter:blur(60px) saturate(1.8); opacity:calc(var(--glow-strength) + var(--p,0)*.35); transform:scale(1.15)}
+.pcopy{position:relative; min-height:300px}
+.pstep{position:absolute; inset:0 0 auto 0; opacity:0; transform:translateY(30px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); pointer-events:none}
+.pstep.on{opacity:1; transform:none; pointer-events:auto}
+.pstep .tag{font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--glow)}
+.pname{font-size:clamp(3.4rem,9vw,7rem); line-height:.95; letter-spacing:-.03em; margin-top:10px}
+.plead{font-size:1.25rem; color:var(--muted); margin-top:18px; max-width:22em}
+.pfacts{list-style:none; padding:0; margin:16px 0 0; display:flex; flex-direction:column; gap:12px; font-size:clamp(1.3rem,2.6vw,1.9rem); font-family:var(--display); line-height:1.2}
+.pfacts b{font-weight:600; color:var(--glow)}
+.pprice{font-family:var(--display); font-size:clamp(3rem,8vw,5.5rem); line-height:1; margin-top:10px; font-variant-numeric:tabular-nums}
+.pstep .btn{margin-top:26px}
+.pdots{position:absolute; left:0; bottom:-56px; display:flex; gap:8px}
+.pdots i{width:28px; height:4px; border-radius:2px; background:var(--line); transition:background .4s}
+.pdots i.on{background:var(--glow); box-shadow:0 0 10px var(--glow)}
+@media (max-width:860px){
+  .pgrid{grid-template-columns:1fr; gap:22px}
+  .pimg{max-height:48vh; aspect-ratio:4/5; width:auto; height:48vh}
+  .pcopy{min-height:220px}
+  .pname{font-size:clamp(2.8rem,13vw,4rem)}
+  .plead{font-size:1.05rem; margin-top:10px}
+  .pdots{bottom:-30px}
+}
+@media (prefers-reduced-motion: reduce){
+  .pstage{height:auto} .pstick{position:static; height:auto; padding-block:40px}
+  .pcopy{min-height:0} .pstep{position:static; opacity:1; transform:none; margin-bottom:28px; pointer-events:auto} .pdots{display:none}
+}
+.card{position:relative; display:flex; flex-direction:column; gap:14px}
+.ambi{position:relative; aspect-ratio:4/5; max-width:100%; isolation:isolate}
+.ambi .glow{position:absolute; inset:6%; z-index:-1; filter:blur(34px) saturate(1.7); opacity:var(--glow-strength); transform:scale(1.08); transition:opacity .4s, transform .4s}
+.ambi .pic{position:absolute; inset:0; border-radius:var(--r); overflow:hidden; box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+.ambi .pic > *{width:100%; height:100%; display:block; object-fit:cover}
+.ambi .glow{overflow:hidden; border-radius:var(--r)}
+.ambi .glow > *{width:100%; height:100%; display:block; object-fit:cover}
+#familie{overflow-x:clip}
+.card:hover .glow{opacity:calc(var(--glow-strength) + .25); transform:scale(1.16)}
+.card .tag{font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--glow)}
+.card p{color:var(--muted); font-size:.95rem}
+.card .foot{display:flex; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid var(--line); padding-top:12px; margin-top:auto}
+.price{font-family:var(--display); font-size:1.2rem; font-variant-numeric:tabular-nums}
+.small{font-size:.82rem; color:var(--muted); margin-top:18px}
+
+/* Ablauf: Jahresringe */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; list-style:none; padding:0; margin:0; counter-reset:s}
+.steps li{counter-increment:s; display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:start}
+.ring{width:64px; height:64px; border-radius:50%; display:grid; place-items:center; font-family:var(--display); font-size:1.5rem; color:var(--engrave);
+  background:repeating-radial-gradient(circle, var(--wood-a) 0 3px, var(--wood-b) 3px 6px); box-shadow:0 0 24px color-mix(in srgb, var(--glow) calc(var(--glow-strength)*60%), transparent); text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.steps p{color:var(--muted); margin-top:4px}
+
+/* Konfigurator */
+.config{display:grid; grid-template-columns:1fr 1fr; gap:0; border-radius:calc(var(--r) + 6px); overflow:hidden; border:1px solid var(--line)}
+.config form{padding:30px; display:flex; flex-direction:column; gap:22px; min-width:0; background:var(--panel); backdrop-filter:blur(6px)}
+fieldset{border:0; padding:0; margin:0}
+legend{font-weight:600; margin-bottom:10px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chips input{position:absolute; opacity:0; pointer-events:none}
+.chips label{border:1px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer; font-size:.92rem; display:inline-flex; align-items:center; gap:7px; transition:box-shadow .2s}
+.chips input:checked + label{border-color:var(--glow); box-shadow:0 0 18px color-mix(in srgb, var(--glow) 55%, transparent), inset 0 0 0 1px var(--glow)}
+.chips input:focus-visible + label{outline:3px solid var(--glow); outline-offset:2px}
+.dot{width:12px; height:12px; border-radius:50%; display:inline-block}
+.stage{position:relative; padding:30px; display:flex; flex-direction:column; gap:16px; min-width:0; overflow:hidden}
+.stage .bqglow{position:absolute; left:50%; top:34%; width:70%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; filter:blur(40px); opacity:calc(var(--glow-strength) + .2); transition:background .5s}
+.stage svg{position:relative; width:100%; max-width:250px; height:auto; align-self:center}
+.msg{position:relative; font-size:.9rem; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; white-space:pre-wrap}
+
+/* Anlässe */
+.occ{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+.occ div{border:1px solid var(--line); border-radius:var(--r); padding:22px; background:var(--panel); display:flex; flex-direction:column; gap:8px; transition:box-shadow .3s, border-color .3s}
+.occ div:hover{border-color:color-mix(in srgb, var(--glow) 60%, transparent); box-shadow:0 0 40px color-mix(in srgb, var(--glow) calc(var(--glow-strength)*45%), transparent)}
+.occ svg{width:34px; height:34px; color:var(--glow)}
+.occ p{color:var(--muted); font-size:.93rem}
+
+/* Foto-Hero mit Saison-Landschaften */
+.hero{position:relative; color:#f6ede2; isolation:isolate}
+.scene{position:absolute; inset:0; z-index:-1; overflow:hidden}
+.scene img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease; transform:scale(1.06); animation:drift 28s ease-in-out infinite alternate}
+.scene img.on{opacity:1}
+@keyframes drift{to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.scene::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(20,12,8,.82) 0%, rgba(20,12,8,.55) 45%, rgba(20,12,8,.15) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 28%)}
+.spill{position:absolute; left:0; right:0; bottom:-140px; height:260px; z-index:-2; overflow:hidden; pointer-events:none; -webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 40%, #000, transparent); mask-image:radial-gradient(ellipse 60% 50% at 50% 40%, #000, transparent)}
+.spill img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:bottom; filter:blur(60px) saturate(1.8); opacity:0; transition:opacity 1.2s}
+.spill img.on{opacity:var(--glow-strength)}
+.hero .eyebrow{color:rgba(255,240,220,.8)}
+.hero .lead{color:rgba(255,240,220,.85)}
+.hero .links{color:rgba(255,240,220,.8)}
+.hero .links a:hover{color:#fff}
+.hero .btn-ghost{color:#fff; border-color:rgba(255,255,255,.4)}
+.credit{position:absolute; right:max(16px, env(safe-area-inset-right,0px)); bottom:44px; font-size:.75rem; color:rgba(255,240,220,.7)}
+@media (prefers-reduced-motion: reduce){.scene img{animation:none}}
+
+/* Familie in der Werkstatt: Video mit echtem Ambilight */
+.family{display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:center}
+.vidbox{position:relative; width:min(360px,100%); justify-self:center; aspect-ratio:9/16; max-width:100%}
+.vidbox canvas{position:absolute; inset:-14%; width:128%; height:128%; filter:blur(48px) saturate(1.8); opacity:calc(var(--glow-strength) + .25); z-index:0}
+.vidbox video{position:relative; z-index:1; width:100%; height:100%; object-fit:cover; border-radius:22px; display:block; background:#000}
+.vidbox .sound{position:absolute; z-index:2; right:12px; bottom:12px; font:600 .8rem var(--body); background:rgba(0,0,0,.55); color:#fff; border:0; border-radius:999px; padding:7px 13px; cursor:pointer; backdrop-filter:blur(4px)}
+.family .text p{color:var(--muted); margin-top:14px; max-width:32em}
+.family ul{margin:18px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px}
+.family li{display:flex; gap:10px; align-items:baseline}
+.family li::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--glow); box-shadow:0 0 10px var(--glow); flex:none; transform:translateY(-1px)}
+
+/* Hochzeit */
+.wed{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:220px; gap:18px}
+.wed figure{margin:0; position:relative; isolation:isolate}
+.wed figure:nth-child(1){grid-column:span 2; grid-row:span 2}
+.wed figure:nth-child(3){grid-row:span 2}
+.wed .ph{position:absolute; inset:0; border-radius:var(--r); overflow:hidden}
+.wed .ph img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s}
+.wed .gl{position:absolute; inset:8%; z-index:-1; background-size:cover; background-position:center; filter:blur(30px) saturate(1.7); opacity:var(--glow-strength); transition:opacity .4s, inset .4s}
+.wed figure:hover .gl{opacity:calc(var(--glow-strength) + .3); inset:0}
+.wed figure:hover img{transform:scale(1.04)}
+.wed figcaption{position:absolute; left:12px; bottom:12px; font-size:.8rem; font-weight:600; color:#fff; background:rgba(20,12,8,.55); backdrop-filter:blur(4px); padding:5px 11px; border-radius:999px}
+@media (max-width:860px){ .wed{grid-template-columns:1fr 1fr; grid-auto-rows:180px} .wed figure:nth-child(3){grid-row:span 1} .wed figure:nth-child(4){grid-column:span 2} }
+
+/* Fotoband */
+.band{position:relative; min-height:420px; display:grid; align-items:end; overflow:hidden; isolation:isolate; color:#f6ede2}
+.band img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1}
+.band::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg, rgba(20,12,8,.8), rgba(20,12,8,.05) 60%), linear-gradient(180deg, var(--bg), transparent 18%)}
+.band .wrap{padding-block:48px}
+.band blockquote{margin:0; font-family:var(--display); font-size:clamp(1.6rem,3.6vw,2.6rem); line-height:1.15; max-width:20em; text-wrap:balance}
+.band blockquote em{color:var(--glow); text-shadow:0 0 24px color-mix(in srgb, var(--glow) 60%, transparent)}
+.band p{margin-top:10px; color:rgba(255,240,220,.8)}
+@media (max-width:860px){ .family{grid-template-columns:1fr} .credit{display:none} }
+
+/* Ansichten + Navigation unten */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.view{animation:viewIn .45s ease both}
+@keyframes viewIn{from{opacity:0; transform:translateY(10px)}}
+@media (prefers-reduced-motion: reduce){.view{animation:none}}
+.page-head{padding-block:40px 64px}
+.view > section:first-child{padding-top:24px}
+.page-head h1{font-size:clamp(2.2rem,5.5vw,3.8rem); margin-top:10px}
+.page-head h1 em{font-style:italic; font-weight:400}
+.bottombar{position:fixed; left:0; right:0; bottom:0; z-index:20; padding:8px max(12px, env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px, env(safe-area-inset-left,0px)); pointer-events:none}
+.bb-inner{pointer-events:auto; max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:6px; border-radius:22px; background:color-mix(in srgb, var(--bg-2) 82%, transparent); backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4); border:1px solid var(--line); box-shadow:0 10px 40px rgba(0,0,0,.3), 0 0 40px color-mix(in srgb, var(--glow) calc(var(--glow-strength)*25%), transparent)}
+.bb-inner a{display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 4px; border-radius:16px; text-decoration:none; color:var(--muted); font-size:.74rem; font-weight:600; transition:color .2s, background .2s}
+.bb-inner svg{width:22px; height:22px; transition:filter .3s, transform .3s}
+.bb-inner a[aria-current="page"]{color:var(--fg); background:color-mix(in srgb, var(--glow) 16%, transparent)}
+.bb-inner a[aria-current="page"] svg{color:var(--glow); filter:drop-shadow(0 0 8px var(--glow)); transform:translateY(-1px)}
+.bb-inner a:hover{color:var(--fg)}
+
+.welcome-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:start}
+.lead2{color:var(--muted); font-size:1.08rem; margin-top:16px; max-width:34em}
+.jump{display:flex; flex-direction:column; gap:12px}
+.jump-card{display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 12px; padding:16px 20px; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); text-decoration:none; transition:border-color .3s, box-shadow .3s, transform .2s}
+.jump-card .eyebrow{grid-column:1}
+.jump-card strong{grid-column:1; font-family:var(--display); font-weight:600; font-size:1.2rem}
+.jump-card .arr{grid-column:2; grid-row:1 / span 2; font-size:1.3rem; color:var(--glow)}
+.jump-card:hover{border-color:color-mix(in srgb, var(--glow) 60%, transparent); box-shadow:0 0 34px color-mix(in srgb, var(--glow) calc(var(--glow-strength)*45%), transparent); transform:translateX(3px)}
+
+.browse{display:grid; grid-template-columns:repeat(3,1fr); gap:26px}
+.card.mini .ambi{aspect-ratio:4/3}
+
+.seg{display:flex; gap:6px; padding:6px; border:1px solid var(--line); border-radius:999px; background:var(--panel); width:max-content; max-width:100%; overflow-x:auto; margin-bottom:36px}
+.seg button{font:600 .95rem var(--body); color:var(--muted); background:transparent; border:0; border-radius:999px; padding:9px 18px; cursor:pointer; white-space:nowrap}
+.seg button[aria-selected="true"]{color:var(--fg); background:color-mix(in srgb, var(--glow) 18%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--glow) 60%, transparent), 0 0 20px color-mix(in srgb, var(--glow) 35%, transparent)}
+.panel{animation:viewIn .35s ease both}
+.ticks{list-style:none; padding:0; margin:26px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 24px; max-width:760px}
+.ticks li{display:flex; gap:10px; align-items:baseline}
+.ticks li::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--glow); box-shadow:0 0 10px var(--glow); flex:none; transform:translateY(-1px)}
+.calm{border-radius:var(--r); padding:48px 28px; text-align:center}
+.calm p{font-family:var(--display); font-style:italic; font-size:clamp(1.3rem,3vw,1.9rem); color:var(--engrave); text-shadow:0 1px 0 rgba(255,255,255,.12), 0 -1px 0 rgba(0,0,0,.35)}
+.pair{display:grid}
+.ambi-fig{margin:0; position:relative; isolation:isolate; aspect-ratio:16/7; max-width:100%}
+.ambi-fig .ph{position:absolute; inset:0; border-radius:var(--r); overflow:hidden}
+.ambi-fig .ph img{width:100%; height:100%; object-fit:cover; display:block}
+.ambi-fig .gl{position:absolute; inset:6%; z-index:-1; background-size:cover; background-position:center; filter:blur(36px) saturate(1.7); opacity:var(--glow-strength)}
+@media (max-width:860px){
+  .welcome-grid,.browse{grid-template-columns:1fr}
+  .ticks{grid-template-columns:1fr}
+  .ambi-fig{aspect-ratio:4/3}
+  .page-head{padding-block:24px 48px}
+}
+
+.advent{display:inline-flex; align-items:center; gap:14px; margin-top:26px; padding:10px 18px 10px 14px; border-radius:999px; background:rgba(20,12,8,.5); backdrop-filter:blur(6px); border:1px solid rgba(255,220,170,.2); color:#f6ede2; text-decoration:none; font-size:.95rem; max-width:100%}
+.advent b{color:var(--glow)}
+.candles{display:flex; gap:6px; align-items:flex-end; flex:none}
+.candles i{width:9px; height:22px; border-radius:2px; background:#8f1f30; position:relative}
+.candles i.lit::before{content:""; position:absolute; left:50%; top:-11px; width:7px; height:10px; margin-left:-3.5px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:#ffd36e; box-shadow:0 0 10px 3px rgba(255,190,80,.7); animation:flick 2.4s ease-in-out infinite}
+@keyframes flick{50%{transform:scaleY(.85) translateX(.5px); opacity:.85}}
+@media (prefers-reduced-motion: reduce){.candles i.lit::before{animation:none}}
+.legal{max-width:720px}
+.legal h2{font-size:clamp(1.5rem,3vw,2rem); margin-bottom:12px}
+.legal h3{font-size:1.1rem; margin:28px 0 6px}
+.legal p{color:var(--fg)}
+.legal mark{background:#ffe27a; color:#2b1d14; padding:0 4px; border-radius:4px}
+.todo-note{font-size:.88rem; color:var(--muted); border:1px dashed var(--line); border-radius:12px; padding:10px 14px; margin-bottom:28px}
+/* Sanftes Einblenden beim Scrollen */
+.rv{opacity:0; transform:translateY(28px) scale(.985); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s)}
+.rv.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1; transform:none; transition:none}}
+.slotbox,.slotdone{border:1px solid var(--line); border-radius:calc(var(--r) + 6px); background:var(--panel); backdrop-filter:blur(6px); padding:clamp(20px,3vw,34px); display:flex; flex-direction:column; gap:24px; max-width:860px}
+.slots{display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px}
+.slots button{font:600 .95rem var(--body); font-variant-numeric:tabular-nums; min-height:44px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--fg); cursor:pointer}
+.slots button[aria-pressed="true"]{border-color:var(--glow); box-shadow:0 0 18px color-mix(in srgb, var(--glow) 55%, transparent), inset 0 0 0 1px var(--glow)}
+.slots button:disabled{opacity:.35; text-decoration:line-through; cursor:not-allowed}
+.fields{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.fields label{display:flex; flex-direction:column; gap:6px; font-size:.9rem; color:var(--muted)}
+.fields input{font:16px var(--body); color:var(--fg); background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:12px; padding:12px 14px; min-height:44px}
+.agree{display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:.9rem; color:var(--muted)}
+.agree input{width:20px; height:20px; flex:none; accent-color:var(--glow); margin-top:2px}
+.slotfoot{display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:18px}
+.ssum{color:var(--fg); font-weight:500}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+.s-err{color:#ff9a8a; font-size:.9rem; min-height:1em; margin-top:-12px}
+.slotdone h3{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+@media (max-width:600px){ .fields{grid-template-columns:1fr} }
+.notice{position:relative; z-index:2; margin:0 0 40px; padding:14px 18px; border-radius:14px; background:color-mix(in srgb, var(--glow) 18%, var(--bg)); border:1px solid color-mix(in srgb, var(--glow) 60%, transparent); box-shadow:0 0 30px color-mix(in srgb, var(--glow) 30%, transparent); font-size:1rem}
+.notice b{color:var(--glow)}
+footer{padding-block:40px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line)}
+footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wrap:wrap}
+
+@media (max-width:600px){ .week{grid-template-columns:1fr} }
+@media (max-width:860px){
+  .hero-grid,.config,.pickup-row{grid-template-columns:1fr}
+  .emblem{width:min(340px,100%); order:-1}
+  .week,.steps{grid-template-columns:1fr}
+  .week .ambi{aspect-ratio:4/3}
+  .occ{grid-template-columns:1fr 1fr}
+  .links{display:none}
+  .pickup-strip{margin-top:0}
+  section{padding-block:56px}
+}
+@media (max-width:460px){ .occ{grid-template-columns:1fr} }
+</style>
+
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<div class="preview">
+  <div class="wrap">
+    <span>Saison-Look wählen</span>
+    <div class="seasons" role="group" aria-label="Jahreszeit ansehen">
+      <button type="button" data-s="winter" aria-pressed="true"><i style="background:#e0b44c"></i>Winter</button>
+      <button type="button" data-s="fruehling" aria-pressed="false"><i style="background:#f2a6c0"></i>Frühling</button>
+      <button type="button" data-s="sommer" aria-pressed="false"><i style="background:#f6c945"></i>Sommer</button>
+      <button type="button" data-s="herbst" aria-pressed="false"><i style="background:#ea8a3f"></i>Herbst</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="scene" aria-hidden="true">
+    <img src="img/winter.jpg" data-s="winter" class="on" alt="">
+    <img src="img/fruehling.jpg" data-s="fruehling" alt="" loading="lazy">
+    <img src="img/sommer.jpg" data-s="sommer" alt="" loading="lazy">
+    <img src="img/herbst.jpg" data-s="herbst" alt="" loading="lazy">
+  </div>
+  <div class="spill" aria-hidden="true">
+    <img src="img/winter.jpg" data-s="winter" class="on" alt="">
+    <img src="img/fruehling.jpg" data-s="fruehling" alt="" loading="lazy">
+    <img src="img/sommer.jpg" data-s="sommer" alt="" loading="lazy">
+    <img src="img/herbst.jpg" data-s="herbst" alt="" loading="lazy">
+  </div>
+  <div class="wrap">
+    <nav class="top">
+      <a class="brand" href="#start">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 31C9 17 17 8 32 7c-1 15-9 24-23 24z" fill="var(--glow)"/><path d="M9 31 27 12" stroke="#2a1a10" stroke-width="1.8" fill="none"/><path d="M15 25l-2-6M19 21l-1-6M22 17l4 1M18 22l5 1" stroke="#2a1a10" stroke-width="1.1" fill="none"/></svg>
+        Werkstatt Holzblume
+      </a>
+      <a class="btn btn-wa btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich möchte gern etwas bestellen.">WhatsApp</a>
+    </nav>
+    <div class="page-head" id="page-head" hidden>
+      <p class="eyebrow" id="ph-eyebrow"></p>
+      <h1 id="ph-title"></h1>
+    </div>
+    <div class="hero-grid" id="hero-start">
+      <div>
+        <p class="eyebrow" id="season-label">Winter in der Werkstatt</p>
+        <h1 style="margin-top:14px">Wo Blumen<br>auf Holz <em>treffen.</em></h1>
+        <p class="lead">Sträuße, Kränze und Holzarbeiten aus Mering. Auf Bestellung und von Hand gemacht.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich möchte gern etwas bei der Werkstatt Holzblume bestellen.">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
+            Per WhatsApp anfragen
+          </a>
+          <a class="btn btn-ghost" href="#woche">Diese Woche ansehen</a>
+        </div>
+        <a class="advent" id="advent" href="#woche" hidden><span class="candles" id="candles" aria-hidden="true"></span><span id="advent-text"></span></a>
+      </div>
+      <div class="emblem" aria-hidden="true">
+        <div class="halo"></div>
+        <canvas id="flower"></canvas>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="view" data-view="start">
+  <div class="wrap"><div class="notice" id="notice" role="status"><b>Wichtig:</b> Am Donnerstag, 10.12., ist wegen eines Events leider keine Abholung möglich. Einmaliger Ausweichtermin: <b>Samstag, 12.12., 9–12 Uhr</b>.</div></div>
+  <div class="pickup-strip">
+    <div class="wrap pickup-row">
+      <div class="sign wood" aria-label="Abholung">
+        <p class="eyebrow">Abholung · eingraviert</p>
+        <dl>
+          <dt>Ort</dt><dd>Kirchstraße 9, Mering</dd>
+          <dt>Montag</dt><dd>12:00 – 16:00 Uhr</dd>
+          <dt>Mittwoch</dt><dd>12:00 – 16:00 Uhr</dd>
+        </dl>
+        <p class="note">Kein Ladengeschäft, alles auf Bestellung. Lieferung in Ausnahmefällen auf Anfrage.</p>
+      </div>
+      <div class="silke-mini">
+        <p class="eyebrow">Bei uns antwortet</p>
+        <strong>Silke persönlich.</strong>
+        <p style="color:var(--muted)">Kein Bot, keine Hotline. Schreib per WhatsApp oder ruf an.</p>
+        <div class="num"><b id="nr">0177 7492410</b><button class="copy" type="button" id="copy">Nummer kopieren</button></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="welcome">
+    <div class="wrap welcome-grid">
+      <div>
+        <p class="eyebrow">Herzlich willkommen</p>
+        <h2 style="margin-top:8px">Schön, dass du <em>vorbeischaust.</em></h2>
+        <p class="lead2">Silke bindet Sträuße und Kränze, in der Werkstatt entstehen gravierte Holzunikate. Du bestellst, wir fertigen, du holst ab.</p>
+      </div>
+      <div class="jump">
+        <a href="#woche" class="jump-card"><span class="eyebrow">Jeden Donnerstag neu</span><strong>Aktionen der Woche</strong><span class="arr" aria-hidden="true">→</span></a>
+        <a href="#stoebern" class="jump-card"><span class="eyebrow">Was es sonst gibt</span><strong>Zum Stöbern</strong><span class="arr" aria-hidden="true">→</span></a>
+        <a href="#anlaesse" class="jump-card"><span class="eyebrow">Hochzeit, Trauer, Feiern, Geschenke</span><strong>Für jeden Anlass</strong><span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">So einfach geht's</p><h2 style="margin-top:8px">Bestellen ohne <em>Öffnungszeiten</em></h2></div></div>
+      <ol class="steps">
+        <li><span class="ring" aria-hidden="true">1</span><div><h3>Aussuchen</h3><p>Aus „Diese Woche“ oder als Wunschstrauß.</p></div></li>
+        <li><span class="ring" aria-hidden="true">2</span><div><h3>Per WhatsApp anfragen</h3><p>Silke bestätigt Preis und Termin.</p></div></li>
+        <li><span class="ring" aria-hidden="true">3</span><div><h3>Abholen</h3><p>Mo oder Mi in der Kirchstraße 9.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="slot" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">In vier Schritten</p><h2 style="margin-top:8px">Abholung <em>reservieren</em></h2></div><p>Produkt und Abholzeit wählen, per WhatsApp absenden. Silke bestätigt dir den Termin. Bezahlt wird bei Abholung.</p></div>
+      <form class="slotbox" id="slotform" novalidate>
+        <fieldset><legend>1. Was darf es sein?</legend><div class="chips" id="s-prod"></div></fieldset>
+        <fieldset><legend>2. Tag</legend><div class="chips" id="s-day"></div></fieldset>
+        <fieldset><legend>3. Uhrzeit</legend><div class="slots" id="s-time"></div></fieldset>
+        <fieldset><legend>4. Deine Angaben</legend>
+          <div class="fields"><label>Name<input id="s-name" autocomplete="name" required></label><label>Telefon<input id="s-tel" type="tel" autocomplete="tel" required></label></div>
+          <label class="agree"><input type="checkbox" id="s-ok"> Ich habe die AGB gelesen. Frische Blumen und Einzelanfertigungen sind vom Widerruf ausgeschlossen.</label>
+        </fieldset>
+        <div class="slotfoot"><p id="s-sum" class="ssum">Bitte Tag und Uhrzeit wählen.</p><button class="btn btn-wa" id="s-go" type="submit" disabled>Weiter zur Bestellung</button></div>
+        <p class="s-err" id="s-err" role="alert"></p>
+      </form>
+      <div class="slotdone" id="slotdone" hidden aria-live="polite">
+        <p class="eyebrow">Letzter Schritt</p>
+        <h3 id="d-title"></h3>
+        <p id="d-text"></p>
+        <pre class="msg" id="d-msg"></pre>
+        <div class="cta-row"><a class="btn btn-wa" id="d-wa" target="_blank" rel="noopener" href="#">Zahlungspflichtig bestellen (per WhatsApp)</a><button class="btn btn-ghost" type="button" id="d-new">Ändern</button></div>
+        <p class="small">Deine Bestellung ist verbindlich, sobald Silke sie per WhatsApp bestätigt. <a id="d-cal" target="_blank" rel="noopener" href="#">Abholtermin in meinen Google Kalender</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <img src="img/baum.jpg" alt="Alter Baum am Feldrand bei Sonnenaufgang, Raureif auf dem Gras" loading="lazy">
+    <div class="wrap">
+      <blockquote>Was draußen wächst, <em>wird bei uns zu etwas Bleibendem.</em></blockquote>
+      <p>Blumen, Zweige und Holz, mit Liebe zur Natur verarbeitet.</p>
+    </div>
+  </div>
+  </div>
+
+  <div class="view" data-view="woche" hidden>
+  <div class="pstage" id="pstage">
+    <div class="pstick">
+      <div class="wrap pgrid">
+        <div class="pimg">
+          <img class="pglow" src="img/strauss.jpg" alt="" aria-hidden="true">
+          <img class="pmain" src="img/strauss.jpg" alt="Lockerer Strauß in Weiß, Hellblau und Grün mit Hortensie, Eukalyptus und Gräsern">
+        </div>
+        <div class="pcopy">
+          <div class="pstep on" data-i="0"><p class="tag">Strauß der Woche</p><h2 class="pname">Wildblau.</h2><p class="plead">Locker und wild gebunden. Wie ein Winterhimmel über dem Feld.</p></div>
+          <div class="pstep" data-i="1"><p class="tag">Was drin ist</p><ul class="pfacts"><li><b>Hortensie</b> in zartem Blau</li><li><b>Weiße Blüten</b> und hellblaue Sternchen</li><li><b>Eukalyptus</b> und Gräser</li></ul></div>
+          <div class="pstep" data-i="2"><p class="tag">Deiner für</p><p class="pprice">ab 39 €</p><p class="plead">Abholung Montag oder Mittwoch in Mering.</p><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich hätte gern den Strauß der Woche (Strauß Wildblau).">Strauß anfragen</a></div>
+          <div class="pdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Woche vom 3. Dezember · 2. Advent</p><h2 style="margin-top:8px">Dazu passt <em>Kranz &amp; Holz</em></h2></div>
+        <p>Jeden Donnerstag neu.</p>
+      </div>
+      <div class="week">
+        <article class="card">
+          <div class="ambi"><div class="pic"><img src="img/kranz.jpg" alt="Adventskranz mit vier dunkelroten Kerzen, Zapfen, Zimt, Sternanis und Lebkuchenmann auf dem Werkstatttisch"></div></div>
+          <span class="tag">Kranz der Woche</span>
+          <h3>Adventskranz „Lebkuchen“</h3>
+          <p>Tanne und Kiefer mit vier dunkelroten Stumpenkerzen, Zapfen, Mohnkapseln, Zimtstangen, Sternanis und einem Lebkuchenmann.</p>
+          <div class="foot"><span class="price">ab 45 €</span><a class="btn btn-ghost btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich interessiere mich für die Deko der Woche (Kranz der Woche, Adventskranz Lebkuchen).">Anfragen</a></div>
+        </article>
+        <article class="card">
+          <div class="ambi"><div class="pic"><img src="img/holzkarte.svg" alt="Illustration: gravierte Holzkarte aus Pappelholz mit Blatt-Logo und dem Text Für Oma Rosi, an einer Kordel aufgehängt"></div></div>
+          <span class="tag">Holz der Woche</span>
+          <h3>Gravierte Holzgrußkarte</h3>
+          <p>Pappelholz, mit Name oder eigenem Spruch graviert. Passt zu jedem Strauß.</p>
+          <div class="foot"><span class="price">ab 9 €</span><a class="btn btn-ghost btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich interessiere mich für eine gravierte Holzgrußkarte.">Anfragen</a></div>
+        </article>
+      </div>
+      <p class="small">Entwurf: Preise sind Beispiele. Strauß und Kranz sind echte Fotos, die Holzkarte ist vorerst eine Illustration.</p>
+    </div>
+  </section>
+  <section id="familie" style="padding-top:0">
+    <div class="wrap family">
+      <div class="vidbox">
+        <canvas id="vglow" width="24" height="42" aria-hidden="true"></canvas>
+        <video id="vid" src="img/adventskranz.mp4" poster="img/adventskranz-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: Die Familie bindet Adventskränze in der Werkstatt"></video>
+        <button class="sound" type="button" id="sound">Ton an</button>
+      </div>
+      <div class="text">
+        <p class="eyebrow">Zum Kranz der Woche · Hinter den Kulissen</p>
+        <h2 style="margin-top:8px">Adventskränze, <em>mit der ganzen Familie</em> gebunden</h2>
+        <p>Jeder Kranz entsteht von Hand. Im Advent hilft die ganze Familie mit.</p>
+        <ul>
+          <li>Frische Kiefer und Tanne aus der Region</li>
+          <li>Kerzen, Zapfen, Gewürze und Lebkuchen nach Wunsch</li>
+          <li>Abholung Montag oder Mittwoch in Mering</li>
+        </ul>
+        <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich hätte gern einen Adventskranz. Können wir über Größe und Farben sprechen?">Adventskranz anfragen</a></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="view" data-view="stoebern" hidden>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Das ganze Jahr</p><h2 style="margin-top:8px">Was es <em>sonst noch</em> gibt</h2></div>
+        <p>Alles auf Bestellung, frag einfach nach.</p>
+      </div>
+      <div class="browse">
+        <article class="card mini">
+          <div class="ambi"><div class="pic"><img src="img/hochzeit2.jpg" alt="Sträuße &amp; Schnittblumen" loading="lazy"></div></div>
+          <h3>Sträuße &amp; Schnittblumen</h3>
+          <p>Frisch gebunden nach Saison, vom kleinen Gruß bis zum großen Strauß.</p>
+          <div class="foot"><span class="price">auf Anfrage</span><a class="btn btn-ghost btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich hätte gern einen Strauß. Anlass und Budget:">Anfragen</a></div>
+        </article>
+        <article class="card mini">
+          <div class="ambi"><div class="pic"><img src="img/adventskranz-poster.jpg" alt="Kränze &amp; Gestecke" loading="lazy"></div></div>
+          <h3>Kränze &amp; Gestecke</h3>
+          <p>Türkränze, Adventskränze und Tischgestecke, gebunden in der Werkstatt.</p>
+          <div class="foot"><span class="price">auf Anfrage</span><a class="btn btn-ghost btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich interessiere mich für einen Kranz oder ein Gesteck.">Anfragen</a></div>
+        </article>
+        <article class="card mini">
+          <div class="ambi"><div class="pic"><img src="img/holz-laser.svg" alt="Illustration: gelaserter Holzstern, Baumscheibe mit Willkommen und Holzherz mit Namen an einem Zweig" loading="lazy"></div></div>
+          <h3>Holz &amp; Laser</h3>
+          <p>Gravierte Grußkarten, Namensschilder, Schilder und Holzdeko nach Wunsch.</p>
+          <div class="foot"><span class="price">auf Anfrage</span><a class="btn btn-ghost btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich interessiere mich für eine Holzarbeit mit Gravur.">Anfragen</a></div>
+        </article>
+        <article class="card mini">
+          <div class="ambi"><div class="pic"><img src="img/topfpflanzen.svg" alt="Illustration: Monstera im Terrakottatopf, Sukkulente im Betontopf und Efeu in einer Holzkiste" loading="lazy"></div></div><!--<path d="M80 92C80 70 66 52 46 46c4 22 16 38 34 46zM80 92c0-22 14-40 34-46-4 22-16 38-34 46zM80 92c0-26 0-40 0-56" fill="#6fae73" stroke="#9fd09a" stroke-width="1.5"/>-->
+          <h3>Topfpflanzen</h3>
+          <p>Grüne Mitbewohner für drinnen und draußen, auf Wunsch im Übertopf.</p>
+          <div class="foot"><span class="price">auf Anfrage</span><a class="btn btn-ghost btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich suche eine Topfpflanze.">Anfragen</a></div>
+        </article>
+        <article class="card mini">
+          <div class="ambi"><div class="pic"><img src="img/geschenkkorb.svg" alt="Illustration: Präsentkorb mit Honig, Likör, Rosen, Plätzchen und roter Schleife" loading="lazy"></div></div><!--<path d="M40 62h80l-8 50H48z" fill="#b98b5a"/><path d="M40 62h80" stroke="#7a4a2a" stroke-width="4"/><path d="M48 70l64 0M46 82h68M45 94h70" stroke="#8f6238" stroke-width="2"/><circle cx="62" cy="52" r="12" fill="#c8303f"/><circle cx="80" cy="46" r="13" fill="#e0b44c"/><circle cx="98" cy="54" r="11" fill="#8fbf7f"/>-->
+          <h3>Geschenke &amp; Präsentkörbe</h3>
+          <p>Mitbringsel, süße und herzhafte Kleinigkeiten, liebevoll verpackt.</p>
+          <div class="foot"><span class="price">auf Anfrage</span><a class="btn btn-ghost btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich hätte gern einen Präsentkorb oder ein kleines Geschenk.">Anfragen</a></div>
+        </article>
+        <article class="card mini">
+          <div class="ambi"><div class="pic"><img src="img/deko.svg" alt="Illustration: Holzlaterne mit Kerze, Tannenzweige, rote Beeren und Holzsterne" loading="lazy"></div></div><!--<rect x="66" y="40" width="28" height="60" rx="3" fill="#efe3cc"/><ellipse cx="80" cy="34" rx="5" ry="10" fill="#ffd36e"/><circle cx="80" cy="34" r="22" fill="#ffd36e" opacity=".18"/><path d="M30 104c20-10 80-10 100 0" stroke="#4f8a5c" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="50" cy="100" r="5" fill="#c8303f"/><circle cx="110" cy="100" r="5" fill="#c8303f"/>-->
+          <h3>Saisonale Deko</h3>
+          <p>Kerzen, Windlichter und Deko für Zuhause, passend zur Jahreszeit.</p>
+          <div class="foot"><span class="price">auf Anfrage</span><a class="btn btn-ghost btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich suche Deko für Zuhause.">Anfragen</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="wunsch">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Ausprobieren</p><h2 style="margin-top:8px">Dein <em>Wunschstrauß</em></h2></div>
+        <p>Du musst keine Blumen kennen. Stil, Farbe, Budget wählen, wir binden dein Unikat.</p>
+      </div>
+      <div class="config">
+        <form id="cfg">
+          <fieldset><legend>Stil</legend><div class="chips" id="stil"></div></fieldset>
+          <fieldset><legend>Farbe</legend><div class="chips" id="farbe"></div></fieldset>
+          <fieldset><legend>Budget</legend><div class="chips" id="budget"></div></fieldset>
+        </form>
+        <div class="stage wood" aria-live="polite">
+          <div class="bqglow" id="bqglow"></div>
+          <svg id="bq" viewBox="0 0 200 170" role="img" aria-label="Vorschau deines Straußes"></svg>
+          <div class="msg" id="msg"></div>
+          <a class="btn btn-wa" id="wa-cfg" href="https://wa.me/491777492410" target="_blank" rel="noopener" style="align-self:flex-start; position:relative">So anfragen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  </div>
+
+  <div class="view" data-view="anlaesse" hidden>
+  <section>
+    <div class="wrap">
+      <div class="seg" role="tablist" aria-label="Anlass wählen">
+        <button role="tab" id="t-hochzeit" data-tab="hochzeit" aria-selected="true" aria-controls="p-hochzeit">Hochzeit</button>
+        <button role="tab" id="t-trauer" data-tab="trauer" aria-selected="false" aria-controls="p-trauer">Trauer</button>
+        <button role="tab" id="t-feiern" data-tab="feiern" aria-selected="false" aria-controls="p-feiern">Feiern</button>
+        <button role="tab" id="t-geschenke" data-tab="geschenke" aria-selected="false" aria-controls="p-geschenke">Geschenke</button>
+      </div>
+      <div class="panel" id="p-hochzeit" role="tabpanel" aria-labelledby="t-hochzeit">
+        <div class="sec-head"><div><h2>Für euren <em>schönsten Tag</em></h2></div><p>Vom Kirchenschmuck bis zur Festtafel: Blumen, Deko und gravierte Holzdetails aus einer Hand. Erzählt uns von eurem Tag, wir planen mit euch.</p></div>
+        <div class="wed">
+        <figure><div class="gl" style="background-image:url(img/hochzeit1.jpg)" aria-hidden="true"></div><div class="ph"><img src="img/hochzeit1.jpg" alt="Rosa und rote Rosen mit Schleifenband an der Kirchenbank" loading="lazy"></div><figcaption>Kirchenschmuck</figcaption></figure>
+        <figure><div class="gl" style="background-image:url(img/hochzeit3.jpg)" aria-hidden="true"></div><div class="ph"><img src="img/hochzeit3.jpg" alt="Weiße Rosen, Hortensien und Palmblätter am Traubogen mit weißem Tuch" loading="lazy"></div><figcaption>Traubogen</figcaption></figure>
+        <figure><div class="gl" style="background-image:url(img/hochzeit4.jpg)" aria-hidden="true"></div><div class="ph"><img src="img/hochzeit4.jpg" alt="Blaue Hortensien mit Schleierkraut am Stuhl" loading="lazy"></div><figcaption>Stuhldeko</figcaption></figure>
+        <figure><div class="gl" style="background-image:url(img/hochzeit5.jpg)" aria-hidden="true"></div><div class="ph"><img src="img/hochzeit5.jpg" alt="Gerbera in kleinen Vasen mit Kerzen auf der Festtafel" loading="lazy"></div><figcaption>Tischdeko</figcaption></figure>
+      </div>
+      
+        <ul class="ticks"><li>Brautstrauß und Anstecker</li><li>Kirchenschmuck, Traubogen und Stuhldeko</li><li>Tischdeko und gravierte Namensschilder</li></ul>
+        <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, wir heiraten und hätten gern eine Beratung zu Blumen und Deko. Unser Datum:">Hochzeit anfragen</a></div>
+      </div>
+      <div class="panel" id="p-trauer" role="tabpanel" aria-labelledby="t-trauer" hidden>
+        <div class="sec-head"><div><h2>Abschied <em>in Würde</em></h2></div><p>In schweren Momenten nehmen wir uns Zeit für dich. Wir beraten persönlich und ruhig, auch kurzfristig.</p></div>
+        <div class="pair"><figure class="ambi-fig"><div class="gl" style="background-image:url(img/trauer.svg)" aria-hidden="true"></div><div class="ph"><img src="img/trauer.svg" alt="Illustration: Trauerkranz aus Grün und weißen Rosen mit Schleife" loading="lazy"></div></figure></div>
+        <div class="calm wood" style="margin-top:24px"><p>„Blumen sagen, was Worte nicht können.“</p></div>
+        <ul class="ticks"><li>Trauerkränze und Trauergestecke</li><li>Sarg- und Urnenschmuck</li><li>Schleifen mit persönlicher Inschrift</li><li>Grabschmuck zu Allerheiligen und Totensonntag</li></ul>
+        <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich brauche Blumen für eine Trauerfeier. Datum und Ort:">Trauerfloristik anfragen</a></div>
+      </div>
+      <div class="panel" id="p-feiern" role="tabpanel" aria-labelledby="t-feiern" hidden>
+        <div class="sec-head"><div><h2>Feiern <em>&amp; Events</em></h2></div><p>Geburtstag, Taufe, Jubiläum oder Firmenfeier: Wir gestalten Tische und Räume passend zu deinem Anlass.</p></div>
+        <div class="pair"><figure class="ambi-fig"><div class="gl" style="background-image:url(img/feiern.svg)" aria-hidden="true"></div><div class="ph"><img src="img/feiern.svg" alt="Illustration: Festtafel mit Lichterkette, Blumenvasen, Kerzen, Eukalyptus-Girlande und Holz-Platzkarten" loading="lazy"></div></figure></div>
+        <ul class="ticks"><li>Tischdeko und Raumgestaltung</li><li>Deko für Firmen-Events und Büros</li><li>Gravierte Platzkarten und Schilder aus Holz</li><li>Leih-Deko auf Anfrage</li></ul>
+        <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich plane eine Feier und hätte gern Deko. Anlass und Datum:">Feier anfragen</a></div>
+      </div>
+      <div class="panel" id="p-geschenke" role="tabpanel" aria-labelledby="t-geschenke" hidden>
+        <div class="sec-head"><div><h2>Geschenke <em>mit Herz</em></h2></div><p>Ein kleines Dankeschön oder etwas Bleibendes zu den Blumen: Wir verpacken es liebevoll für dich.</p></div>
+        <div class="pair"><figure class="ambi-fig"><div class="gl" style="background-image:url(img/geschenke.svg)" aria-hidden="true"></div><div class="ph"><img src="img/geschenke.svg" alt="Illustration: Geschenke in Packpapier mit Schleifen, kleiner Strauß und Holzanhänger Für dich" loading="lazy"></div></figure></div>
+        <ul class="ticks"><li>Präsentkörbe mit süßen und herzhaften Gaumenfreuden</li><li>Mitbringsel für Heim, Küche und Garten</li><li>Holzgrußkarten mit Wunschtext</li><li>Valentinstag, Muttertag und Geburtstag</li></ul>
+        <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich suche ein Geschenk. Für wen und Budget:">Geschenk anfragen</a></div>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="view" data-view="impressum" hidden>
+  <section>
+    <div class="wrap legal">
+      <p class="todo-note">Entwurf: Gelb markierte Stellen bitte noch ausfüllen oder bestätigen.</p>
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>Werkstatt Holzblume<br>Inhaberin: <mark>Silke Seidenberger (bitte bestätigen)</mark><br>Kirchstraße 9<br>86415 Mering</p>
+      <h3>Kontakt</h3>
+      <p>Telefon und WhatsApp: 0177 7492410<br>E-Mail: <mark>E-Mail-Adresse fehlt noch</mark></p>
+      <h3>Umsatzsteuer</h3>
+      <p><mark>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE … (nur angeben, falls vorhanden, sonst Abschnitt streichen)</mark></p>
+      <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+      <p><mark>Silke Seidenberger</mark>, Anschrift wie oben</p>
+      <h3>Verbraucherstreitbeilegung</h3>
+      <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h3>Bildnachweis</h3>
+      <p>Fotos und Video: Werkstatt Holzblume. Illustrationen: eigene Gestaltung.</p>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Werkstatt Holzblume · Kirchstraße 9, Mering</span>
+    <span>Instagram: Werkstatt Holzblume · Facebook: Silke Seidenberger</span>
+    <span><a href="#impressum">Impressum</a> · Datenschutz</span>
+  </div>
+</footer>
+
+<nav class="bottombar" aria-label="Hauptnavigation"><div class="bb-inner"><a href="#start" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#woche" data-nav="woche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-5 4-6 6-10z"/><path d="M12 13v8"/></svg><span>Aktionen</span></a><a href="#stoebern" data-nav="stoebern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-2 11H6z"/><path d="M9 9l3-5 3 5"/></svg><span>Stöbern</span></a><a href="#anlaesse" data-nav="anlaesse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 3h-3z"/></svg><span>Anlässe</span></a></div></nav>
+
+<script is:inline>
+(function(){
+  var WA = "491777492410";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function waLink(t){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); }
+  document.querySelectorAll("a.wa").forEach(function(a){ a.href = waLink(a.dataset.text); });
+
+  function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+  /* Holz-Textur: Jahresringe mit leichter Verwirbelung, einmal gerechnet */
+  function hex(c){ c = c.replace("#",""); return [parseInt(c.substr(0,2),16), parseInt(c.substr(2,2),16), parseInt(c.substr(4,2),16)]; }
+  function makeWood(){
+    var a = hex(cssVar("--wood-a") || "#d9b98f"), b = hex(cssVar("--wood-b") || "#c49a6c");
+    var w = 300, h = 300, c = document.createElement("canvas"); c.width = w; c.height = h;
+    var x = c.getContext("2d"), img = x.createImageData(w, h), d = img.data;
+    for (var j = 0; j < h; j++) for (var i = 0; i < w; i++){
+      var nx = i / w, ny = j / h;
+      var warp = Math.sin(ny*9 + Math.sin(nx*3)*1.5)*.06 + Math.sin(ny*23 + nx*4)*.015;
+      var v = (nx*7 + warp*7 + Math.sin(ny*2.2)*.6) % 1;
+      v = Math.pow(Math.abs(Math.sin(v*Math.PI)), 3);
+      var fine = (Math.sin(nx*180 + ny*8)*.5 + .5) * .12;
+      var t = Math.min(1, v*.8 + fine);
+      var k = (j*w + i)*4;
+      d[k] = a[0] + (b[0]-a[0])*t; d[k+1] = a[1] + (b[1]-a[1])*t; d[k+2] = a[2] + (b[2]-a[2])*t; d[k+3] = 255;
+    }
+    x.putImageData(img, 0, 0);
+    try { document.documentElement.style.setProperty("--wood-tex", "url(" + c.toDataURL("image/jpeg", .85) + ")"); } catch(e){}
+  }
+  makeWood();
+  if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", function(){ makeWood(); drawFlower(0); }); }
+
+  /* Ambilight: jedes Bild bekommt eine unscharfe Kopie als Lichtschein */
+  document.querySelectorAll(".ambi").forEach(function(box){
+    var pic = box.querySelector(".pic");
+    var g = pic.cloneNode(true); g.className = "glow " + (pic.classList.contains("wood") ? "wood" : "");
+    g.removeAttribute("id"); g.setAttribute("aria-hidden","true");
+    g.querySelectorAll("[id]").forEach(function(n){ n.id = n.id + "-g"; });
+    g.querySelectorAll("[fill^='url(#']").forEach(function(n){ n.setAttribute("fill", n.getAttribute("fill").replace(")", "-g)")); });
+    box.insertBefore(g, pic);
+  });
+
+  /* Umgebungslicht folgt dem Zeiger */
+  var amb = document.getElementById("ambient");
+  if (!reduce) window.addEventListener("pointermove", function(e){
+    amb.style.setProperty("--mx", (e.clientX / innerWidth * 100).toFixed(1) + "%");
+    amb.style.setProperty("--my", (e.clientY / innerHeight * 100).toFixed(1) + "%");
+  }, {passive:true});
+
+  /* Emblem: Blüte aus Holzscheiben, Blütenblätter leuchten in der Saisonfarbe */
+  var fc = document.getElementById("flower"), fx = fc.getContext("2d"), FW = 0;
+  function sizeFlower(){ var r = fc.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); FW = r.width; fc.width = FW*dpr; fc.height = FW*dpr; fx.setTransform(dpr,0,0,dpr,0,0); }
+  function drawFlower(t){
+    var s = FW, cx = s/2, cy = s/2, R = s*.36;
+    var glow = cssVar("--glow"), glow2 = cssVar("--glow-2"), wa = "#e6c595", wb = "#a8703f";
+    fx.clearRect(0,0,s,s);
+    var rot = reduce ? 0 : t/26000;
+    for (var i = 0; i < 6; i++){
+      var ang = rot + i*Math.PI/3;
+      var bob = reduce ? 0 : Math.sin(t/1600 + i)*s*.006;
+      fx.save(); fx.translate(cx, cy); fx.rotate(ang);
+      fx.shadowColor = glow; fx.shadowBlur = s*.08;
+      var g = fx.createLinearGradient(0, 0, 0, -R);
+      g.addColorStop(0, wb); g.addColorStop(1, wa);
+      fx.fillStyle = g;
+      fx.beginPath(); fx.moveTo(0, -s*.04);
+      fx.bezierCurveTo(R*.55, -R*.3 - bob, R*.45, -R*.95, 0, -R - bob);
+      fx.bezierCurveTo(-R*.45, -R*.95, -R*.55, -R*.3 - bob, 0, -s*.04);
+      fx.fill();
+      fx.shadowBlur = 0;
+      fx.strokeStyle = "rgba(70,35,10,.35)"; fx.lineWidth = 1;
+      for (var k = 1; k < 5; k++){ fx.beginPath(); fx.ellipse(0, -R*.55, R*.08*k, R*.11*k, 0, 0, Math.PI*2); fx.stroke(); }
+      fx.strokeStyle = glow; fx.globalAlpha = .55; fx.lineWidth = 1.5;
+      fx.beginPath(); fx.moveTo(0, -s*.05); fx.lineTo(0, -R*.88 - bob); fx.stroke();
+      fx.globalAlpha = 1;
+      fx.restore();
+    }
+    var cg = fx.createRadialGradient(cx, cy, 0, cx, cy, s*.1);
+    cg.addColorStop(0, "#fff6d8"); cg.addColorStop(.45, glow); cg.addColorStop(1, glow2);
+    fx.shadowColor = glow; fx.shadowBlur = s*.12;
+    fx.fillStyle = cg; fx.beginPath(); fx.arc(cx, cy, s*.085, 0, Math.PI*2); fx.fill();
+    fx.shadowBlur = 0;
+    for (var p = 0; p < 14; p++){
+      var pa = p*2.4 + rot*3, pr = s*.035*Math.sqrt(p/14)*2;
+      fx.fillStyle = "rgba(90,50,20,.55)"; fx.beginPath(); fx.arc(cx + Math.cos(pa)*pr, cy + Math.sin(pa)*pr, s*.006, 0, Math.PI*2); fx.fill();
+    }
+    if (!reduce) requestAnimationFrame(drawFlower);
+  }
+  sizeFlower(); requestAnimationFrame(drawFlower);
+  window.addEventListener("load", function(){ sizeFlower(); if (reduce) drawFlower(0); });
+  window.addEventListener("resize", sizeFlower);
+
+  /* Jahreszeiten */
+  var labels = {winter:"Winter in der Werkstatt", fruehling:"Frühling in der Werkstatt", sommer:"Sommer in der Werkstatt", herbst:"Herbst in der Werkstatt"};
+  document.querySelectorAll(".seasons button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var s = btn.dataset.s;
+      if (s === "winter") document.documentElement.removeAttribute("data-season"); else document.documentElement.setAttribute("data-season", s);
+      document.querySelectorAll(".seasons button").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      document.getElementById("season-label").textContent = labels[s];
+      document.querySelectorAll(".scene img, .spill img").forEach(function(im){ im.classList.toggle("on", im.dataset.s === s); });
+      if (reduce) drawFlower(0);
+    });
+  });
+
+  /* Video-Ambilight: Videobild klein in ein Canvas kopieren, unscharf dahinter */
+  var vid = document.getElementById("vid"), vc = document.getElementById("vglow"), vx = vc.getContext("2d");
+  function vloop(){
+    if (!vid.paused && !vid.ended) { try { vx.drawImage(vid, 0, 0, vc.width, vc.height); } catch(e){} }
+    requestAnimationFrame(vloop);
+  }
+  var poster = new Image(); poster.onload = function(){ try { vx.drawImage(poster, 0, 0, vc.width, vc.height); } catch(e){} }; poster.src = "img/adventskranz-poster.jpg";
+  if (reduce) { vid.removeAttribute("autoplay"); vid.pause(); vid.controls = true; }
+  vid.addEventListener("play", function(){ vid.controls = false; });
+  requestAnimationFrame(vloop);
+  var sb = document.getElementById("sound");
+  sb.addEventListener("click", function(){ vid.muted = !vid.muted; if (vid.paused) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); } sb.textContent = vid.muted ? "Ton an" : "Ton aus"; });
+
+  /* Jahreszeit automatisch nach Datum wählen */
+  var now = new Date(), mo = now.getMonth();
+  var autoS = mo >= 2 && mo <= 4 ? "fruehling" : mo >= 5 && mo <= 7 ? "sommer" : mo >= 8 && mo <= 10 ? "herbst" : "winter";
+  var autoBtn = document.querySelector('.seasons button[data-s="' + autoS + '"]');
+  if (autoBtn && autoS !== "winter") autoBtn.click();
+
+  /* Adventskerzen: zündet je Adventssonntag eine Kerze an, Countdown bis Heiligabend */
+  (function(){
+    var y = now.getFullYear(), xmas = new Date(y, 11, 24);
+    var a4 = new Date(y, 11, 24); a4.setDate(24 - ((a4.getDay() + 7) % 7 || 7));
+    var a1 = new Date(a4); a1.setDate(a4.getDate() - 21);
+    var today = new Date(y, now.getMonth(), now.getDate());
+    var startShow = new Date(a1); startShow.setDate(a1.getDate() - 14);
+    if (today < startShow || today > xmas) return;
+    var lit = 0; for (var k = 0; k < 4; k++){ var s = new Date(a1); s.setDate(a1.getDate() + 7*k); if (today >= s) lit++; }
+    var days = Math.round((xmas - today) / 86400000);
+    var c = ""; for (var i = 0; i < 4; i++) c += '<i class="' + (i < lit ? "lit" : "") + '"></i>';
+    document.getElementById("candles").innerHTML = c;
+    document.getElementById("advent-text").innerHTML = days === 0 ? "<b>Heute ist Heiligabend.</b> Frohe Weihnachten!" : "Noch <b>" + days + " " + (days === 1 ? "Tag" : "Tage") + "</b> bis Heiligabend · Adventskranz jetzt bestellen";
+    document.getElementById("advent").hidden = false;
+  })();
+
+  /* Sanftes Einblenden: Elemente gleiten beim Scrollen herein, Geschwister leicht versetzt */
+  (function(){
+    var sel = ".sec-head, .card, .steps li, .jump-card, .wed figure, .ambi-fig, .vidbox, .family .text, .sign, .silke-mini, .band blockquote, .ticks, .calm, .config, .legal";
+    var els = document.querySelectorAll(sel);
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+    els.forEach(function(el){
+      var i = 0, p = el; while ((p = p.previousElementSibling)) if (p.matches(sel)) i++;
+      el.style.setProperty("--d", Math.min(i, 4)*0.09 + "s");
+      el.classList.add("rv"); io.observe(el);
+    });
+  })();
+
+  /* Prototyp Abhol-Slot: nächste Mo/Mi, Halbstunden-Slots, einige belegt */
+  (function(){
+    var PROD = ["Strauß der Woche „Wildblau“", "Adventskranz „Lebkuchen“", "Gravierte Holzkarte", "Wunschstrauß (Details per WhatsApp)"];
+    var WD = ["So","Mo","Di","Mi","Do","Fr","Sa"];
+    var st = {prod:PROD[0], day:null, time:null};
+    function iso(x){ return x.getFullYear() + "-" + String(x.getMonth()+1).padStart(2,"0") + "-" + String(x.getDate()).padStart(2,"0"); }
+    var EXTRA = "2026-12-12";
+    if (iso(new Date()) > EXTRA){ var nt = document.getElementById("notice"); if (nt) nt.hidden = true; }
+    var days = [], d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + 1);
+    while (days.length < 4){ if (d.getDay() === 1 || d.getDay() === 3 || iso(d) === EXTRA) days.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    function label(x){ return WD[x.getDay()] + ", " + x.getDate() + "." + (x.getMonth()+1) + "."; }
+    function slotsFor(x){ var s = [], from = iso(x) === EXTRA ? 9*60 : 12*60, to = iso(x) === EXTRA ? 12*60 : 16*60; for (var m = from; m < to; m += 30) s.push(Math.floor(m/60) + ":" + (m%60 ? "30" : "00")); return s; }
+    /* Belegte Slots pflegt Silke hier, Format "JJJJ-MM-TT HH:MM" (später eigene Datei) */
+    var BLOCKED = [];
+    /* Einmaliger Ausweichtermin (Event am Do 10.12.) */
+    function busy(x, i){ return BLOCKED.indexOf(iso(x) + " " + slotsFor(x)[i].padStart(5,"0")) > -1; }
+    function gcal(x, t, title, details){
+      var p = t.split(":"), h = +p[0], m = +p[1], e = h*60 + m + 30;
+      var d0 = iso(x).replace(/-/g,""), f = function(hh, mm){ return String(hh).padStart(2,"0") + String(mm).padStart(2,"0") + "00"; };
+      return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) + "&dates=" + d0 + "T" + f(h, m) + "/" + d0 + "T" + f(Math.floor(e/60), e%60) + "&ctz=Europe/Berlin&location=" + encodeURIComponent("Kirchstraße 9, 86415 Mering") + "&details=" + encodeURIComponent(details);
+    }
+    var pBox = document.getElementById("s-prod"), dBox = document.getElementById("s-day"), tBox = document.getElementById("s-time");
+    PROD.forEach(function(p, i){ var inp = document.createElement("input"); inp.type = "radio"; inp.name = "sp"; inp.id = "sp" + i; inp.checked = i === 0; inp.addEventListener("change", function(){ st.prod = p; sum(); }); var l = document.createElement("label"); l.htmlFor = inp.id; l.textContent = p; pBox.appendChild(inp); pBox.appendChild(l); });
+    days.forEach(function(x, i){ var inp = document.createElement("input"); inp.type = "radio"; inp.name = "sd"; inp.id = "sd" + i; inp.addEventListener("change", function(){ st.day = x; st.time = null; times(); sum(); }); var l = document.createElement("label"); l.htmlFor = inp.id; l.textContent = label(x); dBox.appendChild(inp); dBox.appendChild(l); });
+    function times(){
+      tBox.innerHTML = "";
+      if (!st.day){ tBox.innerHTML = '<p class="small" style="margin:0">Erst einen Tag wählen.</p>'; return; }
+      slotsFor(st.day).forEach(function(t, i){ var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed","false"); if (busy(st.day, i)){ b.disabled = true; b.title = "Schon vergeben"; }
+        b.addEventListener("click", function(){ st.time = t; tBox.querySelectorAll("button").forEach(function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); }); sum(); }); tBox.appendChild(b); });
+    }
+    var go = document.getElementById("s-go"), err = document.getElementById("s-err");
+    function sum(){ var ok = st.day && st.time; document.getElementById("s-sum").textContent = ok ? st.prod + " · " + label(st.day) + " um " + st.time + " Uhr" : "Bitte Tag und Uhrzeit wählen."; go.disabled = !ok; }
+    times();
+    document.getElementById("slotform").addEventListener("submit", function(e){
+      e.preventDefault();
+      var n = document.getElementById("s-name").value.trim(), t = document.getElementById("s-tel").value.trim();
+      if (!n || !t){ err.textContent = "Bitte Name und Telefon angeben."; return; }
+      if (!document.getElementById("s-ok").checked){ err.textContent = "Bitte die AGB bestätigen."; return; }
+      err.textContent = "";
+      var when = label(st.day) + " um " + st.time + " Uhr";
+      var silkeCal = gcal(st.day, st.time, "Abholung: " + n + " · " + st.prod, "Telefon: " + t + "\nBestellt über die Webseite.");
+      var msg = "Hallo Silke, hiermit bestelle ich zahlungspflichtig:\n" + st.prod + "\nAbholung: " + when + "\nName: " + n + "\nTelefon: " + t + "\nBezahlung bei Abholung.\n\nFür deinen Kalender: " + silkeCal;
+      document.getElementById("d-title").textContent = "Fast geschafft, " + n + ".";
+      document.getElementById("d-text").textContent = "Diese Nachricht geht an Silke. Tippe auf den grünen Knopf und dann in WhatsApp auf Senden.";
+      document.getElementById("d-msg").textContent = msg.split("\n\nFür deinen Kalender")[0];
+      document.getElementById("d-wa").href = waLink(msg);
+      document.getElementById("d-cal").href = gcal(st.day, st.time, "Abholung Werkstatt Holzblume", st.prod + "\nFragen: 0177 7492410");
+      document.getElementById("slotform").hidden = true; document.getElementById("slotdone").hidden = false;
+    });
+    document.getElementById("d-new").addEventListener("click", function(){ document.getElementById("slotform").hidden = false; document.getElementById("slotdone").hidden = true; });
+  })();
+
+  /* Produktbühne: Scrollfortschritt steuert Zoom, Leuchten und Textschritte */
+  (function(){
+    var st = document.getElementById("pstage"); if (!st || reduce) return;
+    var steps = st.querySelectorAll(".pstep"), dots = st.querySelectorAll(".pdots i"), cur = 0, ticking = false;
+    function upd(){
+      ticking = false;
+      if (st.offsetParent === null) return;
+      var r = st.getBoundingClientRect(), span = r.height - innerHeight;
+      var p = Math.min(1, Math.max(0, -r.top / (span || 1)));
+      st.style.setProperty("--p", p.toFixed(3));
+      var i = p < .34 ? 0 : p < .67 ? 1 : 2;
+      if (i !== cur){ cur = i; steps.forEach(function(s, k){ s.classList.toggle("on", k === i); }); dots.forEach(function(d, k){ d.classList.toggle("on", k === i); }); }
+    }
+    window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(upd); } }, {passive:true});
+    window.addEventListener("hashchange", function(){ requestAnimationFrame(upd); });
+    upd();
+  })();
+
+  /* Ansichten: Start, Aktionen, Stöbern, Anlässe */
+  var TITLES = {
+    woche: ["Jeden Donnerstag neu", "Aktionen der <em>Woche</em>"],
+    stoebern: ["Unser Sortiment", "Zum <em>Stöbern</em>"],
+    anlaesse: ["Hochzeit · Trauer · Feiern · Geschenke", "Für jeden <em>Anlass</em>"],
+    impressum: ["Rechtliches", "Impressum"]
+  };
+  var SUBS = ["hochzeit","trauer","feiern","geschenke"];
+  function setTab(k){
+    document.querySelectorAll(".seg button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === k ? "true" : "false"); });
+    document.querySelectorAll(".panel").forEach(function(pn){ pn.hidden = pn.id !== "p-" + k; });
+  }
+  document.querySelectorAll(".seg button").forEach(function(b){ b.addEventListener("click", function(){ setTab(b.dataset.tab); }); });
+  function route(){
+    var h = (location.hash || "").replace("#","");
+    var view = h, sub = null;
+    if (SUBS.indexOf(h) > -1) { view = "anlaesse"; sub = h; }
+    if (["start","woche","stoebern","anlaesse","impressum"].indexOf(view) < 0) view = "start";
+    document.querySelectorAll(".view").forEach(function(v){ v.hidden = v.dataset.view !== view; });
+    document.querySelectorAll(".bb-inner a").forEach(function(a){ if (a.dataset.nav === view) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+    var start = view === "start";
+    document.getElementById("hero-start").hidden = !start;
+    var ph = document.getElementById("page-head"); ph.hidden = start;
+    if (!start) { document.getElementById("ph-eyebrow").textContent = TITLES[view][0]; document.getElementById("ph-title").innerHTML = TITLES[view][1]; }
+    if (sub) setTab(sub);
+    if (vid) { if (view === "woche" && !reduce) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); } else vid.pause(); }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
+  /* Nummer kopieren */
+  var copyBtn = document.getElementById("copy");
+  copyBtn.addEventListener("click", function(){
+    var done = function(){ copyBtn.textContent = "Kopiert"; setTimeout(function(){ copyBtn.textContent = "Nummer kopieren"; }, 1800); };
+    var fallback = function(){ var r = document.createRange(); r.selectNodeContents(document.getElementById("nr")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copyBtn.textContent = "Markiert, jetzt kopieren"; };
+    try { navigator.clipboard.writeText("0177 7492410").then(done, fallback); } catch(e){ fallback(); }
+  });
+
+  /* Wunschstrauß */
+  var opts = { stil:["Modern","Romantisch","Verspielt","Klassisch"],
+    farbe:[["Winterrot","#c8303f"],["Weiß & Grün","#eef1e6"],["Rosé","#e7a4b4"],["Bunt","#e8a23a"]],
+    budget:["25 €","35 €","50 €","75 €"] };
+  var state = {stil:"Romantisch", farbe:"Winterrot", budget:"35 €"};
+  var palettes = {"Winterrot":["#c8303f","#8f1f30","#e0545f"], "Weiß & Grün":["#f6f4ec","#dfe9d6","#ffffff"], "Rosé":["#e7a4b4","#d47f95","#f6cbd5"], "Bunt":["#e8a23a","#c8303f","#8a62c4"]};
+  function chips(id, list){
+    var box = document.getElementById(id);
+    list.forEach(function(item, i){
+      var name = Array.isArray(item) ? item[0] : item;
+      var inp = document.createElement("input"); inp.type = "radio"; inp.name = id; inp.id = id + "-" + i; inp.value = name; if (state[id] === name) inp.checked = true;
+      var lab = document.createElement("label"); lab.htmlFor = inp.id;
+      if (Array.isArray(item)){ var d = document.createElement("span"); d.className = "dot"; d.style.background = item[1]; d.style.boxShadow = "0 0 8px " + item[1]; lab.appendChild(d); }
+      lab.appendChild(document.createTextNode(name));
+      inp.addEventListener("change", function(){ state[id] = name; render(); });
+      box.appendChild(inp); box.appendChild(lab);
+    });
+  }
+  chips("stil", opts.stil); chips("farbe", opts.farbe); chips("budget", opts.budget);
+  function render(){
+    var p = palettes[state.farbe], n = {"25 €":5,"35 €":7,"50 €":9,"75 €":12}[state.budget];
+    var spread = state.stil === "Modern" ? .7 : state.stil === "Verspielt" ? 1.25 : 1;
+    var pos = [];
+    for (var i = 0; i < n; i++){ var a = -Math.PI/2 + (i-(n-1)/2)*.32*spread, rad = 38 + (i%3)*14; pos.push([100 + Math.cos(a)*rad*1.1, 92 + Math.sin(a)*rad*.9]); }
+    var svg = "";
+    pos.forEach(function(q, i){
+      svg += '<path d="M100 150 Q' + (100+(q[0]-100)/2).toFixed(1) + ' ' + (q[1]+40).toFixed(1) + ' ' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + '" stroke="#7a9b70" stroke-width="2" fill="none"/>';
+      if (i%2 === 0){ var lx = q[0] + (q[0]>100?14:-14), ly = q[1]+14; svg += '<ellipse cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" rx="9" ry="4" fill="#9cbcb0" transform="rotate(' + (q[0]>100?25:-25) + ' ' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ')"/>'; }
+    });
+    pos.forEach(function(q, j){
+      var col = p[j%p.length], x = q[0].toFixed(1), y = q[1].toFixed(1);
+      var size = state.stil === "Klassisch" ? 13 : state.stil === "Modern" ? 10 + (j%2)*6 : 11 + (j%3)*3;
+      if (state.stil === "Verspielt"){
+        for (var k = 0; k < 5; k++){ var pa = k*2*Math.PI/5 + j; svg += '<circle cx="' + (q[0]+Math.cos(pa)*size*.6).toFixed(1) + '" cy="' + (q[1]+Math.sin(pa)*size*.6).toFixed(1) + '" r="' + (size*.5).toFixed(1) + '" fill="' + col + '"/>'; }
+        svg += '<circle cx="' + x + '" cy="' + y + '" r="' + (size*.35).toFixed(1) + '" fill="#f4c542"/>';
+      } else {
+        svg += '<circle cx="' + x + '" cy="' + y + '" r="' + size + '" fill="' + col + '"/>';
+        if (state.stil === "Romantisch") svg += '<circle cx="' + x + '" cy="' + y + '" r="' + (size*.45).toFixed(1) + '" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/>';
+      }
+    });
+    svg += '<path d="M78 128 L100 165 L122 128 Z" fill="#d9b98f" stroke="#7a4a2a" stroke-width="1.2"/><path d="M90 140h20" stroke="#7a4a2a" stroke-width="1"/>';
+    document.getElementById("bq").innerHTML = svg;
+    document.getElementById("bqglow").style.background = "radial-gradient(circle, " + p[0] + ", " + p[1] + " 50%, transparent 72%)";
+    var text = "Hallo Silke, ich hätte gern einen Wunschstrauß:\nStil: " + state.stil + "\nFarbe: " + state.farbe + "\nBudget: " + state.budget + "\nAbholung: Montag oder Mittwoch";
+    document.getElementById("msg").textContent = text;
+    document.getElementById("wa-cfg").href = waLink(text);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
