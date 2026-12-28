@@ -1,5 +1,5 @@
 ---
-// Werkstatt Holzblume – Startseite (eine Seite mit Hash-Navigation: #start, #woche, #stoebern, #anlaesse, #impressum)
+// Werkstatt Holzblume – Startseite (eine Seite mit Hash-Navigation: #start, #woche, #stoebern, #anlaesse, #trauer, #impressum)
 // Die Trauer-Bibliothek (Stücke, Gruppen, Schleifentexte) steht in src/data/trauer.json
 import trauer from "../data/trauer.json";
 ---
@@ -265,7 +265,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .page-head h1{font-size:clamp(2.2rem,5.5vw,3.8rem); margin-top:10px}
 .page-head h1 em{font-style:italic; font-weight:400}
 .bottombar{position:fixed; left:0; right:0; bottom:0; z-index:20; padding:8px max(12px, env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px, env(safe-area-inset-left,0px)); pointer-events:none}
-.bb-inner{pointer-events:auto; max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:6px; border-radius:22px; background:color-mix(in srgb, var(--bg-2) 82%, transparent); backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4); border:1px solid var(--line); box-shadow:0 10px 40px rgba(0,0,0,.3), 0 0 40px color-mix(in srgb, var(--glow) calc(var(--glow-strength)*25%), transparent)}
+.bb-inner{pointer-events:auto; max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:6px; border-radius:22px; background:color-mix(in srgb, var(--bg-2) 82%, transparent); backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4); border:1px solid var(--line); box-shadow:0 10px 40px rgba(0,0,0,.3), 0 0 40px color-mix(in srgb, var(--glow) calc(var(--glow-strength)*25%), transparent)}
 .bb-inner a{display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 4px; border-radius:16px; text-decoration:none; color:var(--muted); font-size:.74rem; font-weight:600; transition:color .2s, background .2s}
 .bb-inner svg{width:22px; height:22px; transition:filter .3s, transform .3s}
 .bb-inner a[aria-current="page"]{color:var(--fg); background:color-mix(in srgb, var(--glow) 16%, transparent)}
@@ -457,7 +457,8 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
       <div class="jump">
         <a href="#woche" class="jump-card"><span class="eyebrow">Jeden Donnerstag neu</span><strong>Aktionen der Woche</strong><span class="arr" aria-hidden="true">→</span></a>
         <a href="#stoebern" class="jump-card"><span class="eyebrow">Was es sonst gibt</span><strong>Zum Stöbern</strong><span class="arr" aria-hidden="true">→</span></a>
-        <a href="#anlaesse" class="jump-card"><span class="eyebrow">Hochzeit, Trauer, Feiern, Geschenke</span><strong>Für jeden Anlass</strong><span class="arr" aria-hidden="true">→</span></a>
+        <a href="#anlaesse" class="jump-card"><span class="eyebrow">Hochzeit, Feiern, Geschenke</span><strong>Für jeden Anlass</strong><span class="arr" aria-hidden="true">→</span></a>
+        <a href="#trauer" class="jump-card"><span class="eyebrow">Kränze, Gestecke, Sarg- und Urnenschmuck</span><strong>Trauerfloristik</strong><span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -649,7 +650,6 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
     <div class="wrap">
       <div class="seg" role="tablist" aria-label="Anlass wählen">
         <button role="tab" id="t-hochzeit" data-tab="hochzeit" aria-selected="true" aria-controls="p-hochzeit">Hochzeit</button>
-        <button role="tab" id="t-trauer" data-tab="trauer" aria-selected="false" aria-controls="p-trauer">Trauer</button>
         <button role="tab" id="t-feiern" data-tab="feiern" aria-selected="false" aria-controls="p-feiern">Feiern</button>
         <button role="tab" id="t-geschenke" data-tab="geschenke" aria-selected="false" aria-controls="p-geschenke">Geschenke</button>
       </div>
@@ -665,31 +665,6 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         <ul class="ticks"><li>Brautstrauß und Anstecker</li><li>Kirchenschmuck, Traubogen und Stuhldeko</li><li>Tischdeko und gravierte Namensschilder</li></ul>
         <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, wir heiraten und hätten gern eine Beratung zu Blumen und Deko. Unser Datum:">Hochzeit anfragen</a></div>
       </div>
-      <div class="panel" id="p-trauer" role="tabpanel" aria-labelledby="t-trauer" hidden>
-        <div class="sec-head"><div><h2>Abschied <em>in Würde</em></h2></div><p>In schweren Momenten nehmen wir uns Zeit für dich. Wir beraten persönlich und ruhig, auch kurzfristig.</p></div>
-        <div class="calm wood"><p>„Blumen sagen, was Worte nicht können.“</p></div>
-        <div class="lib-head"><h3>Unsere Trauerfloristik</h3><p>Schau dich in Ruhe um. Jedes Stück binden wir nach deinen Wünschen, in Farbe, Größe und Blumen.</p></div>
-        <div class="chips lib-filter" id="lib-filter" role="group" aria-label="Trauerfloristik filtern">
-          {["Alle", ...trauer.gruppen].map((g, i) => <Fragment><input type="radio" name="lib" id={`lib-${i}`} value={i === 0 ? "" : g} checked={i === 0}><label for={`lib-${i}`}>{g}</label></Fragment>)}
-        </div>
-        <div class="browse" id="lib">
-          {trauer.stuecke.map((t) => (
-            <article class="card mini" data-gruppe={t.gruppe}>
-              <div class="ambi"><div class="pic"><img src={`img/${t.bild}`} alt={(t.illustration ? "Illustration: " : "") + t.alt} loading="lazy"></div></div>
-              <span class="tag">{t.gruppe}</span>
-              <h3>{t.name}</h3>
-              <p>{t.text}</p>
-              <div class="foot"><span class="price">{t.preis}</span><a class="btn btn-ghost btn-sm wa trauer-wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" aria-label={`${t.name} anfragen`} data-text={`Hallo Silke, ich interessiere mich für: ${t.name}.`}>Anfragen</a></div>
-            </article>
-          ))}
-        </div>
-        {trauer.stuecke.some((t) => t.illustration) && <p class="small">Die gezeichneten Bilder sind Beispiele. Größe, Farben und Blumen besprichst du mit Silke.</p>}
-        <div class="lib-head"><h3>Worte für die Schleife</h3><p>Such dir einen Text aus, er kommt automatisch mit in deine Nachricht. Eigene Worte sind genauso möglich.</p></div>
-        <div class="chips" id="lib-schleife" role="group" aria-label="Schleifentext wählen">
-          {["Noch offen", ...trauer.schleifen].map((g, i) => <Fragment><input type="radio" name="schleife" id={`schleife-${i}`} value={i === 0 ? "" : g} checked={i === 0}><label for={`schleife-${i}`}>{g}</label></Fragment>)}
-        </div>
-        <div class="cta-row"><a class="btn btn-wa wa trauer-wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich brauche Blumen für eine Trauerfeier.">Trauerfloristik anfragen</a></div>
-      </div>
       <div class="panel" id="p-feiern" role="tabpanel" aria-labelledby="t-feiern" hidden>
         <div class="sec-head"><div><h2>Feiern <em>&amp; Events</em></h2></div><p>Geburtstag, Taufe, Jubiläum oder Firmenfeier: Wir gestalten Tische und Räume passend zu deinem Anlass.</p></div>
         <div class="pair"><figure class="ambi-fig"><div class="gl" style="background-image:url(img/feiern.svg)" aria-hidden="true"></div><div class="ph"><img src="img/feiern.svg" alt="Illustration: Festtafel mit Lichterkette, Blumenvasen, Kerzen, Eukalyptus-Girlande und Holz-Platzkarten" loading="lazy"></div></figure></div>
@@ -702,6 +677,35 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         <ul class="ticks"><li>Präsentkörbe mit süßen und herzhaften Gaumenfreuden</li><li>Mitbringsel für Heim, Küche und Garten</li><li>Holzgrußkarten mit Wunschtext</li><li>Valentinstag, Muttertag und Geburtstag</li></ul>
         <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich suche ein Geschenk. Für wen und Budget:">Geschenk anfragen</a></div>
       </div>
+    </div>
+  </section>
+  </div>
+  <div class="view" data-view="trauer" hidden>
+  <section>
+    <div class="wrap">
+      <p class="lead2" style="margin:0 0 32px">In schweren Momenten nehmen wir uns Zeit für dich. Wir beraten persönlich und ruhig, auch kurzfristig.</p>
+      <div class="calm wood"><p>„Blumen sagen, was Worte nicht können.“</p></div>
+      <div class="lib-head"><h3>Unsere Trauerfloristik</h3><p>Schau dich in Ruhe um. Jedes Stück binden wir nach deinen Wünschen, in Farbe, Größe und Blumen.</p></div>
+      <div class="chips lib-filter" id="lib-filter" role="group" aria-label="Trauerfloristik filtern">
+        {["Alle", ...trauer.gruppen].map((g, i) => <Fragment><input type="radio" name="lib" id={`lib-${i}`} value={i === 0 ? "" : g} checked={i === 0}><label for={`lib-${i}`}>{g}</label></Fragment>)}
+      </div>
+      <div class="browse" id="lib">
+        {trauer.stuecke.map((t) => (
+          <article class="card mini" data-gruppe={t.gruppe}>
+            <div class="ambi"><div class="pic"><img src={`img/${t.bild}`} alt={(t.illustration ? "Illustration: " : "") + t.alt} loading="lazy"></div></div>
+            <span class="tag">{t.gruppe}</span>
+            <h3>{t.name}</h3>
+            <p>{t.text}</p>
+            <div class="foot"><span class="price">{t.preis}</span><a class="btn btn-ghost btn-sm wa trauer-wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" aria-label={`${t.name} anfragen`} data-text={`Hallo Silke, ich interessiere mich für: ${t.name}.`}>Anfragen</a></div>
+          </article>
+        ))}
+      </div>
+      {trauer.stuecke.some((t) => t.illustration) && <p class="small">Die gezeichneten Bilder sind Beispiele. Größe, Farben und Blumen besprichst du mit Silke.</p>}
+      <div class="lib-head"><h3>Worte für die Schleife</h3><p>Such dir einen Text aus, er kommt automatisch mit in deine Nachricht. Eigene Worte sind genauso möglich.</p></div>
+      <div class="chips" id="lib-schleife" role="group" aria-label="Schleifentext wählen">
+        {["Noch offen", ...trauer.schleifen].map((g, i) => <Fragment><input type="radio" name="schleife" id={`schleife-${i}`} value={i === 0 ? "" : g} checked={i === 0}><label for={`schleife-${i}`}>{g}</label></Fragment>)}
+      </div>
+      <div class="cta-row"><a class="btn btn-wa wa trauer-wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich brauche Blumen für eine Trauerfeier.">Trauerfloristik anfragen</a></div>
     </div>
   </section>
   </div>
@@ -734,7 +738,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   </div>
 </footer>
 
-<nav class="bottombar" aria-label="Hauptnavigation"><div class="bb-inner"><a href="#start" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#woche" data-nav="woche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-5 4-6 6-10z"/><path d="M12 13v8"/></svg><span>Aktionen</span></a><a href="#stoebern" data-nav="stoebern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-2 11H6z"/><path d="M9 9l3-5 3 5"/></svg><span>Stöbern</span></a><a href="#anlaesse" data-nav="anlaesse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 3h-3z"/></svg><span>Anlässe</span></a></div></nav>
+<nav class="bottombar" aria-label="Hauptnavigation"><div class="bb-inner"><a href="#start" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#woche" data-nav="woche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-5 4-6 6-10z"/><path d="M12 13v8"/></svg><span>Aktionen</span></a><a href="#stoebern" data-nav="stoebern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-2 11H6z"/><path d="M9 9l3-5 3 5"/></svg><span>Stöbern</span></a><a href="#anlaesse" data-nav="anlaesse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 3h-3z"/></svg><span>Anlässe</span></a><a href="#trauer" data-nav="trauer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 3 4 5 4 7.2a4 4 0 0 1-8 0C8 8 9.4 6 12 3z"/><path d="M8 17h8v4H8zM12 14v3"/></svg><span>Trauer</span></a></div></nav>
 
 <script is:inline>
 (function(){
@@ -944,10 +948,11 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   var TITLES = {
     woche: ["Jeden Donnerstag neu", "Aktionen der <em>Woche</em>"],
     stoebern: ["Unser Sortiment", "Zum <em>Stöbern</em>"],
-    anlaesse: ["Hochzeit · Trauer · Feiern · Geschenke", "Für jeden <em>Anlass</em>"],
+    anlaesse: ["Hochzeit · Feiern · Geschenke", "Für jeden <em>Anlass</em>"],
+    trauer: ["Trauerfloristik", "Abschied <em>in Würde</em>"],
     impressum: ["Rechtliches", "Impressum"]
   };
-  var SUBS = ["hochzeit","trauer","feiern","geschenke"];
+  var SUBS = ["hochzeit","feiern","geschenke"];
   function setTab(k){
     document.querySelectorAll(".seg button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === k ? "true" : "false"); });
     document.querySelectorAll(".panel").forEach(function(pn){ pn.hidden = pn.id !== "p-" + k; });
@@ -957,7 +962,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
     var h = (location.hash || "").replace("#","");
     var view = h, sub = null;
     if (SUBS.indexOf(h) > -1) { view = "anlaesse"; sub = h; }
-    if (["start","woche","stoebern","anlaesse","impressum"].indexOf(view) < 0) view = "start";
+    if (["start","woche","stoebern","anlaesse","trauer","impressum"].indexOf(view) < 0) view = "start";
     document.querySelectorAll(".view").forEach(function(v){ v.hidden = v.dataset.view !== view; });
     document.querySelectorAll(".bb-inner a").forEach(function(a){ if (a.dataset.nav === view) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
     var start = view === "start";

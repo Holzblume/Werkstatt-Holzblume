@@ -7,7 +7,7 @@ Blumen treffen Holz. Die Webseite der Werkstatt Holzblume in Mering, gebaut mit 
 | Pfad | Inhalt |
 |---|---|
 | `src/pages/index.astro` | Die ganze Seite: Texte, Design und Funktionen |
-| `src/data/trauer.json` | Trauer-Bibliothek: Stücke, Gruppen und Schleifentexte |
+| `src/data/trauer.json` | Reiter „Trauer“: Stücke, Gruppen und Schleifentexte |
 | `public/img/` | Fotos, Illustrationen und das Kranz-Video |
 | `tools/illustrationen.py` | Erzeugt die SVG-Illustrationen neu |
 | `.github/workflows/deploy.yml` | Veröffentlicht die Seite automatisch bei jedem Push auf `main` |
