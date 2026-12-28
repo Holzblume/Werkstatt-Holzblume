@@ -529,16 +529,16 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
 
   <section id="slot" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">In vier Schritten</p><h2 style="margin-top:8px">Abholung <em>reservieren</em></h2></div><p>Produkt und Abholzeit wählen, per WhatsApp absenden. Silke bestätigt dir den Termin. Bezahlt wird bei Abholung.</p></div>
+      <div class="sec-head"><div><p class="eyebrow">In vier Schritten</p><h2 style="margin-top:8px">Abholung <em>reservieren</em></h2></div><p>Produkt und Abholzeit wählen, unverbindlich per WhatsApp anfragen. Silke nennt dir den Preis und bestätigt den Termin. Bezahlt wird bei Abholung.</p></div>
       <form class="slotbox" id="slotform" novalidate>
         <fieldset><legend>1. Was darf es sein?</legend><div class="chips" id="s-prod"></div></fieldset>
         <fieldset><legend>2. Tag</legend><div class="chips" id="s-day"></div></fieldset>
         <fieldset><legend>3. Uhrzeit</legend><div class="slots" id="s-time"></div></fieldset>
         <fieldset><legend>4. Deine Angaben</legend>
           <div class="fields"><label>Name<input id="s-name" autocomplete="name" required></label><label>Telefon<input id="s-tel" type="tel" autocomplete="tel" required></label></div>
-          <label class="agree"><input type="checkbox" id="s-ok"> <span>Meine Angaben stimmen. (Entwurf: AGB und Widerrufshinweise folgen vor dem Start.)</span></label>
+          <label class="agree"><input type="checkbox" id="s-ok"> <span>Meine Angaben stimmen.</span></label>
         </fieldset>
-        <div class="slotfoot"><p id="s-sum" class="ssum">Bitte Tag und Uhrzeit wählen.</p><button class="btn btn-wa" id="s-go" type="submit" disabled>Weiter zur Bestellung</button></div>
+        <div class="slotfoot"><p id="s-sum" class="ssum">Bitte Tag und Uhrzeit wählen.</p><button class="btn btn-wa" id="s-go" type="submit" disabled>Weiter zur Anfrage</button></div>
         <p class="s-err" id="s-err" role="alert"></p>
       </form>
       <div class="slotdone" id="slotdone" hidden aria-live="polite">
@@ -546,8 +546,8 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         <h3 id="d-title"></h3>
         <p id="d-text"></p>
         <pre class="msg" id="d-msg"></pre>
-        <div class="cta-row"><a class="btn btn-wa" id="d-wa" target="_blank" rel="noopener" href="#">Zahlungspflichtig bestellen (per WhatsApp)</a><button class="btn btn-ghost" type="button" id="d-new">Ändern</button></div>
-        <p class="small">Deine Bestellung ist verbindlich, sobald Silke sie per WhatsApp bestätigt. <a id="d-cal" target="_blank" rel="noopener" href="#">Abholtermin in meinen Google Kalender</a></p>
+        <div class="cta-row"><a class="btn btn-wa" id="d-wa" target="_blank" rel="noopener" href="#">Unverbindlich anfragen (per WhatsApp)</a><button class="btn btn-ghost" type="button" id="d-new">Ändern</button></div>
+        <p class="small">Silke nennt dir den Preis und bestätigt den Termin. Verbindlich wird es erst, wenn du danach zusagst. <a id="d-cal" target="_blank" rel="noopener" href="#">Abholtermin in meinen Google Kalender</a></p>
       </div>
     </div>
   </section>
@@ -1020,8 +1020,8 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
       if (!document.getElementById("s-ok").checked){ err.textContent = "Bitte bestätige deine Angaben."; return; }
       err.textContent = "";
       var when = label(st.day) + " um " + st.time + " Uhr";
-      var silkeCal = gcal(st.day, st.time, "Abholung: " + n + " · " + st.prod, "Telefon: " + t + "\nBestellt über die Webseite.");
-      var msg = "Hallo Silke, hiermit bestelle ich zahlungspflichtig:\n" + st.prod + "\nAbholung: " + when + "\nName: " + n + "\nTelefon: " + t + "\nBezahlung bei Abholung.\n\nFür deinen Kalender: " + silkeCal;
+      var silkeCal = gcal(st.day, st.time, "Abholung (Anfrage): " + n + " · " + st.prod, "Telefon: " + t + "\nAngefragt über die Webseite.");
+      var msg = "Hallo Silke, ich möchte gern unverbindlich anfragen:\n" + st.prod + "\nWunschtermin Abholung: " + when + "\nName: " + n + "\nTelefon: " + t + "\nBezahlung bei Abholung.\n\nFür deinen Kalender: " + silkeCal;
       document.getElementById("d-title").textContent = "Fast geschafft, " + n + ".";
       document.getElementById("d-text").textContent = "Diese Nachricht geht an Silke. Tippe auf den grünen Knopf und dann in WhatsApp auf Senden.";
       document.getElementById("d-msg").textContent = msg.split("\n\nFür deinen Kalender")[0];
