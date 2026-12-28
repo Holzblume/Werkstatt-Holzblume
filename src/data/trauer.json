@@ -1,5 +1,6 @@
 {
   "gruppen": ["Kränze & Herzen", "Gestecke", "Sarg & Urne", "Sträuße", "Grabschmuck"],
+  "arbeiten": [],
   "stuecke": [
     { "name": "Trauerkranz mit Schleife", "gruppe": "Kränze & Herzen", "text": "Rund gebunden auf frischem Grün, mit Blüten in deinen Farben und bedruckter Schleife.", "preis": "auf Anfrage", "bild": "trauer/kranz.svg", "alt": "Runder Trauerkranz mit weißen Rosen, Eukalyptus und heller Schleife", "illustration": true },
     { "name": "Blumenherz", "gruppe": "Kränze & Herzen", "text": "Dicht gestecktes Herz, oft der letzte Gruß der engsten Familie.", "preis": "auf Anfrage", "bild": "trauer/herz.svg", "alt": "Herz aus dunkelroten und rosafarbenen Rosen mit Schleierkraut", "illustration": true },
