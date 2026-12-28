@@ -1,15 +1,27 @@
 {
   "gruppen": ["Kränze & Herzen", "Gestecke", "Sarg & Urne", "Sträuße", "Grabschmuck"],
-  "arbeiten": [],
+  "arbeiten": [
+    {"bild": "trauer/kranz-bunt.jpg", "titel": "Blütenkranz in bunten Farben", "gruppe": "Kränze & Herzen", "alt": "Dichter Blütenkranz mit Rosen und kleinen Blüten in Orange, Rosa, Gelb und Violett"},
+    {"bild": "trauer/herz-weiss.jpg", "titel": "Weißes Herz mit Calla", "gruppe": "Kränze & Herzen", "alt": "Großes Herz aus weißen Calla, Rosen und Grün, in der Mitte eine graue Urne"},
+    {"bild": "trauer/urne-calla.jpg", "titel": "Urnenschmuck in Weiß mit Calla", "gruppe": "Sarg & Urne", "alt": "Helle Urne auf einem Gesteck aus weißen Calla, Rosen und Eukalyptus"},
+    {"bild": "trauer/gesteck-rose.jpg", "titel": "Gesteck in Rosa und Creme", "gruppe": "Gestecke", "alt": "Aufrechtes Gesteck mit Rosen, Gerbera und Anthurien in Rosa und Creme"},
+    {"bild": "trauer/urne-bunt.jpg", "titel": "Urnenschmuck in Apricot und Gelb", "gruppe": "Sarg & Urne", "alt": "Helle Urne auf einem Gesteck mit Rosen in Apricot, gelben Tulpen und Grün"},
+    {"bild": "trauer/gesteck-sonnenblumen.jpg", "titel": "Gesteck mit Sonnenblumen", "gruppe": "Gestecke", "alt": "Langes Gesteck mit Sonnenblumen, Rosen, Gerbera und violetten Hortensien"},
+    {"bild": "trauer/urne-eukalyptus.jpg", "titel": "Urnenschmuck mit Rosen und Eukalyptus", "gruppe": "Sarg & Urne", "alt": "Helle Urne zwischen weißen Rosen, Calla und lang fallendem Eukalyptus"},
+    {"bild": "trauer/urne-herbst.jpg", "titel": "Urnenschmuck in Beerentönen", "gruppe": "Sarg & Urne", "alt": "Helle Urne auf einem Gesteck mit Blüten in Beerentönen, Hortensie und Efeu"},
+    {"bild": "trauer/urne-weiss.jpg", "titel": "Urnenschmuck mit Calla und Schleierkraut", "gruppe": "Sarg & Urne", "alt": "Graue Urne auf einem weißen Gesteck mit Calla, Rosen und Schleierkraut"},
+    {"bild": "trauer/urne-pastell.jpg", "titel": "Urnenschmuck in zarten Pastelltönen", "gruppe": "Sarg & Urne", "alt": "Helle Urne auf einem Gesteck in Creme und Hellblau mit Efeuranken"},
+    {"bild": "trauer/urne-orchidee.jpg", "titel": "Urne mit Orchideen", "gruppe": "Sarg & Urne", "alt": "Helle Urne mit Rose, rosafarbenen Orchideen und einem Kranz aus Schleierkraut"}
+  ],
   "stuecke": [
-    { "name": "Trauerkranz mit Schleife", "gruppe": "Kränze & Herzen", "text": "Rund gebunden auf frischem Grün, mit Blüten in deinen Farben und bedruckter Schleife.", "preis": "auf Anfrage", "bild": "trauer/kranz.svg", "alt": "Runder Trauerkranz mit weißen Rosen, Eukalyptus und heller Schleife", "illustration": true },
-    { "name": "Blumenherz", "gruppe": "Kränze & Herzen", "text": "Dicht gestecktes Herz, oft der letzte Gruß der engsten Familie.", "preis": "auf Anfrage", "bild": "trauer/herz.svg", "alt": "Herz aus dunkelroten und rosafarbenen Rosen mit Schleierkraut", "illustration": true },
-    { "name": "Trauergesteck", "gruppe": "Gestecke", "text": "Flach gestecktes Arrangement für die Trauerfeier und später fürs Grab.", "preis": "auf Anfrage", "bild": "trauer/gesteck.svg", "alt": "Längliches Gesteck mit cremefarbenen und rosafarbenen Rosen und Kerze", "illustration": true },
-    { "name": "Sarggesteck", "gruppe": "Sarg & Urne", "text": "Großes Gesteck für den Sarg, abgestimmt auf Kränze und Raumschmuck.", "preis": "auf Anfrage", "bild": "trauer/sarg.svg", "alt": "Langes Gesteck aus weißen und cremefarbenen Blüten auf einem hellen Holzsarg", "illustration": true },
-    { "name": "Urnenkranz", "gruppe": "Sarg & Urne", "text": "Kleiner Kranz, der die Urne umschließt, zart oder kräftig in der Farbe.", "preis": "auf Anfrage", "bild": "trauer/urne.svg", "alt": "Holzurne in einem Kranz aus rosafarbenen Rosen und Eukalyptus", "illustration": true },
-    { "name": "Trauerstrauß", "gruppe": "Sträuße", "text": "Gebundener Strauß zum Ablegen, auf Wunsch mit Schleife oder Karte.", "preis": "auf Anfrage", "bild": "trauer/strauss.svg", "alt": "Gebundener Strauß aus weißen und violetten Blüten mit Schleife", "illustration": true },
-    { "name": "Rose für den Abschied", "gruppe": "Sträuße", "text": "Einzelne Blumen oder kleine Handsträuße für den Gang ans Grab.", "preis": "auf Anfrage", "bild": "trauer/rose.svg", "alt": "Einzelne dunkelrote Rose mit schmaler heller Schleife", "illustration": true },
-    { "name": "Grabgesteck", "gruppe": "Grabschmuck", "text": "Haltbarer Schmuck fürs Grab, zum Beispiel zu Allerheiligen und Totensonntag.", "preis": "auf Anfrage", "bild": "trauer/grab.svg", "alt": "Schale mit Tannengrün, Heide und Zapfen neben einem roten Grablicht", "illustration": true }
+    {"name": "Trauerkranz mit Schleife", "gruppe": "Kränze & Herzen", "text": "Rund gebunden auf frischem Grün, mit Blüten in deinen Farben und auf Wunsch mit bedruckter Schleife.", "preis": "auf Anfrage", "bild": "trauer/stueck-kranz.jpg", "alt": "Kranz mit roten Amaryllis, Rosen und Gerbera in Apricot und Creme", "illustration": false},
+    {"name": "Blumenherz", "gruppe": "Kränze & Herzen", "text": "Dicht gestecktes Herz, oft der letzte Gruß der engsten Familie.", "preis": "auf Anfrage", "bild": "trauer/stueck-herz.jpg", "alt": "Buntes Blumenherz mit Rosen, Ranunkeln und Margeriten, in der Mitte eine graue Urne", "illustration": false},
+    {"name": "Trauergesteck", "gruppe": "Gestecke", "text": "Gestecktes Arrangement für die Trauerfeier und später fürs Grab.", "preis": "auf Anfrage", "bild": "trauer/stueck-gesteck.jpg", "alt": "Gesteck mit Lilien, Sonnenblumen, Gerbera und Gräsern", "illustration": false},
+    {"name": "Sarggesteck", "gruppe": "Sarg & Urne", "text": "Großes Gesteck für den Sarg, abgestimmt auf Kränze und Raumschmuck.", "preis": "auf Anfrage", "bild": "trauer/sarg.svg", "alt": "Langes Gesteck aus weißen und cremefarbenen Blüten auf einem hellen Holzsarg", "illustration": true},
+    {"name": "Urnenkranz", "gruppe": "Sarg & Urne", "text": "Kleiner Kranz, der die Urne umschließt, zart oder kräftig in der Farbe.", "preis": "auf Anfrage", "bild": "trauer/stueck-urne.jpg", "alt": "Graue Urne in einem Kranz aus gelben und rosafarbenen Blüten", "illustration": false},
+    {"name": "Trauerstrauß", "gruppe": "Sträuße", "text": "Gebundener Strauß zum Ablegen, auf Wunsch mit Schleife oder Karte.", "preis": "auf Anfrage", "bild": "trauer/strauss.svg", "alt": "Gebundener Strauß aus weißen und violetten Blüten mit Schleife", "illustration": true},
+    {"name": "Rose für den Abschied", "gruppe": "Sträuße", "text": "Einzelne Blumen oder kleine Handsträuße für den Gang ans Grab.", "preis": "auf Anfrage", "bild": "trauer/rose.svg", "alt": "Einzelne dunkelrote Rose mit schmaler heller Schleife", "illustration": true},
+    {"name": "Grabgesteck", "gruppe": "Grabschmuck", "text": "Haltbarer Schmuck fürs Grab, zum Beispiel zu Allerheiligen und Totensonntag.", "preis": "auf Anfrage", "bild": "trauer/grab.svg", "alt": "Schale mit Tannengrün, Heide und Zapfen neben einem roten Grablicht", "illustration": true}
   ],
   "schleifen": ["In Liebe und Dankbarkeit", "In stillem Gedenken", "Ein letzter Gruß", "Unvergessen", "Danke für alles", "Du bleibst in unseren Herzen", "Ruhe in Frieden"]
 }

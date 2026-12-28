@@ -1,7 +1,10 @@
 ---
-// Werkstatt Holzblume – Startseite (eine Seite mit Hash-Navigation: #start, #woche, #stoebern, #anlaesse, #trauer, #impressum)
+// Werkstatt Holzblume – Startseite (eine Seite mit Hash-Navigation: #start, #woche, #stoebern, #hochzeit, #anlaesse, #trauer, #impressum)
 // Die Trauer-Bibliothek (Stücke, Gruppen, Schleifentexte) steht in src/data/trauer.json
 import trauer from "../data/trauer.json";
+// Hochzeitsseite: Kapitel, Texte und Fotos stehen in src/data/hochzeit.json, das erste Foto eines Kapitels steht groß. Zu jedem Foto gehört eine kleine Fassung mit der Endung -k.jpg
+import hochzeit from "../data/hochzeit.json";
+const klein = (b) => b.replace(/\.jpg$/, "-k.jpg");
 ---
 <!doctype html>
 <html lang="de">
@@ -232,18 +235,54 @@ legend{font-weight:600; margin-bottom:10px}
 .family li{display:flex; gap:10px; align-items:baseline}
 .family li::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--glow); box-shadow:0 0 10px var(--glow); flex:none; transform:translateY(-1px)}
 
-/* Hochzeit */
-.wed{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:220px; gap:18px}
-.wed figure{margin:0; position:relative; isolation:isolate}
-.wed figure:nth-child(1){grid-column:span 2; grid-row:span 2}
-.wed figure:nth-child(3){grid-row:span 2}
-.wed .ph{position:absolute; inset:0; border-radius:var(--r); overflow:hidden}
-.wed .ph img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s}
-.wed .gl{position:absolute; inset:8%; z-index:-1; background-size:cover; background-position:center; filter:blur(30px) saturate(1.7); opacity:var(--glow-strength); transition:opacity .4s, inset .4s}
-.wed figure:hover .gl{opacity:calc(var(--glow-strength) + .3); inset:0}
-.wed figure:hover img{transform:scale(1.04)}
-.wed figcaption{position:absolute; left:12px; bottom:12px; font-size:.8rem; font-weight:600; color:#fff; background:rgba(20,12,8,.55); backdrop-filter:blur(4px); padding:5px 11px; border-radius:999px}
-@media (max-width:860px){ .wed{grid-template-columns:1fr 1fr; grid-auto-rows:180px} .wed figure:nth-child(3){grid-row:span 1} .wed figure:nth-child(4){grid-column:span 2} }
+/* Hochzeit: ein Kapitel je Station des Tages, großes Bild plus Streifen zum Wischen */
+.scene .wedpic{display:none}
+body[data-view="hochzeit"] .scene img{display:none}
+body[data-view="hochzeit"] .scene .wedpic{display:block; opacity:1; object-position:50% 50%; animation:none; transform:none}
+body[data-view="hochzeit"] .spill{display:none}
+body[data-view="hochzeit"] .page-head{padding-block:clamp(120px,24vh,260px) 72px}
+.hz-intro{display:flex; justify-content:space-between; align-items:end; gap:24px; flex-wrap:wrap}
+.hz-intro .lead2{margin:0}
+.hz-jump{display:flex; gap:8px; flex-wrap:wrap; margin-top:28px}
+.hz-jump button{font:600 .95rem var(--body); color:var(--fg); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:10px 18px; min-height:44px; cursor:pointer}
+.hz-jump button:hover{border-color:var(--glow)}
+.hz-kap{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:28px 48px; align-items:center; padding-block:48px; scroll-margin-top:12px}
+.hz-kap:nth-child(even){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.hz-kap:nth-child(even) .hz-gross{order:2}
+.hz-kap h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+.hz-kap .lead2{margin-top:14px}
+.shot{position:relative; display:block; width:100%; padding:0; border:0; border-radius:var(--r); overflow:hidden; background:var(--bg-2); cursor:zoom-in}
+.shot img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s}
+.shot:hover img{transform:scale(1.03)}
+.shot.merk::after{content:"♥"; position:absolute; right:10px; top:10px; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:rgba(20,12,8,.7); color:#ff6fa8; font-size:17px}
+.hz-gross{aspect-ratio:5/4}
+.hz-reihe{grid-column:1/-1; order:3; min-width:0; position:relative}
+.hz-streifen{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--line) transparent; padding-bottom:10px}
+.hz-streifen .shot{flex:none; width:clamp(132px,38vw,230px); aspect-ratio:4/5; scroll-snap-align:start}
+.hz-pfeile{display:flex; gap:8px; margin-top:20px}
+.hz-pfeile button,.lb-nav button{width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--fg); font-size:1.15rem; cursor:pointer}
+.hz-pfeile[hidden]{display:none}
+.hz-form{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:0; border:1px solid var(--line); border-radius:calc(var(--r) + 6px); overflow:hidden; background:var(--panel)}
+.hz-form form{padding:clamp(20px,3vw,34px); display:flex; flex-direction:column; gap:24px}
+.hz-vor{padding:clamp(20px,3vw,34px); display:flex; flex-direction:column; gap:16px}
+.hz-vor h3{color:var(--engrave)}
+.hz-vor .btn{align-self:flex-start}
+.fields input[type=date]{color-scheme:dark}
+.hz-gemerkt{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px}
+.hz-gemerkt button{position:relative; width:64px; height:80px; padding:0; border:0; border-radius:10px; overflow:hidden; cursor:pointer}
+.hz-gemerkt img{width:100%; height:100%; object-fit:cover; display:block}
+.hz-gemerkt button::after{content:"×"; position:absolute; right:3px; top:3px; width:22px; height:22px; border-radius:50%; background:rgba(20,12,8,.8); color:#fff; line-height:21px; font-size:15px}
+#lb-merk[aria-pressed="true"]{border-color:#ff6fa8; color:#ff9cc3}
+.lb-nav{display:flex; gap:8px; margin-left:auto}
+@media (max-width:860px){
+  .hz-kap,.hz-kap:nth-child(even){grid-template-columns:minmax(0,1fr); gap:20px; padding-block:36px}
+  .hz-kap:nth-child(even) .hz-gross{order:0}
+  .hz-gross{aspect-ratio:4/5}
+  body[data-view="hochzeit"] .page-head{padding-block:96px 40px}
+  .hz-intro{gap:18px}
+  .hz-pfeile{display:none}
+  .hz-form{grid-template-columns:minmax(0,1fr)}
+}
 
 /* Fotoband */
 .band{position:relative; min-height:420px; display:grid; align-items:end; overflow:hidden; isolation:isolate; color:#f6ede2}
@@ -395,6 +434,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
     <img src="img/fruehling.jpg" data-s="fruehling" alt="" loading="lazy">
     <img src="img/sommer.jpg" data-s="sommer" alt="" loading="lazy">
     <img src="img/herbst.jpg" data-s="herbst" alt="" loading="lazy">
+    <img class="wedpic" id="wedpic" data-src="img/hochzeit/bogen-hortensien.jpg" alt="">
   </div>
   <div class="spill" aria-hidden="true">
     <img src="img/winter.jpg" data-s="winter" class="on" alt="">
@@ -467,9 +507,10 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         <p class="lead2">Silke bindet Sträuße und Kränze, in der Werkstatt entstehen gravierte Holzunikate. Du bestellst, wir fertigen, du holst ab.</p>
       </div>
       <div class="jump">
-        <a href="#woche" class="jump-card"><span class="eyebrow">Jeden Donnerstag neu</span><strong>Aktionen der Woche</strong><span class="arr" aria-hidden="true">→</span></a>
+        <a href="#woche" class="jump-card"><span class="eyebrow">Jede Woche neu</span><strong>Aktionen der Woche</strong><span class="arr" aria-hidden="true">→</span></a>
         <a href="#stoebern" class="jump-card"><span class="eyebrow">Was es sonst gibt</span><strong>Zum Stöbern</strong><span class="arr" aria-hidden="true">→</span></a>
-        <a href="#anlaesse" class="jump-card"><span class="eyebrow">Hochzeit, Feiern, Geschenke</span><strong>Für jeden Anlass</strong><span class="arr" aria-hidden="true">→</span></a>
+        <a href="#hochzeit" class="jump-card"><span class="eyebrow">Strauß, Trauung, Festtafel</span><strong>Hochzeit</strong><span class="arr" aria-hidden="true">→</span></a>
+        <a href="#anlaesse" class="jump-card"><span class="eyebrow">Für jeden Anlass</span><strong>Feiern &amp; Geschenke</strong><span class="arr" aria-hidden="true">→</span></a>
         <a href="#trauer" class="jump-card"><span class="eyebrow">Kränze, Gestecke, Sarg- und Urnenschmuck</span><strong>Trauergalerie</strong><span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -488,16 +529,16 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
 
   <section id="slot" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">In vier Schritten</p><h2 style="margin-top:8px">Abholung <em>reservieren</em></h2></div><p>Produkt und Abholzeit wählen, per WhatsApp absenden. Silke bestätigt dir den Termin. Bezahlt wird bei Abholung.</p></div>
+      <div class="sec-head"><div><p class="eyebrow">In vier Schritten</p><h2 style="margin-top:8px">Abholung <em>reservieren</em></h2></div><p>Produkt und Abholzeit wählen, unverbindlich per WhatsApp anfragen. Silke nennt dir den Preis und bestätigt den Termin. Bezahlt wird bei Abholung.</p></div>
       <form class="slotbox" id="slotform" novalidate>
         <fieldset><legend>1. Was darf es sein?</legend><div class="chips" id="s-prod"></div></fieldset>
         <fieldset><legend>2. Tag</legend><div class="chips" id="s-day"></div></fieldset>
         <fieldset><legend>3. Uhrzeit</legend><div class="slots" id="s-time"></div></fieldset>
         <fieldset><legend>4. Deine Angaben</legend>
           <div class="fields"><label>Name<input id="s-name" autocomplete="name" required></label><label>Telefon<input id="s-tel" type="tel" autocomplete="tel" required></label></div>
-          <label class="agree"><input type="checkbox" id="s-ok"> Ich habe die AGB gelesen. Frische Blumen und Einzelanfertigungen sind vom Widerruf ausgeschlossen.</label>
+          <label class="agree"><input type="checkbox" id="s-ok"> <span>Meine Angaben stimmen.</span></label>
         </fieldset>
-        <div class="slotfoot"><p id="s-sum" class="ssum">Bitte Tag und Uhrzeit wählen.</p><button class="btn btn-wa" id="s-go" type="submit" disabled>Weiter zur Bestellung</button></div>
+        <div class="slotfoot"><p id="s-sum" class="ssum">Bitte Tag und Uhrzeit wählen.</p><button class="btn btn-wa" id="s-go" type="submit" disabled>Weiter zur Anfrage</button></div>
         <p class="s-err" id="s-err" role="alert"></p>
       </form>
       <div class="slotdone" id="slotdone" hidden aria-live="polite">
@@ -505,8 +546,8 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         <h3 id="d-title"></h3>
         <p id="d-text"></p>
         <pre class="msg" id="d-msg"></pre>
-        <div class="cta-row"><a class="btn btn-wa" id="d-wa" target="_blank" rel="noopener" href="#">Zahlungspflichtig bestellen (per WhatsApp)</a><button class="btn btn-ghost" type="button" id="d-new">Ändern</button></div>
-        <p class="small">Deine Bestellung ist verbindlich, sobald Silke sie per WhatsApp bestätigt. <a id="d-cal" target="_blank" rel="noopener" href="#">Abholtermin in meinen Google Kalender</a></p>
+        <div class="cta-row"><a class="btn btn-wa" id="d-wa" target="_blank" rel="noopener" href="#">Unverbindlich anfragen (per WhatsApp)</a><button class="btn btn-ghost" type="button" id="d-new">Ändern</button></div>
+        <p class="small">Silke nennt dir den Preis und bestätigt den Termin. Verbindlich wird es erst, wenn du danach zusagst. <a id="d-cal" target="_blank" rel="noopener" href="#">Abholtermin in meinen Google Kalender</a></p>
       </div>
     </div>
   </section>
@@ -540,17 +581,10 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   <section>
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Woche vom 3. Dezember · 2. Advent</p><h2 style="margin-top:8px">Dazu passt <em>Kranz &amp; Holz</em></h2></div>
-        <p>Jeden Donnerstag neu.</p>
+        <div><p class="eyebrow">Passend zum Strauß</p><h2 style="margin-top:8px">Dazu passt <em>etwas aus Holz</em></h2></div>
+        <p>Jede Woche neu.</p>
       </div>
       <div class="week">
-        <article class="card">
-          <div class="ambi"><div class="pic"><img src="img/kranz.jpg" alt="Adventskranz mit vier dunkelroten Kerzen, Zapfen, Zimt, Sternanis und Lebkuchenmann auf dem Werkstatttisch"></div></div>
-          <span class="tag">Kranz der Woche</span>
-          <h3>Adventskranz „Lebkuchen“</h3>
-          <p>Tanne und Kiefer mit vier dunkelroten Stumpenkerzen, Zapfen, Mohnkapseln, Zimtstangen, Sternanis und einem Lebkuchenmann.</p>
-          <div class="foot"><span class="price">ab 45 €</span><a class="btn btn-ghost btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich interessiere mich für die Deko der Woche (Kranz der Woche, Adventskranz Lebkuchen).">Anfragen</a></div>
-        </article>
         <article class="card">
           <div class="ambi"><div class="pic"><img src="img/holzkarte.svg" alt="Illustration: gravierte Holzkarte aus Pappelholz mit Blatt-Logo und dem Text Für Oma Rosi, an einer Kordel aufgehängt"></div></div>
           <span class="tag">Holz der Woche</span>
@@ -558,8 +592,15 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
           <p>Pappelholz, mit Name oder eigenem Spruch graviert. Passt zu jedem Strauß.</p>
           <div class="foot"><span class="price">ab 9 €</span><a class="btn btn-ghost btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich interessiere mich für eine gravierte Holzgrußkarte.">Anfragen</a></div>
         </article>
+        <article class="card">
+          <div class="ambi"><div class="pic"><img src="img/hochzeit2.jpg" alt="Strauß mit Bartnelken und Pfingstrosen in einem Glas"></div></div>
+          <span class="tag">Ganz nach dir</span>
+          <h3>Dein Wunschstrauß</h3>
+          <p>Stil, Farbe und Budget wählen, Silke bindet daraus dein Unikat.</p>
+          <div class="foot"><span class="price">ab 25 €</span><a class="btn btn-ghost btn-sm" href="#wunsch">Zusammenstellen</a></div>
+        </article>
       </div>
-      <p class="small">Entwurf: Preise sind Beispiele. Strauß und Kranz sind echte Fotos, die Holzkarte ist vorerst eine Illustration.</p>
+      <p class="small">Entwurf: Preise sind Beispiele. Die Sträuße sind echte Fotos, die Holzkarte ist vorerst eine Illustration.</p>
     </div>
   </section>
   <section id="familie" style="padding-top:0">
@@ -570,15 +611,15 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         <button class="sound" type="button" id="sound">Ton an</button>
       </div>
       <div class="text">
-        <p class="eyebrow">Zum Kranz der Woche · Hinter den Kulissen</p>
+        <p class="eyebrow">Hinter den Kulissen</p>
         <h2 style="margin-top:8px">Adventskränze, <em>mit der ganzen Familie</em> gebunden</h2>
         <p>Jeder Kranz entsteht von Hand. Im Advent hilft die ganze Familie mit.</p>
         <ul>
           <li>Frische Kiefer und Tanne aus der Region</li>
-          <li>Kerzen, Zapfen, Gewürze und Lebkuchen nach Wunsch</li>
+          <li>Farben, Größe und Schmuck nach Wunsch</li>
           <li>Abholung Montag oder Mittwoch in Mering</li>
         </ul>
-        <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich hätte gern einen Adventskranz. Können wir über Größe und Farben sprechen?">Adventskranz anfragen</a></div>
+        <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich hätte gern einen Kranz. Können wir über Größe und Farben sprechen?">Kranz anfragen</a></div>
       </div>
     </div>
   </section>
@@ -657,27 +698,64 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
 
   </div>
 
+  <div class="view" data-view="hochzeit" hidden>
+  <section style="padding-bottom:0">
+    <div class="wrap">
+      <div class="hz-intro">
+        <p class="lead2">Vom Brautstrauß bis zur Festtafel: Blumen, Deko und gravierte Holzdetails aus einer Hand. Tippt auf ein Bild und merkt euch, was euch gefällt. Eure Auswahl kommt mit in die Anfrage.</p>
+        <button class="btn btn-wa" type="button" data-zu="hz-anfrage">Hochzeit anfragen</button>
+      </div>
+      <div class="hz-jump" role="group" aria-label="Zum Kapitel springen">
+        {hochzeit.kapitel.map((k) => <button type="button" data-zu={`hz-${k.id}`}>{k.knopf}</button>)}
+      </div>
+    </div>
+  </section>
+  <section style="padding-block:24px">
+    <div class="wrap">
+      {hochzeit.kapitel.map((k) => (
+        <article class="hz-kap" id={`hz-${k.id}`} aria-labelledby={`hzt-${k.id}`}>
+          <button type="button" class="shot hz-gross" aria-label={`${k.bilder[0].titel} groß ansehen`} data-titel={k.bilder[0].titel}><img src={`img/${k.bilder[0].bild}`} data-gross={`img/${k.bilder[0].bild}`} alt={k.bilder[0].alt} loading="lazy"></button>
+          <div>
+            <h2 id={`hzt-${k.id}`}>{k.titel}</h2>
+            <p class="lead2">{k.text}</p>
+            <div class="hz-pfeile" hidden><button type="button" data-dir="-1" aria-label="Bilder zurück">←</button><button type="button" data-dir="1" aria-label="Bilder weiter">→</button></div>
+          </div>
+          <div class="hz-reihe"><div class="hz-streifen" tabindex="0" role="group" aria-label={`Weitere Bilder: ${k.titel}`}>
+            {k.bilder.slice(1).map((b) => <button type="button" class="shot" aria-label={`${b.titel} groß ansehen`} data-titel={b.titel}><img src={`img/${klein(b.bild)}`} data-gross={`img/${b.bild}`} alt={b.alt} loading="lazy"></button>)}
+          </div></div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section id="hz-anfrage" style="scroll-margin-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Erzählt uns von eurem Tag</h2></div><p>Unverbindlich und ohne Formularstress. Was ihr noch nicht wisst, lasst ihr einfach frei.</p></div>
+      <div class="hz-form">
+        <form id="hz-formular">
+          <fieldset><legend>Wann und wo?</legend><div class="fields"><label>Datum<input type="date" id="hz-datum"></label><label>Ort oder Location<input id="hz-ort" autocomplete="off"></label></div></fieldset>
+          <fieldset><legend>Was wünscht ihr euch?</legend><div class="chips" id="hz-was">
+            {["Brautstrauß", "Anstecker", "Haar- oder Armschmuck", "Schmuck für die Trauung", "Tischdeko", "Gravuren aus Holz"].map((w, i) => <Fragment><input type="checkbox" id={`hz-w${i}`} value={w}><label for={`hz-w${i}`}>{w}</label></Fragment>)}
+          </div></fieldset>
+          <fieldset><legend>Eure gemerkten Bilder</legend><p class="small" id="hz-leer" style="margin:0">Noch keine. Öffnet oben ein Bild und tippt auf „Merken“.</p><ul class="hz-gemerkt" id="hz-gemerkt"></ul></fieldset>
+        </form>
+        <div class="hz-vor wood">
+          <h3>Eure Nachricht an Silke</h3>
+          <div class="msg" id="hz-msg"></div>
+          <a class="btn btn-wa" id="hz-wa" href="https://wa.me/491777492410" target="_blank" rel="noopener">Per WhatsApp anfragen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
   <div class="view" data-view="anlaesse" hidden>
   <section>
     <div class="wrap">
       <div class="seg" role="tablist" aria-label="Anlass wählen">
-        <button role="tab" id="t-hochzeit" data-tab="hochzeit" aria-selected="true" aria-controls="p-hochzeit">Hochzeit</button>
-        <button role="tab" id="t-feiern" data-tab="feiern" aria-selected="false" aria-controls="p-feiern">Feiern</button>
+        <button role="tab" id="t-feiern" data-tab="feiern" aria-selected="true" aria-controls="p-feiern">Feiern</button>
         <button role="tab" id="t-geschenke" data-tab="geschenke" aria-selected="false" aria-controls="p-geschenke">Geschenke</button>
       </div>
-      <div class="panel" id="p-hochzeit" role="tabpanel" aria-labelledby="t-hochzeit">
-        <div class="sec-head"><div><h2>Für euren <em>schönsten Tag</em></h2></div><p>Vom Kirchenschmuck bis zur Festtafel: Blumen, Deko und gravierte Holzdetails aus einer Hand. Erzählt uns von eurem Tag, wir planen mit euch.</p></div>
-        <div class="wed">
-        <figure><div class="gl" style="background-image:url(img/hochzeit1.jpg)" aria-hidden="true"></div><div class="ph"><img src="img/hochzeit1.jpg" alt="Rosa und rote Rosen mit Schleifenband an der Kirchenbank" loading="lazy"></div><figcaption>Kirchenschmuck</figcaption></figure>
-        <figure><div class="gl" style="background-image:url(img/hochzeit3.jpg)" aria-hidden="true"></div><div class="ph"><img src="img/hochzeit3.jpg" alt="Weiße Rosen, Hortensien und Palmblätter am Traubogen mit weißem Tuch" loading="lazy"></div><figcaption>Traubogen</figcaption></figure>
-        <figure><div class="gl" style="background-image:url(img/hochzeit4.jpg)" aria-hidden="true"></div><div class="ph"><img src="img/hochzeit4.jpg" alt="Blaue Hortensien mit Schleierkraut am Stuhl" loading="lazy"></div><figcaption>Stuhldeko</figcaption></figure>
-        <figure><div class="gl" style="background-image:url(img/hochzeit5.jpg)" aria-hidden="true"></div><div class="ph"><img src="img/hochzeit5.jpg" alt="Gerbera in kleinen Vasen mit Kerzen auf der Festtafel" loading="lazy"></div><figcaption>Tischdeko</figcaption></figure>
-      </div>
-      
-        <ul class="ticks"><li>Brautstrauß und Anstecker</li><li>Kirchenschmuck, Traubogen und Stuhldeko</li><li>Tischdeko und gravierte Namensschilder</li></ul>
-        <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, wir heiraten und hätten gern eine Beratung zu Blumen und Deko. Unser Datum:">Hochzeit anfragen</a></div>
-      </div>
-      <div class="panel" id="p-feiern" role="tabpanel" aria-labelledby="t-feiern" hidden>
+      <div class="panel" id="p-feiern" role="tabpanel" aria-labelledby="t-feiern">
         <div class="sec-head"><div><h2>Feiern <em>&amp; Events</em></h2></div><p>Geburtstag, Taufe, Jubiläum oder Firmenfeier: Wir gestalten Tische und Räume passend zu deinem Anlass.</p></div>
         <div class="pair"><figure class="ambi-fig"><div class="gl" style="background-image:url(img/feiern.svg)" aria-hidden="true"></div><div class="ph"><img src="img/feiern.svg" alt="Illustration: Festtafel mit Lichterkette, Blumenvasen, Kerzen, Eukalyptus-Girlande und Holz-Platzkarten" loading="lazy"></div></figure></div>
         <ul class="ticks"><li>Tischdeko und Raumgestaltung</li><li>Deko für Firmen-Events und Büros</li><li>Gravierte Platzkarten und Schilder aus Holz</li><li>Leih-Deko auf Anfrage</li></ul>
@@ -702,13 +780,9 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         {["Alle", ...trauer.gruppen].map((g, i) => <Fragment><input type="radio" name="lib" id={`lib-${i}`} value={i === 0 ? "" : g} checked={i === 0}><label for={`lib-${i}`}>{g}</label></Fragment>)}
       </div>
       {trauer.arbeiten.length > 0 && <Fragment>
-        <div class="works" id="works">
-          {trauer.arbeiten.map((a) => <button type="button" data-gruppe={a.gruppe} aria-label={`${a.titel} groß ansehen`}><img src={`img/${a.bild}`} alt={a.alt} loading="lazy"><span>{a.titel}</span></button>)}
+        <div class="works" data-gruss="Hallo Silke, in der Trauergalerie gefällt mir: ">
+          {trauer.arbeiten.map((a) => <button type="button" data-gruppe={a.gruppe} aria-label={`${a.titel} groß ansehen`}><img src={`img/${klein(a.bild)}`} data-gross={`img/${a.bild}`} alt={a.alt} loading="lazy"><span>{a.titel}</span></button>)}
         </div>
-        <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
-          <img id="lb-img" alt="">
-          <div><h3 id="lb-title"></h3><a class="btn btn-wa btn-sm" id="lb-wa" target="_blank" rel="noopener">So etwas anfragen</a><button class="btn btn-ghost btn-sm" type="button" id="lb-close">Schließen</button></div>
-        </dialog>
         <div class="lib-head"><h3>Was wir für dich binden</h3></div>
       </Fragment>}
       <div class="browse" id="lib">
@@ -745,22 +819,28 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
       <p><mark>Silke Seidenberger</mark>, Anschrift wie oben</p>
       <h3>Verbraucherstreitbeilegung</h3>
       <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <h3 id="datenschutz">Datenschutz, AGB und Widerruf</h3>
+      <p><mark>Diese Texte fehlen noch und sollten fachlich geprüft werden, zum Beispiel von IHK oder Kanzlei.</mark></p>
       <h3>Bildnachweis</h3>
       <p>Fotos und Video: Werkstatt Holzblume. Illustrationen: eigene Gestaltung.</p>
     </div>
   </section>
   </div>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+          <img id="lb-img" alt="">
+          <div><h3 id="lb-title"></h3><a class="btn btn-wa btn-sm" id="lb-wa" target="_blank" rel="noopener">So etwas anfragen</a><button class="btn btn-ghost btn-sm" type="button" id="lb-merk" aria-pressed="false">♡ Merken</button><button class="btn btn-ghost btn-sm" type="button" id="lb-close">Schließen</button><span class="lb-nav"><button type="button" id="lb-vor" aria-label="Vorheriges Bild">←</button><button type="button" id="lb-nach" aria-label="Nächstes Bild">→</button></span></div>
+        </dialog>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© Werkstatt Holzblume · Kirchstraße 9, Mering</span>
     <span>Instagram: Werkstatt Holzblume · Facebook: Silke Seidenberger</span>
-    <span><a href="#impressum">Impressum</a> · Datenschutz</span>
+    <span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span>
   </div>
 </footer>
 
-<nav class="bottombar" aria-label="Hauptnavigation"><div class="bb-inner"><a href="#start" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#woche" data-nav="woche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-5 4-6 6-10z"/><path d="M12 13v8"/></svg><span>Aktionen</span></a><a href="#stoebern" data-nav="stoebern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-2 11H6z"/><path d="M9 9l3-5 3 5"/></svg><span>Stöbern</span></a><a href="#anlaesse" data-nav="anlaesse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 3h-3z"/></svg><span>Anlässe</span></a><a href="#trauer" data-nav="trauer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 3 4 5 4 7.2a4 4 0 0 1-8 0C8 8 9.4 6 12 3z"/><path d="M8 17h8v4H8zM12 14v3"/></svg><span>Trauergalerie</span></a></div></nav>
+<nav class="bottombar" aria-label="Hauptnavigation"><div class="bb-inner"><a href="#start" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#woche" data-nav="woche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-5 4-6 6-10z"/><path d="M12 13v8"/></svg><span>Aktionen</span></a><a href="#stoebern" data-nav="stoebern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-2 11H6z"/><path d="M9 9l3-5 3 5"/></svg><span>Stöbern</span></a><a href="#hochzeit" data-nav="hochzeit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 3h-3z"/></svg><span>Hochzeit</span></a><a href="#trauer" data-nav="trauer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 3 4 5 4 7.2a4 4 0 0 1-8 0C8 8 9.4 6 12 3z"/><path d="M8 17h8v4H8zM12 14v3"/></svg><span>Trauergalerie</span></a></div></nav>
 
 <script is:inline>
 (function(){
@@ -883,7 +963,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
 
   /* Sanftes Einblenden: Elemente gleiten beim Scrollen herein, Geschwister leicht versetzt */
   (function(){
-    var sel = ".sec-head, .card, .steps li, .jump-card, .wed figure, .ambi-fig, .vidbox, .family .text, .sign, .silke-mini, .band blockquote, .ticks, .calm, .config, .legal";
+    var sel = ".sec-head, .card, .steps li, .jump-card, .ambi-fig, .vidbox, .family .text, .sign, .silke-mini, .band blockquote, .ticks, .calm, .config, .legal";
     var els = document.querySelectorAll(sel);
     if (reduce || !("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function(entries){
@@ -898,18 +978,22 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
 
   /* Prototyp Abhol-Slot: nächste Mo/Mi, Halbstunden-Slots, einige belegt */
   (function(){
-    var PROD = ["Strauß der Woche „Wildblau“", "Adventskranz „Lebkuchen“", "Gravierte Holzkarte", "Wunschstrauß (Details per WhatsApp)"];
+    var PROD = ["Strauß der Woche „Wildblau“", "Gravierte Holzkarte", "Wunschstrauß (Details per WhatsApp)"];
     var WD = ["So","Mo","Di","Mi","Do","Fr","Sa"];
     var st = {prod:PROD[0], day:null, time:null};
     function iso(x){ return x.getFullYear() + "-" + String(x.getMonth()+1).padStart(2,"0") + "-" + String(x.getDate()).padStart(2,"0"); }
     var EXTRA = "2026-12-12";
     if (iso(new Date()) > EXTRA){ var nt = document.getElementById("notice"); if (nt) nt.hidden = true; }
+    /* Tage ohne Abholung, z. B. Feiertage. 6.1. = Heilige Drei Könige (Bayern) */
+    var CLOSED = ["2027-01-06"];
     var days = [], d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + 1);
-    while (days.length < 4){ if (d.getDay() === 1 || d.getDay() === 3 || iso(d) === EXTRA) days.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    while (days.length < 4){ if (CLOSED.indexOf(iso(d)) < 0 && (d.getDay() === 1 || d.getDay() === 3 || iso(d) === EXTRA)) days.push(new Date(d)); d.setDate(d.getDate() + 1); }
     function label(x){ return WD[x.getDay()] + ", " + x.getDate() + "." + (x.getMonth()+1) + "."; }
     function slotsFor(x){ var s = [], from = iso(x) === EXTRA ? 9*60 : 12*60, to = iso(x) === EXTRA ? 12*60 : 16*60; for (var m = from; m < to; m += 30) s.push(Math.floor(m/60) + ":" + (m%60 ? "30" : "00")); return s; }
     /* Belegte Slots pflegt Silke hier, Format "JJJJ-MM-TT HH:MM" (später eigene Datei) */
     var BLOCKED = [];
+    /* Sträuße brauchen mindestens 24 Stunden Vorlauf */
+    function zuKurz(x, t){ if (st.prod.indexOf("trauß") < 0) return false; var p = t.split(":"), z = new Date(x); z.setHours(+p[0], +p[1], 0, 0); return z - Date.now() < 86400000; }
     /* Einmaliger Ausweichtermin (Event am Do 10.12.) */
     function busy(x, i){ return BLOCKED.indexOf(iso(x) + " " + slotsFor(x)[i].padStart(5,"0")) > -1; }
     function gcal(x, t, title, details){
@@ -918,12 +1002,12 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
       return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) + "&dates=" + d0 + "T" + f(h, m) + "/" + d0 + "T" + f(Math.floor(e/60), e%60) + "&ctz=Europe/Berlin&location=" + encodeURIComponent("Kirchstraße 9, 86415 Mering") + "&details=" + encodeURIComponent(details);
     }
     var pBox = document.getElementById("s-prod"), dBox = document.getElementById("s-day"), tBox = document.getElementById("s-time");
-    PROD.forEach(function(p, i){ var inp = document.createElement("input"); inp.type = "radio"; inp.name = "sp"; inp.id = "sp" + i; inp.checked = i === 0; inp.addEventListener("change", function(){ st.prod = p; sum(); }); var l = document.createElement("label"); l.htmlFor = inp.id; l.textContent = p; pBox.appendChild(inp); pBox.appendChild(l); });
+    PROD.forEach(function(p, i){ var inp = document.createElement("input"); inp.type = "radio"; inp.name = "sp"; inp.id = "sp" + i; inp.checked = i === 0; inp.addEventListener("change", function(){ st.prod = p; if (st.time && zuKurz(st.day, st.time)) st.time = null; times(); sum(); }); var l = document.createElement("label"); l.htmlFor = inp.id; l.textContent = p; pBox.appendChild(inp); pBox.appendChild(l); });
     days.forEach(function(x, i){ var inp = document.createElement("input"); inp.type = "radio"; inp.name = "sd"; inp.id = "sd" + i; inp.addEventListener("change", function(){ st.day = x; st.time = null; times(); sum(); }); var l = document.createElement("label"); l.htmlFor = inp.id; l.textContent = label(x); dBox.appendChild(inp); dBox.appendChild(l); });
     function times(){
       tBox.innerHTML = "";
       if (!st.day){ tBox.innerHTML = '<p class="small" style="margin:0">Erst einen Tag wählen.</p>'; return; }
-      slotsFor(st.day).forEach(function(t, i){ var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed","false"); if (busy(st.day, i)){ b.disabled = true; b.title = "Schon vergeben"; }
+      slotsFor(st.day).forEach(function(t, i){ var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", t === st.time ? "true" : "false"); if (busy(st.day, i)){ b.disabled = true; b.title = "Schon vergeben"; } else if (zuKurz(st.day, t)){ b.disabled = true; b.title = "Sträuße brauchen 24 Stunden Vorlauf"; }
         b.addEventListener("click", function(){ st.time = t; tBox.querySelectorAll("button").forEach(function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); }); sum(); }); tBox.appendChild(b); });
     }
     var go = document.getElementById("s-go"), err = document.getElementById("s-err");
@@ -933,11 +1017,11 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
       e.preventDefault();
       var n = document.getElementById("s-name").value.trim(), t = document.getElementById("s-tel").value.trim();
       if (!n || !t){ err.textContent = "Bitte Name und Telefon angeben."; return; }
-      if (!document.getElementById("s-ok").checked){ err.textContent = "Bitte die AGB bestätigen."; return; }
+      if (!document.getElementById("s-ok").checked){ err.textContent = "Bitte bestätige deine Angaben."; return; }
       err.textContent = "";
       var when = label(st.day) + " um " + st.time + " Uhr";
-      var silkeCal = gcal(st.day, st.time, "Abholung: " + n + " · " + st.prod, "Telefon: " + t + "\nBestellt über die Webseite.");
-      var msg = "Hallo Silke, hiermit bestelle ich zahlungspflichtig:\n" + st.prod + "\nAbholung: " + when + "\nName: " + n + "\nTelefon: " + t + "\nBezahlung bei Abholung.\n\nFür deinen Kalender: " + silkeCal;
+      var silkeCal = gcal(st.day, st.time, "Abholung (Anfrage): " + n + " · " + st.prod, "Telefon: " + t + "\nAngefragt über die Webseite.");
+      var msg = "Hallo Silke, ich möchte gern unverbindlich anfragen:\n" + st.prod + "\nWunschtermin Abholung: " + when + "\nName: " + n + "\nTelefon: " + t + "\nBezahlung bei Abholung.\n\nFür deinen Kalender: " + silkeCal;
       document.getElementById("d-title").textContent = "Fast geschafft, " + n + ".";
       document.getElementById("d-text").textContent = "Diese Nachricht geht an Silke. Tippe auf den grünen Knopf und dann in WhatsApp auf Senden.";
       document.getElementById("d-msg").textContent = msg.split("\n\nFür deinen Kalender")[0];
@@ -968,13 +1052,14 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
 
   /* Ansichten: Start, Aktionen, Stöbern, Anlässe */
   var TITLES = {
-    woche: ["Jeden Donnerstag neu", "Aktionen der <em>Woche</em>"],
+    woche: ["Jede Woche neu", "Aktionen der <em>Woche</em>"],
     stoebern: ["Unser Sortiment", "Zum <em>Stöbern</em>"],
-    anlaesse: ["Hochzeit · Feiern · Geschenke", "Für jeden <em>Anlass</em>"],
+    hochzeit: ["Blumen und Holz für euren Tag", "Eure Hochzeit"],
+    anlaesse: ["Feiern · Geschenke", "Für jeden <em>Anlass</em>"],
     trauer: ["Kränze · Gestecke · Sarg- und Urnenschmuck", "Abschied <em>in Würde</em>"],
     impressum: ["Rechtliches", "Impressum"]
   };
-  var SUBS = ["hochzeit","feiern","geschenke"];
+  var SUBS = ["feiern","geschenke"];
   function setTab(k){
     document.querySelectorAll(".seg button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === k ? "true" : "false"); });
     document.querySelectorAll(".panel").forEach(function(pn){ pn.hidden = pn.id !== "p-" + k; });
@@ -983,17 +1068,22 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   function route(){
     var h = (location.hash || "").replace("#","");
     var view = h, sub = null;
+    if (h === "wunsch") view = "stoebern";
+    if (h === "datenschutz") view = "impressum";
     if (SUBS.indexOf(h) > -1) { view = "anlaesse"; sub = h; }
-    if (["start","woche","stoebern","anlaesse","trauer","impressum"].indexOf(view) < 0) view = "start";
+    if (["start","woche","stoebern","hochzeit","anlaesse","trauer","impressum"].indexOf(view) < 0) view = "start";
     document.querySelectorAll(".view").forEach(function(v){ v.hidden = v.dataset.view !== view; });
     document.querySelectorAll(".bb-inner a").forEach(function(a){ if (a.dataset.nav === view) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+    document.body.dataset.view = view;
+    var wp = document.getElementById("wedpic"); if (view === "hochzeit" && !wp.src) wp.src = wp.dataset.src;
     var start = view === "start";
     document.getElementById("hero-start").hidden = !start;
     var ph = document.getElementById("page-head"); ph.hidden = start;
     if (!start) { document.getElementById("ph-eyebrow").textContent = TITLES[view][0]; document.getElementById("ph-title").innerHTML = TITLES[view][1]; }
     if (sub) setTab(sub);
     if (vid) { if (view === "woche" && !reduce) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); } else vid.pause(); }
-    window.scrollTo(0, 0);
+    var ziel = h !== view && document.getElementById(h);
+    if (ziel && !sub) ziel.scrollIntoView(); else window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
   route();
@@ -1001,21 +1091,64 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   /* Trauer-Bibliothek: Filter, Schleifentext wandert in alle Trauer-Anfragen */
   (function(){
     document.getElementById("lib-filter").addEventListener("change", function(e){
-      document.querySelectorAll("#lib .card, #works button").forEach(function(c){ c.hidden = !!e.target.value && c.dataset.gruppe !== e.target.value; });
+      document.querySelectorAll("#lib .card, [data-view=trauer] .works button").forEach(function(c){ c.hidden = !!e.target.value && c.dataset.gruppe !== e.target.value; });
     });
     var wahl = "";
     function text(t){ return waLink(t + (wahl ? "\nSchleife: „" + wahl + "“" : "") + "\nTag und Ort der Trauerfeier: "); }
     var lb = document.getElementById("lightbox");
-    if (lb){
-      document.querySelectorAll("#works button").forEach(function(b){ b.addEventListener("click", function(){
-        var im = b.querySelector("img"), t = b.querySelector("span").textContent, big = document.getElementById("lb-img");
-        big.src = im.src; big.alt = im.alt; document.getElementById("lb-title").textContent = t;
-        document.getElementById("lb-wa").href = text("Hallo Silke, in der Trauergalerie gefällt mir: " + t + ". So etwas hätte ich gern.");
-        lb.showModal();
-      }); });
-      document.getElementById("lb-close").addEventListener("click", function(){ lb.close(); });
-      lb.addEventListener("click", function(e){ if (e.target === lb) lb.close(); });
+    /* Großansicht für Trauergalerie und Hochzeit, mit Blättern */
+    var reihe = [], pos = 0, gemerkt = [];
+    function $(id){ return document.getElementById(id); }
+    function titel(b){ return b.dataset.titel || b.querySelector("span").textContent; }
+    function zeig(n){
+      pos = (n + reihe.length) % reihe.length;
+      var b = reihe[pos], im = b.querySelector("img"), big = $("lb-img"), hz = b.classList.contains("shot");
+      big.removeAttribute("src"); big.src = im.dataset.gross; big.alt = im.alt; $("lb-title").textContent = titel(b);
+      $("lb-wa").hidden = hz; $("lb-merk").hidden = !hz;
+      if (hz) merkKnopf(b); else $("lb-wa").href = text(b.closest(".works").dataset.gruss + titel(b) + ". So etwas hätte ich gern.");
     }
+    document.querySelectorAll(".works button, .shot").forEach(function(b){ b.addEventListener("click", function(){
+      reihe = Array.from(b.closest(".works, .hz-kap").querySelectorAll(".shot, .works button, button[data-gruppe]")).filter(function(x){ return !x.hidden; });
+      zeig(reihe.indexOf(b)); lb.showModal();
+    }); });
+    $("lb-vor").addEventListener("click", function(){ zeig(pos - 1); });
+    $("lb-nach").addEventListener("click", function(){ zeig(pos + 1); });
+    lb.addEventListener("keydown", function(e){ if (e.key === "ArrowLeft") zeig(pos - 1); if (e.key === "ArrowRight") zeig(pos + 1); });
+    $("lb-close").addEventListener("click", function(){ lb.close(); });
+    lb.addEventListener("click", function(e){ if (e.target === lb) lb.close(); });
+
+    /* Hochzeit: Bilder merken, Anfrage zusammenstellen */
+    var shots = Array.from(document.querySelectorAll(".shot"));
+    function merkKnopf(b){ var an = gemerkt.indexOf(titel(b)) > -1; $("lb-merk").setAttribute("aria-pressed", an); $("lb-merk").textContent = an ? "♥ Gemerkt" : "♡ Merken"; }
+    function merken(t){
+      var i = gemerkt.indexOf(t); if (i > -1) gemerkt.splice(i, 1); else gemerkt.push(t);
+      try { localStorage.setItem("holzblume-gemerkt", JSON.stringify(gemerkt)); } catch(e){}
+      hochzeit();
+    }
+    function hochzeit(){
+      var ul = $("hz-gemerkt"); ul.textContent = "";
+      shots.forEach(function(b){ b.classList.toggle("merk", gemerkt.indexOf(titel(b)) > -1); });
+      gemerkt.forEach(function(t){
+        var b = shots.find(function(x){ return titel(x) === t; }), li = document.createElement("li"), k = document.createElement("button"), im = document.createElement("img");
+        k.type = "button"; k.setAttribute("aria-label", t + " entfernen"); im.src = b.querySelector("img").getAttribute("src"); im.alt = "";
+        k.addEventListener("click", function(){ merken(t); }); k.appendChild(im); li.appendChild(k); ul.appendChild(li);
+      });
+      $("hz-leer").hidden = gemerkt.length > 0;
+      var d = $("hz-datum").value.split("-"), ort = $("hz-ort").value.trim();
+      var was = Array.from(document.querySelectorAll("#hz-was input:checked")).map(function(x){ return x.value; });
+      var m = "Hallo Silke, wir heiraten und würden gern mit dir über Blumen und Deko sprechen.\nDatum: " + (d.length === 3 ? d[2] + "." + d[1] + "." + d[0] : "noch offen") + "\nOrt: " + (ort || "noch offen") + (was.length ? "\nWir wünschen uns: " + was.join(", ") : "") + (gemerkt.length ? "\nDas gefällt uns: " + gemerkt.join(", ") : "");
+      $("hz-msg").textContent = m; $("hz-wa").href = waLink(m);
+    }
+    try { gemerkt = (JSON.parse(localStorage.getItem("holzblume-gemerkt")) || []).filter(function(t){ return shots.some(function(b){ return titel(b) === t; }); }); } catch(e){ gemerkt = []; }
+    $("lb-merk").addEventListener("click", function(){ merken(titel(reihe[pos])); merkKnopf(reihe[pos]); });
+    ["input","change"].forEach(function(ev){ $("hz-formular").addEventListener(ev, hochzeit); });
+    $("hz-formular").addEventListener("submit", function(e){ e.preventDefault(); });
+    hochzeit();
+    document.querySelectorAll("[data-zu]").forEach(function(b){ b.addEventListener("click", function(){ $(b.dataset.zu).scrollIntoView(); }); });
+    /* Pfeile nur zeigen, wenn der Streifen breiter als der Platz ist */
+    function pfeile(){ document.querySelectorAll(".hz-kap").forEach(function(k){ var s = k.querySelector(".hz-streifen"); k.querySelector(".hz-pfeile").hidden = s.scrollWidth <= s.clientWidth + 4; }); }
+    document.querySelectorAll(".hz-pfeile button").forEach(function(b){ b.addEventListener("click", function(){ var s = b.closest(".hz-kap").querySelector(".hz-streifen"); s.scrollBy({left: b.dataset.dir * s.clientWidth * .8, behavior: reduce ? "auto" : "smooth"}); }); });
+    window.addEventListener("resize", pfeile); window.addEventListener("hashchange", pfeile); pfeile();
     function links(schleife){
       wahl = schleife;
       document.querySelectorAll("a.trauer-wa").forEach(function(a){
