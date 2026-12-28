@@ -1,5 +1,7 @@
 ---
 // Werkstatt Holzblume – Startseite (eine Seite mit Hash-Navigation: #start, #woche, #stoebern, #anlaesse, #impressum)
+// Die Trauer-Bibliothek (Stücke, Gruppen, Schleifentexte) steht in src/data/trauer.json
+import trauer from "../data/trauer.json";
 ---
 <!doctype html>
 <html lang="de">
@@ -289,6 +291,12 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .ticks{list-style:none; padding:0; margin:26px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 24px; max-width:760px}
 .ticks li{display:flex; gap:10px; align-items:baseline}
 .ticks li::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--glow); box-shadow:0 0 10px var(--glow); flex:none; transform:translateY(-1px)}
+/* Trauer-Bibliothek */
+.lib-head{margin:56px 0 20px}
+.lib-head h3{font-size:clamp(1.6rem,3.4vw,2.2rem)}
+.lib-head p{color:var(--muted); margin-top:8px; max-width:38em}
+.lib-filter{margin-bottom:28px}
+.chips label{min-height:44px}
 .calm{border-radius:var(--r); padding:48px 28px; text-align:center}
 .calm p{font-family:var(--display); font-style:italic; font-size:clamp(1.3rem,3vw,1.9rem); color:var(--engrave); text-shadow:0 1px 0 rgba(255,255,255,.12), 0 -1px 0 rgba(0,0,0,.35)}
 .pair{display:grid}
@@ -659,10 +667,28 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
       </div>
       <div class="panel" id="p-trauer" role="tabpanel" aria-labelledby="t-trauer" hidden>
         <div class="sec-head"><div><h2>Abschied <em>in Würde</em></h2></div><p>In schweren Momenten nehmen wir uns Zeit für dich. Wir beraten persönlich und ruhig, auch kurzfristig.</p></div>
-        <div class="pair"><figure class="ambi-fig"><div class="gl" style="background-image:url(img/trauer.svg)" aria-hidden="true"></div><div class="ph"><img src="img/trauer.svg" alt="Illustration: Trauerkranz aus Grün und weißen Rosen mit Schleife" loading="lazy"></div></figure></div>
-        <div class="calm wood" style="margin-top:24px"><p>„Blumen sagen, was Worte nicht können.“</p></div>
-        <ul class="ticks"><li>Trauerkränze und Trauergestecke</li><li>Sarg- und Urnenschmuck</li><li>Schleifen mit persönlicher Inschrift</li><li>Grabschmuck zu Allerheiligen und Totensonntag</li></ul>
-        <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich brauche Blumen für eine Trauerfeier. Datum und Ort:">Trauerfloristik anfragen</a></div>
+        <div class="calm wood"><p>„Blumen sagen, was Worte nicht können.“</p></div>
+        <div class="lib-head"><h3>Unsere Trauerfloristik</h3><p>Schau dich in Ruhe um. Jedes Stück binden wir nach deinen Wünschen, in Farbe, Größe und Blumen.</p></div>
+        <div class="chips lib-filter" id="lib-filter" role="group" aria-label="Trauerfloristik filtern">
+          {["Alle", ...trauer.gruppen].map((g, i) => <Fragment><input type="radio" name="lib" id={`lib-${i}`} value={i === 0 ? "" : g} checked={i === 0}><label for={`lib-${i}`}>{g}</label></Fragment>)}
+        </div>
+        <div class="browse" id="lib">
+          {trauer.stuecke.map((t) => (
+            <article class="card mini" data-gruppe={t.gruppe}>
+              <div class="ambi"><div class="pic"><img src={`img/${t.bild}`} alt={(t.illustration ? "Illustration: " : "") + t.alt} loading="lazy"></div></div>
+              <span class="tag">{t.gruppe}</span>
+              <h3>{t.name}</h3>
+              <p>{t.text}</p>
+              <div class="foot"><span class="price">{t.preis}</span><a class="btn btn-ghost btn-sm wa trauer-wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" aria-label={`${t.name} anfragen`} data-text={`Hallo Silke, ich interessiere mich für: ${t.name}.`}>Anfragen</a></div>
+            </article>
+          ))}
+        </div>
+        {trauer.stuecke.some((t) => t.illustration) && <p class="small">Die gezeichneten Bilder sind Beispiele. Größe, Farben und Blumen besprichst du mit Silke.</p>}
+        <div class="lib-head"><h3>Worte für die Schleife</h3><p>Such dir einen Text aus, er kommt automatisch mit in deine Nachricht. Eigene Worte sind genauso möglich.</p></div>
+        <div class="chips" id="lib-schleife" role="group" aria-label="Schleifentext wählen">
+          {["Noch offen", ...trauer.schleifen].map((g, i) => <Fragment><input type="radio" name="schleife" id={`schleife-${i}`} value={i === 0 ? "" : g} checked={i === 0}><label for={`schleife-${i}`}>{g}</label></Fragment>)}
+        </div>
+        <div class="cta-row"><a class="btn btn-wa wa trauer-wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich brauche Blumen für eine Trauerfeier.">Trauerfloristik anfragen</a></div>
       </div>
       <div class="panel" id="p-feiern" role="tabpanel" aria-labelledby="t-feiern" hidden>
         <div class="sec-head"><div><h2>Feiern <em>&amp; Events</em></h2></div><p>Geburtstag, Taufe, Jubiläum oder Firmenfeier: Wir gestalten Tische und Räume passend zu deinem Anlass.</p></div>
@@ -944,6 +970,20 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   }
   window.addEventListener("hashchange", route);
   route();
+
+  /* Trauer-Bibliothek: Filter, Schleifentext wandert in alle Trauer-Anfragen */
+  (function(){
+    document.getElementById("lib-filter").addEventListener("change", function(e){
+      document.querySelectorAll("#lib .card").forEach(function(c){ c.hidden = !!e.target.value && c.dataset.gruppe !== e.target.value; });
+    });
+    function links(schleife){
+      document.querySelectorAll("a.trauer-wa").forEach(function(a){
+        a.href = waLink(a.dataset.text + (schleife ? "\nSchleife: „" + schleife + "“" : "") + "\nTag und Ort der Trauerfeier: ");
+      });
+    }
+    document.getElementById("lib-schleife").addEventListener("change", function(e){ links(e.target.value); });
+    links("");
+  })();
 
   /* Nummer kopieren */
   var copyBtn = document.getElementById("copy");

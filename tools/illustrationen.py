@@ -459,8 +459,171 @@ def geschenke():
     b += end(W, H)
     return svg(W, H, b, 23)
 
+
+# ---------- Trauer-Bibliothek (4:3), eine Illustration je Stück ----------
+GREENS = ["#3f5a48", "#557461", "#6f8f78", "#2f4639"]
+WHITE, CREAM = ("#cfc8b8", "#f6f2e8"), ("#d3b98e", "#f0dfc0")
+ROSE, RED, LILA = ("#b96a7f", "#e9afbd"), ("#5a0f1b", "#a3243a"), ("#6f5a94", "#a994cc")
+
+def bloom(x, y, r, c, rnd):
+    """Gefüllte Blüte aus versetzten Blütenblatt-Ringen."""
+    line, fill = c
+    s = f'<circle cx="{x:.1f}" cy="{y+r*.12:.1f}" r="{r*1.06:.1f}" fill="#000" opacity=".28"/>'
+    rot = rnd.uniform(0, 72)
+    for dist, size, n in [(.5, .56, 6), (.3, .46, 5), (.13, .32, 4)]:
+        for k in range(n):
+            a = math.radians(rot + k*360/n)
+            px, py = x + math.cos(a)*r*dist, y + math.sin(a)*r*dist
+            s += f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r*size:.1f}" fill="{fill}" stroke="{line}" stroke-width="{r*.045:.1f}" stroke-opacity=".6"/>'
+        rot += 31
+    s += f'<path d="M{x-r*.16:.1f} {y:.1f}a{r*.16:.1f} {r*.16:.1f} 0 1 1 {r*.2:.1f} {r*.15:.1f}" fill="none" stroke="{line}" stroke-width="{r*.07:.1f}" stroke-linecap="round"/>'
+    return s
+
+def gyp(x, y, rnd, n=7, spread=22):
+    """Schleierkraut"""
+    s = ''
+    for _ in range(n):
+        s += f'<circle cx="{x+rnd.uniform(-spread, spread):.1f}" cy="{y+rnd.uniform(-spread, spread):.1f}" r="{rnd.uniform(2.4, 4.4):.1f}" fill="#f7f3ea"/>'
+    return s
+
+def calm_scene(w=1200, h=900, floor=700):
+    return (f'<rect width="{w}" height="{h}" fill="#1f2622"/><rect width="{w}" height="{h}" fill="url(#spot)" opacity=".55"/>'
+            f'<rect y="{floor}" width="{w}" height="{h-floor}" fill="#171c19"/><rect y="{floor}" width="{w}" height="2" fill="#5b6b60" opacity=".5"/>')
+
+def mound(cx, cy, rx, ry, colors, seed, blooms=15, r=40, leaves=80, L=(80, 125)):
+    """Gewölbtes Gesteck: Grün strahlt nach außen, Blüten sitzen dicht in der Mitte."""
+    rnd = random.Random(seed); s = ''
+    for i in range(leaves):
+        a = math.radians(rnd.uniform(0, 360)); d = rnd.uniform(.3, .95)
+        s += leaf(cx+math.cos(a)*rx*d, cy+math.sin(a)*ry*d, math.degrees(math.atan2(math.sin(a)*ry, math.cos(a)*rx))+90+rnd.uniform(-28, 28), rnd.uniform(*L), rnd.uniform(16, 25), rnd.choice(GREENS), "rgba(255,255,255,.18)")
+    for i in range(26):
+        a = math.radians(i*360/26 + rnd.uniform(-5, 5))
+        s += round_leaf(cx+math.cos(a)*rx*1.05, cy+math.sin(a)*ry*1.1, rnd.uniform(12, 18), rnd.choice(["#a9c7b8", "#94b5a5"]))
+        s += gyp(cx+math.cos(a)*rx*.95, cy+math.sin(a)*ry, rnd, 4)
+    pts, tries = [], 0
+    while len(pts) < blooms and tries < 6000:
+        tries += 1
+        a = rnd.uniform(0, 2*math.pi); d = math.sqrt(rnd.random())*.86
+        x, y = cx+math.cos(a)*rx*d, cy+math.sin(a)*ry*d
+        if all((x-q[0])**2 + (y-q[1])**2 > (r*1.3)**2 for q in pts): pts.append((x, y))
+    for i, (x, y) in enumerate(sorted(pts, key=lambda q: q[1])):
+        s += bloom(x, y, r*rnd.uniform(.82, 1.08), colors[i % len(colors)], rnd)
+        if i % 3 == 0: s += gyp(x+r, y-r*.5, rnd, 4, 12)
+    return s
+
+def ring_flowers(cx, cy, rx, ry, colors, seed, arc=(0, 360), n=14, r=36, width=26, leaves=110, L=(60, 92)):
+    rnd = random.Random(seed); s = ''; items = []
+    for i in range(leaves):
+        a = i*360/leaves + rnd.uniform(-3, 3); o = rnd.uniform(-width, width)
+        x, y = cx+math.cos(math.radians(a))*(rx+o), cy+math.sin(math.radians(a))*(ry+o*ry/rx)
+        items.append((y, leaf(x, y, a+90+rnd.uniform(-55, 55), rnd.uniform(*L), rnd.uniform(14, 22), rnd.choice(GREENS), "rgba(255,255,255,.18)")))
+        if i % 4 == 0: items.append((y+1, round_leaf(x, y, 13, rnd.choice(["#a9c7b8", "#94b5a5"]))))
+    s += ''.join(t for _, t in sorted(items, key=lambda q: q[0]))
+    fl = []
+    for i in range(n):
+        a = math.radians(arc[0] + (arc[1]-arc[0])*i/(n if arc[1]-arc[0] == 360 else n-1)); o = rnd.uniform(-width*.4, width*.4)
+        fl.append((cx+math.cos(a)*(rx+o), cy+math.sin(a)*(ry+o*ry/rx), i))
+    for x, y, i in sorted(fl, key=lambda q: q[1]):
+        s += gyp(x-r*.9, y-r*.6, rnd, 5, 14) + bloom(x, y, r*rnd.uniform(.85, 1.1), colors[i % len(colors)], rnd)
+    return s
+
+def ribbon(x, y, l=200, c1="#ece6d8", c2="#d2c9b6"):
+    return (f'<path d="M{x} {y}C{x-20} {y+l*.4} {x-50} {y+l*.7} {x-95} {y+l}l52 10C{x-10} {y+l*.75} {x+24} {y+l*.4} {x+28} {y}Z" fill="{c1}"/>'
+            f'<path d="M{x-4} {y}C{x+14} {y+l*.4} {x+50} {y+l*.7} {x+92} {y+l}l34-28C{x+76} {y+l*.6} {x+46} {y+l*.35} {x+36} {y}Z" fill="{c2}"/>'
+            f'<path d="M{x+12} {y}C{x-60} {y-62} {x-104} {y-10} {x-82} {y+20}C{x-60} {y+40} {x-20} {y+18} {x+12} {y}Z" fill="{c1}"/>'
+            f'<path d="M{x+12} {y}C{x+84} {y-62} {x+128} {y-10} {x+106} {y+20}C{x+84} {y+40} {x+44} {y+18} {x+12} {y}Z" fill="{c2}"/><ellipse cx="{x+12}" cy="{y+2}" rx="17" ry="14" fill="{c1}"/>')
+
+def t_svg(body, seed): return svg(1200, 900, calm_scene() + body + end(1200, 900), seed)
+
+def t_kranz():
+    b = shadow(600, 790, 300, 26)
+    b += ring_flowers(600, 420, 255, 255, [WHITE, CREAM, WHITE], 31, (15, 165), 9, 48, 34, 150, (70, 105))
+    return t_svg(b + ribbon(588, 690, 160), 31)
+
+def t_herz():
+    rnd = random.Random(32); b = shadow(600, 800, 270, 24)
+    def edge(t, k): return 600 + 16*math.sin(t)**3*k, 410 - (13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))*k
+    for i in range(100):
+        t = i*2*math.pi/100; x, y = edge(t, 19.5)
+        b += leaf(x, y, math.degrees(math.atan2(y-420, x-600))+90+rnd.uniform(-30, 30), rnd.uniform(55, 85), rnd.uniform(14, 21), rnd.choice(GREENS), "rgba(255,255,255,.18)")
+    # Wabenraster, das in die Herzform passt
+    keep = []
+    for row in range(14):
+        for col in range(14):
+            x, y = 600 + (col-6.5+(row % 2)*.5)*52, 195 + row*44
+            inside = False
+            for q in range(120):
+                (x1, y1), (x2, y2) = edge(q*math.pi/60, 17), edge((q+1)*math.pi/60, 17)
+                if (y1 > y) != (y2 > y) and x < (x2-x1)*(y-y1)/(y2-y1)+x1: inside = not inside
+            if inside: keep.append((x+rnd.uniform(-4, 4), y+rnd.uniform(-4, 4)))
+    for i, (x, y) in enumerate(sorted(keep, key=lambda q: q[1])):
+        b += bloom(x, y, 38*rnd.uniform(.92, 1.08), RED if i % 4 else ROSE, rnd)
+        if i % 3 == 0: b += gyp(x+26, y+20, rnd, 4, 9)
+    return t_svg(b, 32)
+
+def candle(x, y, h, w=46):
+    return (f'<ellipse cx="{x}" cy="{y-28}" rx="120" ry="130" fill="url(#halo)" opacity=".8"/><rect x="{x-w/2}" y="{y}" width="{w}" height="{h}" rx="6" fill="#efe5d0"/><rect x="{x-w/2}" y="{y}" width="{w*.25}" height="{h}" fill="#fff" opacity=".4"/>'
+            f'<path d="M{x} {y}v-14" stroke="#2a1a10" stroke-width="3"/><path d="M{x} {y-60}C{x+16} {y-36} {x+13} {y-14} {x} {y-8}C{x-13} {y-14} {x-16} {y-36} {x} {y-60}Z" fill="url(#flame)"/>')
+
+def t_gesteck():
+    return t_svg(shadow(600, 740, 430, 34) + candle(600, 280, 330) + mound(600, 620, 340, 105, [CREAM, ROSE, WHITE], 33, 25, 46, 110), 33)
+
+def t_sarg():
+    b = shadow(600, 850, 520, 26)
+    b += '<path d="M190 540L270 430H930L1010 540Z" fill="#c79a63"/><path d="M160 540H1040L1000 800H200Z" fill="#a97a48"/><path d="M160 540H1040L1036 566H164Z" fill="#d9b27c"/>'
+    b += '<path d="M185 640H1015M194 700H1006" stroke="#8a6036" stroke-width="2" opacity=".6"/>'
+    for x in (330, 600, 870): b += f'<path d="M{x-46} 660q46 42 92 0" stroke="#4b321c" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    return t_svg(b + mound(600, 400, 345, 110, [WHITE, CREAM, WHITE, WHITE], 34, 27, 47, 130, (85, 135)), 34)
+
+def t_urne():
+    b = shadow(600, 770, 340, 30)
+    back = ring_flowers(600, 670, 235, 74, [ROSE, WHITE], 35, (195, 345), 6, 38, 24, 80)
+    urn = ('<path d="M490 330C430 400 440 590 510 700H690C760 590 770 400 710 330Z" fill="url(#birch)"/><path d="M490 330C430 400 440 590 510 700H556C500 580 498 410 540 330Z" fill="#fff" opacity=".12"/>'
+           '<path d="M690 700C760 590 770 400 710 330H660C712 410 704 590 640 700Z" fill="#3d220f" opacity=".25"/><rect x="478" y="304" width="244" height="32" rx="12" fill="#8c5e33"/><path d="M505 304C520 262 680 262 695 304Z" fill="#b98a55"/><circle cx="600" cy="262" r="15" fill="#8c5e33"/>'
+           + LEAF_LOGO(600, 480, 1.7, "#5a3418"))
+    rnd = random.Random(36); front = ''
+    for i in range(70):
+        a = 5 + i*170/69; x, y = 600+math.cos(math.radians(a))*(240+rnd.uniform(-22, 22)), 670+math.sin(math.radians(a))*(76+rnd.uniform(-16, 16))
+        front += leaf(x, y, a+90+rnd.uniform(-60, 60), rnd.uniform(55, 88), rnd.uniform(14, 21), rnd.choice(GREENS), "rgba(255,255,255,.18)")
+    for i in range(9):
+        a = math.radians(8 + i*164/8); x, y = 600+math.cos(a)*240, 670+math.sin(a)*76
+        front += gyp(x-34, y-20, rnd, 5, 13) + bloom(x, y, 41*rnd.uniform(.9, 1.1), [ROSE, WHITE, CREAM][i % 3], rnd)
+    return t_svg(b + back + urn + front, 35)
+
+def t_strauss():
+    b = shadow(600, 800, 210, 22)
+    for i in range(13): b += f'<path d="M{600+(i-6)*17} 420Q600 600 {600-(i-6)*11} 800" stroke="{GREENS[i % 4]}" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    return t_svg(b + mound(600, 350, 225, 175, [WHITE, LILA, WHITE, CREAM], 37, 24, 47, 95) + ribbon(588, 620, 150), 37)
+
+def t_rose():
+    rnd = random.Random(38); b = shadow(620, 772, 340, 18)
+    b += '<g transform="translate(0 150) rotate(-9 600 480)"><path d="M330 480H985" stroke="#48664f" stroke-width="13" stroke-linecap="round"/>'
+    for x, a, l in [(560, 40, 130), (640, 140, 135), (720, 35, 120), (800, 145, 105)]: b += leaf(x, 480, a, l, 38, "#557461", "rgba(255,255,255,.25)")
+    b += leaf(405, 480, -62, 95, 15, "#6f8f78") + leaf(405, 480, -118, 95, 15, "#6f8f78")
+    b += bloom(345, 480, 100, RED, rnd) + '</g>'
+    return t_svg(b + ribbon(700, 612, 150), 38)
+
+def t_grab():
+    rnd = random.Random(39); b = shadow(560, 790, 330, 26)
+    for i in range(24):
+        a = math.radians(-172 + i*164/23); b += pine(520+math.cos(a)*120, 610+math.sin(a)*40, 520+math.cos(a)*330, 620+math.sin(a)*190, 40+i, 18)
+    for i in range(34):
+        x = 520 + rnd.uniform(-190, 190); h = rnd.uniform(110, 230)*(1-abs(x-520)/420)
+        for k in range(13): b += f'<ellipse cx="{x+rnd.uniform(-7, 7):.1f}" cy="{600-h*k/13:.1f}" rx="6.5" ry="8" fill="{rnd.choice(["#b9839f", "#d3a3ba", "#8f5f7d", "#efe6ea"])}"/>'
+    b += '<path d="M290 610H750Q735 775 640 785H400Q305 775 290 610Z" fill="#77756f"/><path d="M290 610H750L746 640H294Z" fill="#96938c"/><path d="M330 660Q345 750 410 770" stroke="#fff" stroke-width="10" opacity=".12" fill="none"/>'
+    for x in (380, 520, 655):
+        b += f'<ellipse cx="{x}" cy="596" rx="40" ry="46" fill="#5e3a1f"/>'
+        for r in range(4):
+            for c in range(3): b += f'<path d="M{x-30+c*20} {562+r*20}q10 13 20 0" stroke="#9a6b42" stroke-width="4" fill="none"/>'
+    b += '<ellipse cx="920" cy="640" rx="190" ry="210" fill="url(#halo)" opacity=".7"/><path d="M860 560H980L970 785H870Z" fill="#8f1d2a"/><path d="M880 600H960L954 770H886Z" fill="#ff7a4a" opacity=".45"/><path d="M920 640C940 676 936 706 920 716C904 706 900 676 920 640Z" fill="url(#flame)"/><rect x="850" y="535" width="140" height="28" rx="6" fill="#b08a3e"/><path d="M866 535Q920 480 974 535Z" fill="#c9a24f"/>'
+    return t_svg(b, 39)
+
+os.makedirs(os.path.join(OUT, "trauer"), exist_ok=True)
+
 files = {"holzkarte.svg": holzkarte, "holz-laser.svg": holzlaser, "topfpflanzen.svg": topfpflanzen,
-         "geschenkkorb.svg": geschenkkorb, "deko.svg": deko, "trauer.svg": trauer, "feiern.svg": feiern, "geschenke.svg": geschenke}
+         "geschenkkorb.svg": geschenkkorb, "deko.svg": deko, "trauer.svg": trauer, "feiern.svg": feiern, "geschenke.svg": geschenke,
+         "trauer/kranz.svg": t_kranz, "trauer/herz.svg": t_herz, "trauer/gesteck.svg": t_gesteck, "trauer/sarg.svg": t_sarg,
+         "trauer/urne.svg": t_urne, "trauer/strauss.svg": t_strauss, "trauer/rose.svg": t_rose, "trauer/grab.svg": t_grab}
 for n, f in files.items():
     open(os.path.join(OUT, n), "w").write(f())
     print(n, os.path.getsize(os.path.join(OUT, n)))

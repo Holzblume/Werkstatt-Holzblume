@@ -7,6 +7,7 @@ Blumen treffen Holz. Die Webseite der Werkstatt Holzblume in Mering, gebaut mit 
 | Pfad | Inhalt |
 |---|---|
 | `src/pages/index.astro` | Die ganze Seite: Texte, Design und Funktionen |
+| `src/data/trauer.json` | Trauer-Bibliothek: Stücke, Gruppen und Schleifentexte |
 | `public/img/` | Fotos, Illustrationen und das Kranz-Video |
 | `tools/illustrationen.py` | Erzeugt die SVG-Illustrationen neu |
 | `.github/workflows/deploy.yml` | Veröffentlicht die Seite automatisch bei jedem Push auf `main` |
@@ -14,6 +15,7 @@ Blumen treffen Holz. Die Webseite der Werkstatt Holzblume in Mering, gebaut mit 
 ## Häufige Änderungen
 
 - **Strauß der Woche:** In `index.astro` nach `Wildblau` suchen, Name, Text und Preis ändern und das Foto als `public/img/strauss.jpg` ersetzen.
+- **Trauer-Bibliothek:** In `src/data/trauer.json` ein Stück ergänzen oder ändern. Für ein echtes Foto das Bild nach `public/img/trauer/` legen, bei `bild` eintragen, `alt` anpassen und `illustration` auf `false` setzen. Der Preis steht bei `preis`, z. B. `"ab 120 €"`.
 - **Belegte Abhol-Slots sperren:** In `index.astro` die Liste `BLOCKED` ergänzen, z. B. `"2026-12-14 12:30"`.
 - **Abholzeiten:** Holzschild (`Montag`, `Mittwoch`) und im Bestell-Assistenten `slotsFor` und `getDay()` anpassen.
 - **Einmaliger Ausweichtermin:** Variable `EXTRA` (Datum) und der Hinweis mit `id="notice"`.
