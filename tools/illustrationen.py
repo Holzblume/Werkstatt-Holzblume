@@ -95,7 +95,7 @@ def holzkarte():
     b += '<rect x="235" y="320" width="330" height="395" rx="8" fill="none" stroke="#6b3a1c" stroke-width="1.6" stroke-dasharray="2 5" opacity=".7"/>'
     b += LEAF_LOGO(400, 445, 2.2, "#6b3a1c")
     b += '<text x="400" y="590" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="46" fill="#5a2f14">Für Oma Rosi</text>'
-    b += '<text x="400" y="640" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="6" fill="#6b3a1c" opacity=".85">FROHE WEIHNACHTEN</text>'
+    b += '<text x="400" y="640" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="6" fill="#6b3a1c" opacity=".85">VON HERZEN</text>'
     b += '<path d="M330 668h140" stroke="#6b3a1c" stroke-width="1.4" opacity=".6"/>'
     # eucalyptus + cinnamon on table
     b += shadow(610, 830, 140, 18, .5)

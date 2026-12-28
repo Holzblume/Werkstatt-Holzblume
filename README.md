@@ -16,7 +16,8 @@ Blumen treffen Holz. Die Webseite der Werkstatt Holzblume in Mering, gebaut mit 
 
 - **Strauß der Woche:** In `index.astro` nach `Wildblau` suchen, Name, Text und Preis ändern und das Foto als `public/img/strauss.jpg` ersetzen.
 - **Trauer-Bibliothek:** In `src/data/trauer.json` ein Stück ergänzen oder ändern. Für ein echtes Foto das Bild nach `public/img/trauer/` legen, bei `bild` eintragen, `alt` anpassen und `illustration` auf `false` setzen. Der Preis steht bei `preis`, z. B. `"ab 120 €"`.
-- **Trauergalerie, Fotos fertiger Arbeiten:** Foto verkleinert und ohne Standortdaten nach `public/img/trauer/` legen und in `src/data/trauer.json` unter `arbeiten` eintragen: `{ "bild": "trauer/foto1.jpg", "titel": "Kranz in Weiß", "gruppe": "Kränze & Herzen", "alt": "Bildbeschreibung" }`. Der Fotobereich erscheint, sobald ein Eintrag da ist. Keine Namen von Verstorbenen zeigen.
+- **Trauergalerie, Fotos fertiger Arbeiten:** Foto verkleinert und ohne Standortdaten nach `public/img/trauer/` legen und in `src/data/trauer.json` unter `arbeiten` eintragen: `{ "bild": "trauer/foto1.jpg", "titel": "Kranz in Weiß", "gruppe": "Kränze & Herzen", "alt": "Bildbeschreibung" }`. Dazu gehört immer eine kleine Fassung für die Übersicht (etwa 560 px breit) mit der Endung `-k`, z. B. `foto1-k.jpg`. Keine Namen von Verstorbenen zeigen.
+- **Hochzeitsseite:** Kapitel, Texte und Fotos stehen in `src/data/hochzeit.json`, das erste Foto eines Kapitels erscheint groß. Fotos nach `public/img/hochzeit/` legen, dazu eine kleine Fassung mit `-k`. Jeder Bildtitel darf nur einmal vorkommen. Keine Namen von Brautpaaren zeigen.
 - **Belegte Abhol-Slots sperren:** In `index.astro` die Liste `BLOCKED` ergänzen, z. B. `"2026-12-14 12:30"`.
 - **Abholzeiten:** Holzschild (`Montag`, `Mittwoch`) und im Bestell-Assistenten `slotsFor` und `getDay()` anpassen.
 - **Einmaliger Ausweichtermin:** Variable `EXTRA` (Datum) und der Hinweis mit `id="notice"`.

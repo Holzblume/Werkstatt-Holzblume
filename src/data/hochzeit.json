@@ -1,0 +1,72 @@
+{
+  "kapitel": [
+    {
+      "id": "strauss",
+      "knopf": "Brautstrauß",
+      "titel": "Der Strauß",
+      "text": "Rund, locker oder wild: Euer Strauß passt zu Kleid, Jahreszeit und zu euch. Auf Wunsch binden wir passende Anstecker dazu.",
+      "bilder": [
+        { "bild": "hochzeit/strauss-rosen.jpg", "titel": "Rosen und Eukalyptus", "alt": "Brautstrauß mit rosafarbenen Rosen, Schleierkraut und Eukalyptus auf einem Baumstamm" },
+        { "bild": "hochzeit/strauss-pfingstrosen.jpg", "titel": "Weiße Pfingstrosen", "alt": "Brautstrauß aus weißen Pfingstrosen mit weißem Satinband" },
+        { "bild": "hochzeit/strauss-protea.jpg", "titel": "Wilder Strauß mit Protea", "alt": "Brautstrauß mit pinker Protea, Gräsern und Eukalyptus" },
+        { "bild": "hochzeit/strauss-wiese.jpg", "titel": "Strauß wie von der Wiese", "alt": "Bunter Brautstrauß mit Pfingstrose, Clematis, Kamille und Eukalyptus" },
+        { "bild": "hochzeit/strauss-weiss.jpg", "titel": "Weißer Strauß mit Gräsern", "alt": "Brautstrauß in Weiß mit Schleierkraut und feinen Gräsern" },
+        { "bild": "hochzeit/strauss-exotisch.jpg", "titel": "Strauß in Koralle", "alt": "Brautstrauß in Korallentönen mit Rosen, Anthurien und viel Grün" }
+      ]
+    },
+    {
+      "id": "schmuck",
+      "knopf": "Haar & Arm",
+      "titel": "Blüten zum Tragen",
+      "text": "Haarkränze und Armbänder aus frischen oder getrockneten Blüten, abgestimmt auf den Strauß.",
+      "bilder": [
+        { "bild": "hochzeit/haarkranz-weiss.jpg", "titel": "Haarkranz in Weiß und Hellblau", "alt": "Haarkränze mit weißen Rosen, Schleierkraut und hellblauen Blüten" },
+        { "bild": "hochzeit/armband-rose.jpg", "titel": "Blumenarmband mit Rose", "alt": "Blumenarmband mit weißer Rose und Eukalyptus am Handgelenk" },
+        { "bild": "hochzeit/haarkranz-trocken.jpg", "titel": "Haarkranz aus Trockenblumen", "alt": "Haarkranz aus Trockenblumen und Gräsern in Creme und Rosa" }
+      ]
+    },
+    {
+      "id": "trauung",
+      "knopf": "Trauung",
+      "titel": "Der Ort für euer Ja",
+      "text": "Kirche, Garten oder Saal: Wir schmücken Traubogen, Bänke und Stühle mit Blumen, Stoff und Birkenholz.",
+      "bilder": [
+        { "bild": "hochzeit/bogen-birke.jpg", "titel": "Traubogen aus Birke", "alt": "Traubogen aus Birkenstämmen mit weißem Tuch und bunten Blüten im Grünen" },
+        { "bild": "hochzeit/bogen-hortensien.jpg", "titel": "Runder Bogen mit Hortensien", "alt": "Runder Traubogen mit blauen Hortensien und rosafarbenen Rosen auf einer Terrasse" },
+        { "bild": "hochzeit/trauung-kerzen.jpg", "titel": "Trauung bei Kerzenschein", "alt": "Traubereich mit Tüllbahnen, weißen Hortensien und Kerzen in Gläsern" },
+        { "bild": "hochzeit/kirche-rosen.jpg", "titel": "Rosen an der Kirchenbank", "alt": "Rosa und rote Rosen mit Schleifenband an der Kirchenbank" },
+        { "bild": "hochzeit/bogen-pink.jpg", "titel": "Stoffbahnen in Pink und Orange", "alt": "Birkenbogen unter Bäumen mit wehenden Stoffbahnen in Pink und Orange" },
+        { "bild": "hochzeit/trauung-garten.jpg", "titel": "Freie Trauung im Garten", "alt": "Weißer Läufer zwischen Bänken und Pampasgras, dahinter ein Traubogen mit weißem Tuch" },
+        { "bild": "hochzeit/bogen-weiss.jpg", "titel": "Weiße Hortensien mit Tüll", "alt": "Weiße Hortensien und Eukalyptus an einem Bogen mit Tüllbahnen" },
+        { "bild": "hochzeit/stuhl-hortensie.jpg", "titel": "Blaue Hortensien am Stuhl", "alt": "Blaue Hortensien mit Schleierkraut am Stuhl" },
+        { "bild": "hochzeit/trauung-pavillon.jpg", "titel": "Pavillon mit Stoff und Monstera", "alt": "Pavillon aus Holz mit weißem Stoff, Monstera-Blättern und geschmückten Stühlen auf einer Wiese" },
+        { "bild": "hochzeit/trauung-scheune.jpg", "titel": "Trauung in der Halle", "alt": "Traubogen aus Birke mit weißem Stoff, Rosen und Palmblättern in einem Saal" }
+      ]
+    },
+    {
+      "id": "fest",
+      "knopf": "Festtafel",
+      "titel": "Die Tafel",
+      "text": "Von einzelnen Blüten im Glas bis zum großen Gesteck, dazu Kerzen und Vasen.",
+      "bilder": [
+        { "bild": "hochzeit/tisch-tafel.jpg", "titel": "Lange Tafel mit Blüten und Kerzen", "alt": "Lange Holztafel mit Tischläufer, kleinen Vasen, Kerzen und Blütenblättern" },
+        { "bild": "hochzeit/tisch-fruehling.jpg", "titel": "Tafel mit Ranunkeln und Mohn", "alt": "Festtafel mit Ranunkeln, Mohn und Tulpen in kleinen Vasen" },
+        { "bild": "hochzeit/tisch-just-married.jpg", "titel": "Hortensie „Just married“", "alt": "Weiße Hortensie mit kleinem Schriftzug Just married, umgeben von rosafarbenen Blüten" },
+        { "bild": "hochzeit/tisch-hortensie.jpg", "titel": "Violette Hortensien im Glas", "alt": "Violette Hortensien und kleine Blüten in Gläsern mit Spitze auf der Festtafel" },
+        { "bild": "hochzeit/tisch-tropisch.jpg", "titel": "Gesteck mit Palmblättern", "alt": "Flaches Tischgesteck mit Palmblättern und orangefarbenen Blüten" },
+        { "bild": "hochzeit/tisch-ranunkel.jpg", "titel": "Einzelne Blüten im Glas", "alt": "Ranunkel, Kamille und Craspedia in kleinen Glasvasen auf der Festtafel" },
+        { "bild": "hochzeit/tisch-gerbera.jpg", "titel": "Gerbera und Kerzen", "alt": "Gerbera in kleinen Vasen mit Kerzen auf der Festtafel" }
+      ]
+    },
+    {
+      "id": "holz",
+      "knopf": "Holz",
+      "titel": "Holz, das bleibt",
+      "text": "Vasen aus Baumrinde, Namensschilder und Ringscheiben mit eurer Gravur. Eine Erinnerung, die nicht verwelkt.",
+      "bilder": [
+        { "bild": "hochzeit/tisch-rinde.jpg", "titel": "Blüten in der Rindenvase", "alt": "Vase aus Baumrinde mit Nelken und violetten Blüten auf einem Holztisch" },
+        { "bild": "hochzeit/vase-rinde.jpg", "titel": "Vasen aus Baumrinde", "alt": "Zwei Vasen aus Baumrinde mit weißen Blüten und Schleierkraut" }
+      ]
+    }
+  ]
+}
