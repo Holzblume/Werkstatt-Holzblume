@@ -297,6 +297,17 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .lib-head h3{font-size:clamp(1.6rem,3.4vw,2.2rem)}
 .lib-head p{color:var(--muted); margin-top:8px; max-width:38em}
 .lib-filter{margin-bottom:28px}
+.works{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-bottom:56px}
+.works button{position:relative; display:block; width:100%; aspect-ratio:4/5; padding:0; border:0; border-radius:var(--r); overflow:hidden; background:var(--bg-2); cursor:zoom-in}
+.works img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s}
+.works button:hover img{transform:scale(1.04)}
+.works span{position:absolute; left:10px; right:10px; bottom:10px; width:fit-content; max-width:calc(100% - 20px); text-align:left; font:600 .8rem/1.3 var(--body); color:#fff; background:rgba(20,12,8,.65); padding:5px 11px; border-radius:14px}
+.lightbox{max-width:min(920px,94vw); max-height:94vh; max-height:94dvh; padding:0; border:1px solid var(--line); border-radius:var(--r); background:var(--bg-2); color:var(--fg); overflow:auto}
+.lightbox::backdrop{background:rgba(10,6,4,.85)}
+.lightbox img{display:block; margin:0 auto; max-width:100%; max-height:70vh; max-height:70dvh}
+.lightbox div{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:16px 18px}
+.lightbox h3{flex:1 1 100%}
+@media (max-width:860px){.works{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}}
 .chips label{min-height:44px}
 .calm{border-radius:var(--r); padding:48px 28px; text-align:center}
 .calm p{font-family:var(--display); font-style:italic; font-size:clamp(1.3rem,3vw,1.9rem); color:var(--engrave); text-shadow:0 1px 0 rgba(255,255,255,.12), 0 -1px 0 rgba(0,0,0,.35)}
@@ -459,7 +470,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         <a href="#woche" class="jump-card"><span class="eyebrow">Jeden Donnerstag neu</span><strong>Aktionen der Woche</strong><span class="arr" aria-hidden="true">→</span></a>
         <a href="#stoebern" class="jump-card"><span class="eyebrow">Was es sonst gibt</span><strong>Zum Stöbern</strong><span class="arr" aria-hidden="true">→</span></a>
         <a href="#anlaesse" class="jump-card"><span class="eyebrow">Hochzeit, Feiern, Geschenke</span><strong>Für jeden Anlass</strong><span class="arr" aria-hidden="true">→</span></a>
-        <a href="#trauer" class="jump-card"><span class="eyebrow">Kränze, Gestecke, Sarg- und Urnenschmuck</span><strong>Trauerfloristik</strong><span class="arr" aria-hidden="true">→</span></a>
+        <a href="#trauer" class="jump-card"><span class="eyebrow">Kränze, Gestecke, Sarg- und Urnenschmuck</span><strong>Trauergalerie</strong><span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -686,10 +697,20 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
     <div class="wrap">
       <p class="lead2" style="margin:0 0 32px">In schweren Momenten nehmen wir uns Zeit für dich. Wir beraten persönlich und ruhig, auch kurzfristig.</p>
       <div class="calm wood"><p>„Blumen sagen, was Worte nicht können.“</p></div>
-      <div class="lib-head"><h3>Unsere Trauerfloristik</h3><p>Schau dich in Ruhe um. Jedes Stück binden wir nach deinen Wünschen, in Farbe, Größe und Blumen.</p></div>
+      <div class="lib-head"><h3>{trauer.arbeiten.length > 0 ? "Aus unserer Werkstatt" : "Unsere Trauerfloristik"}</h3><p>{trauer.arbeiten.length > 0 ? "Trauerfloristik, die wir schon gebunden haben. " : ""}Schau dich in Ruhe um. Jedes Stück binden wir nach deinen Wünschen, in Farbe, Größe und Blumen.</p></div>
       <div class="chips lib-filter" id="lib-filter" role="group" aria-label="Trauerfloristik filtern">
         {["Alle", ...trauer.gruppen].map((g, i) => <Fragment><input type="radio" name="lib" id={`lib-${i}`} value={i === 0 ? "" : g} checked={i === 0}><label for={`lib-${i}`}>{g}</label></Fragment>)}
       </div>
+      {trauer.arbeiten.length > 0 && <Fragment>
+        <div class="works" id="works">
+          {trauer.arbeiten.map((a) => <button type="button" data-gruppe={a.gruppe} aria-label={`${a.titel} groß ansehen`}><img src={`img/${a.bild}`} alt={a.alt} loading="lazy"><span>{a.titel}</span></button>)}
+        </div>
+        <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+          <img id="lb-img" alt="">
+          <div><h3 id="lb-title"></h3><a class="btn btn-wa btn-sm" id="lb-wa" target="_blank" rel="noopener">So etwas anfragen</a><button class="btn btn-ghost btn-sm" type="button" id="lb-close">Schließen</button></div>
+        </dialog>
+        <div class="lib-head"><h3>Was wir für dich binden</h3></div>
+      </Fragment>}
       <div class="browse" id="lib">
         {trauer.stuecke.map((t) => (
           <article class="card mini" data-gruppe={t.gruppe}>
@@ -739,7 +760,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   </div>
 </footer>
 
-<nav class="bottombar" aria-label="Hauptnavigation"><div class="bb-inner"><a href="#start" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#woche" data-nav="woche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-5 4-6 6-10z"/><path d="M12 13v8"/></svg><span>Aktionen</span></a><a href="#stoebern" data-nav="stoebern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-2 11H6z"/><path d="M9 9l3-5 3 5"/></svg><span>Stöbern</span></a><a href="#anlaesse" data-nav="anlaesse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 3h-3z"/></svg><span>Anlässe</span></a><a href="#trauer" data-nav="trauer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 3 4 5 4 7.2a4 4 0 0 1-8 0C8 8 9.4 6 12 3z"/><path d="M8 17h8v4H8zM12 14v3"/></svg><span>Trauerfloristik</span></a></div></nav>
+<nav class="bottombar" aria-label="Hauptnavigation"><div class="bb-inner"><a href="#start" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#woche" data-nav="woche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-5 4-6 6-10z"/><path d="M12 13v8"/></svg><span>Aktionen</span></a><a href="#stoebern" data-nav="stoebern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-2 11H6z"/><path d="M9 9l3-5 3 5"/></svg><span>Stöbern</span></a><a href="#anlaesse" data-nav="anlaesse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 3h-3z"/></svg><span>Anlässe</span></a><a href="#trauer" data-nav="trauer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 3 4 5 4 7.2a4 4 0 0 1-8 0C8 8 9.4 6 12 3z"/><path d="M8 17h8v4H8zM12 14v3"/></svg><span>Trauergalerie</span></a></div></nav>
 
 <script is:inline>
 (function(){
@@ -980,11 +1001,25 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   /* Trauer-Bibliothek: Filter, Schleifentext wandert in alle Trauer-Anfragen */
   (function(){
     document.getElementById("lib-filter").addEventListener("change", function(e){
-      document.querySelectorAll("#lib .card").forEach(function(c){ c.hidden = !!e.target.value && c.dataset.gruppe !== e.target.value; });
+      document.querySelectorAll("#lib .card, #works button").forEach(function(c){ c.hidden = !!e.target.value && c.dataset.gruppe !== e.target.value; });
     });
+    var wahl = "";
+    function text(t){ return waLink(t + (wahl ? "\nSchleife: „" + wahl + "“" : "") + "\nTag und Ort der Trauerfeier: "); }
+    var lb = document.getElementById("lightbox");
+    if (lb){
+      document.querySelectorAll("#works button").forEach(function(b){ b.addEventListener("click", function(){
+        var im = b.querySelector("img"), t = b.querySelector("span").textContent, big = document.getElementById("lb-img");
+        big.src = im.src; big.alt = im.alt; document.getElementById("lb-title").textContent = t;
+        document.getElementById("lb-wa").href = text("Hallo Silke, in der Trauergalerie gefällt mir: " + t + ". So etwas hätte ich gern.");
+        lb.showModal();
+      }); });
+      document.getElementById("lb-close").addEventListener("click", function(){ lb.close(); });
+      lb.addEventListener("click", function(e){ if (e.target === lb) lb.close(); });
+    }
     function links(schleife){
+      wahl = schleife;
       document.querySelectorAll("a.trauer-wa").forEach(function(a){
-        a.href = waLink(a.dataset.text + (schleife ? "\nSchleife: „" + schleife + "“" : "") + "\nTag und Ort der Trauerfeier: ");
+        a.href = text(a.dataset.text);
       });
     }
     document.getElementById("lib-schleife").addEventListener("change", function(e){ links(e.target.value); });
