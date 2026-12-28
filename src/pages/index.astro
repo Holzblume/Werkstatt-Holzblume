@@ -265,12 +265,13 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .page-head h1{font-size:clamp(2.2rem,5.5vw,3.8rem); margin-top:10px}
 .page-head h1 em{font-style:italic; font-weight:400}
 .bottombar{position:fixed; left:0; right:0; bottom:0; z-index:20; padding:8px max(12px, env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px, env(safe-area-inset-left,0px)); pointer-events:none}
-.bb-inner{pointer-events:auto; max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:6px; border-radius:22px; background:color-mix(in srgb, var(--bg-2) 82%, transparent); backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4); border:1px solid var(--line); box-shadow:0 10px 40px rgba(0,0,0,.3), 0 0 40px color-mix(in srgb, var(--glow) calc(var(--glow-strength)*25%), transparent)}
+.bb-inner{pointer-events:auto; max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) auto; gap:4px; padding:6px; border-radius:22px; background:color-mix(in srgb, var(--bg-2) 82%, transparent); backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4); border:1px solid var(--line); box-shadow:0 10px 40px rgba(0,0,0,.3), 0 0 40px color-mix(in srgb, var(--glow) calc(var(--glow-strength)*25%), transparent)}
 .bb-inner a{display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 4px; border-radius:16px; text-decoration:none; color:var(--muted); font-size:.74rem; font-weight:600; transition:color .2s, background .2s}
 .bb-inner svg{width:22px; height:22px; transition:filter .3s, transform .3s}
 .bb-inner a[aria-current="page"]{color:var(--fg); background:color-mix(in srgb, var(--glow) 16%, transparent)}
 .bb-inner a[aria-current="page"] svg{color:var(--glow); filter:drop-shadow(0 0 8px var(--glow)); transform:translateY(-1px)}
 .bb-inner a:hover{color:var(--fg)}
+@media (max-width:380px){ .bb-inner{gap:0} .bb-inner a{font-size:.68rem; padding-inline:2px} }
 
 .welcome-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:start}
 .lead2{color:var(--muted); font-size:1.08rem; margin-top:16px; max-width:34em}
@@ -738,7 +739,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   </div>
 </footer>
 
-<nav class="bottombar" aria-label="Hauptnavigation"><div class="bb-inner"><a href="#start" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#woche" data-nav="woche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-5 4-6 6-10z"/><path d="M12 13v8"/></svg><span>Aktionen</span></a><a href="#stoebern" data-nav="stoebern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-2 11H6z"/><path d="M9 9l3-5 3 5"/></svg><span>Stöbern</span></a><a href="#anlaesse" data-nav="anlaesse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 3h-3z"/></svg><span>Anlässe</span></a><a href="#trauer" data-nav="trauer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 3 4 5 4 7.2a4 4 0 0 1-8 0C8 8 9.4 6 12 3z"/><path d="M8 17h8v4H8zM12 14v3"/></svg><span>Trauer</span></a></div></nav>
+<nav class="bottombar" aria-label="Hauptnavigation"><div class="bb-inner"><a href="#start" data-nav="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#woche" data-nav="woche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 5 6 10a6 6 0 0 1-12 0c0-5 4-6 6-10z"/><path d="M12 13v8"/></svg><span>Aktionen</span></a><a href="#stoebern" data-nav="stoebern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-2 11H6z"/><path d="M9 9l3-5 3 5"/></svg><span>Stöbern</span></a><a href="#anlaesse" data-nav="anlaesse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 3h-3z"/></svg><span>Anlässe</span></a><a href="#trauer" data-nav="trauer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 3 4 5 4 7.2a4 4 0 0 1-8 0C8 8 9.4 6 12 3z"/><path d="M8 17h8v4H8zM12 14v3"/></svg><span>Trauerfloristik</span></a></div></nav>
 
 <script is:inline>
 (function(){
@@ -949,7 +950,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
     woche: ["Jeden Donnerstag neu", "Aktionen der <em>Woche</em>"],
     stoebern: ["Unser Sortiment", "Zum <em>Stöbern</em>"],
     anlaesse: ["Hochzeit · Feiern · Geschenke", "Für jeden <em>Anlass</em>"],
-    trauer: ["Trauerfloristik", "Abschied <em>in Würde</em>"],
+    trauer: ["Kränze · Gestecke · Sarg- und Urnenschmuck", "Abschied <em>in Würde</em>"],
     impressum: ["Rechtliches", "Impressum"]
   };
   var SUBS = ["hochzeit","feiern","geschenke"];
