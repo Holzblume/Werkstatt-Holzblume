@@ -35,7 +35,6 @@ Wenn `werkstatt-holzblume.de` auf die Seite zeigen soll: Datei `public/CNAME` mi
 
 ## Vor dem offiziellen Start offen
 
-- Impressum: USt-IdNr. oder W-IdNr. ergänzen, falls vorhanden
 - Datenschutzerklärung fachlich prüfen lassen und anpassen, sobald ein neuer Dienst dazukommt
 - AGB und Widerrufsbelehrung
 - Datenschutzerklärung, AGB und Widerrufsbelehrung
