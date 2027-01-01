@@ -13,7 +13,7 @@ const klein = (b) => b.replace(/\.jpg$/, "-k.jpg");
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Werkstatt Holzblume · Blumen & Holz aus Mering</title>
 <meta name="description" content="Sträuße, Kränze und gravierte Holzunikate aus Mering. Auf Bestellung per WhatsApp, Abholung in der Kirchstraße 9.">
-<meta name="theme-color" content="#140d09">
+<meta name="theme-color" content="#3b2419">
 <meta property="og:title" content="Werkstatt Holzblume">
 <meta property="og:description" content="Blumen treffen Holz. Auf Bestellung, von Hand gemacht, Abholung in Mering.">
 <meta property="og:image" content="img/kranz.jpg">
@@ -25,25 +25,25 @@ const klein = (b) => b.replace(/\.jpg$/, "-k.jpg");
 @font-face{font-family:"Figtree"; src:url("fonts/figtree.woff2") format("woff2"); font-weight:300 900; font-style:normal; font-display:swap}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
-<body>
+<body data-view="start">
 <style is:inline>
-/* Layout: Abendlicht in der Werkstatt. Dunkles Nussholz als Grund, alles Wichtige leuchtet (Ambilight) in der Farbe der Jahreszeit.
+/* Layout: Abendlicht in der Werkstatt. Schokobraun als Grund, alles Wichtige leuchtet (Ambilight) in der Farbe der Jahreszeit.
    Eine 1100px-Spalte; Holz-Flächen tragen Inhalte wie gravierte Schilder; Bilder werfen ihr eigenes Licht auf den Grund. */
 :root{
-  /* Fester Abendlicht-Look: immer dunkel, unabhängig von der Geräte-Einstellung */
-  --bg:#140d09; --bg-2:#1c130d; --fg:#f2e7da; --muted:#bfa992; --line:rgba(255,225,190,.12);
-  --wood-a:#4a2e1c; --wood-b:#341f13; --engrave:#f0cf9a; --panel:rgba(30,20,14,.66);
+  /* Fester Look in Schokobraun: immer gleich, unabhängig von der Geräte-Einstellung */
+  --bg:#3b2419; --bg-2:#492e21; --fg:#f9f0e4; --muted:#d8c5ae; --line:rgba(255,225,190,.18);
+  --wood-a:#6e472d; --wood-b:#543423; --engrave:#f0cf9a; --panel:rgba(96,63,46,.5);
   --glow:#e0b44c; --glow-2:#c84a5a; --glow-strength:.6; color-scheme:dark;
   --display:"Fraunces", "Iowan Old Style", Georgia, serif;
   --body:"Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
   --r:18px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#140d09; --bg-2:#1c130d; --fg:#f2e7da; --muted:#bfa992; --line:rgba(255,225,190,.12);
-  --wood-a:#4a2e1c; --wood-b:#341f13; --engrave:#f0cf9a; --panel:rgba(30,20,14,.66); --glow-strength:.6; color-scheme:dark}}
+  --bg:#3b2419; --bg-2:#492e21; --fg:#f9f0e4; --muted:#d8c5ae; --line:rgba(255,225,190,.18);
+  --wood-a:#6e472d; --wood-b:#543423; --engrave:#f0cf9a; --panel:rgba(96,63,46,.5); --glow-strength:.6; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#140d09; --bg-2:#1c130d; --fg:#f2e7da; --muted:#bfa992; --line:rgba(255,225,190,.12);
-  --wood-a:#4a2e1c; --wood-b:#341f13; --engrave:#f0cf9a; --panel:rgba(30,20,14,.66); --glow-strength:.6; color-scheme:dark}
+  --bg:#3b2419; --bg-2:#492e21; --fg:#f9f0e4; --muted:#d8c5ae; --line:rgba(255,225,190,.18);
+  --wood-a:#6e472d; --wood-b:#543423; --engrave:#f0cf9a; --panel:rgba(96,63,46,.5); --glow-strength:.6; color-scheme:dark}
 :root[data-season="fruehling"]{--glow:#f2a6c0; --glow-2:#9fd17a}
 :root[data-season="sommer"]{--glow:#f6c945; --glow-2:#5fc6d8}
 :root[data-season="herbst"]{--glow:#ea8a3f; --glow-2:#b5452b}
@@ -102,10 +102,10 @@ nav.top{display:flex; justify-content:space-between; align-items:center; gap:16p
 .hero h1{font-size:clamp(3rem,8.6vw,6.4rem); letter-spacing:-.025em; line-height:1}
 .hero .lead{margin-top:20px; max-width:31em; color:var(--muted); font-size:1.12rem}
 .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:30px}
-.emblem{position:relative; aspect-ratio:1; max-width:100%; width:min(460px,100%); justify-self:center}
+.emblem{position:relative; aspect-ratio:1; max-width:100%; width:min(210px,100%); justify-self:center}
 .emblem canvas{position:absolute; inset:0; width:100%; height:100%}
-.emblem .halo{position:absolute; inset:18%; border-radius:50%; background:radial-gradient(circle, rgba(255,95,162,.6) 0%, rgba(224,51,122,.28) 45%, transparent 70%); filter:blur(30px); opacity:calc(var(--glow-strength) + .25); animation:breathe 6s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.08); opacity:calc(var(--glow-strength) + .4)}}
+.emblem .halo{position:absolute; inset:18%; border-radius:50%; background:radial-gradient(circle, rgba(255,95,162,.6) 0%, rgba(224,51,122,.28) 45%, transparent 70%); filter:blur(30px); opacity:.25; animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08); opacity:.35}}
 @media (prefers-reduced-motion: reduce){.emblem .halo{animation:none}}
 
 /* Holzschild Abholung */
@@ -239,6 +239,12 @@ legend{font-weight:600; margin-bottom:10px}
 
 /* Hochzeit: ein Kapitel je Station des Tages, großes Bild plus Streifen zum Wischen */
 .scene .wedpic{display:none}
+/* Startseite: das ganze Jahr die Wiese, die anderen Seiten behalten das Jahreszeitenbild */
+.scene .wiese{animation:none; transform:none; transition:none; object-position:50% 62%}
+body[data-view="start"] .scene img[data-s]{opacity:0; transition:none}
+body[data-view="start"] .scene .wiese{opacity:1}
+body[data-view="start"] .scene::after{background:linear-gradient(90deg, rgba(38,22,14,.86) 0%, rgba(38,22,14,.66) 42%, rgba(38,22,14,0) 78%), linear-gradient(0deg, var(--bg) 0%, transparent 26%)}
+@media (max-width:860px){body[data-view="start"] .scene::after{background:linear-gradient(0deg, var(--bg) 0%, rgba(38,22,14,.74) 45%, rgba(38,22,14,.66) 64%, rgba(38,22,14,.12) 80%, rgba(38,22,14,.5) 100%)}}
 body[data-view="hochzeit"] .scene img{display:none}
 body[data-view="hochzeit"] .scene .wedpic{display:block; opacity:1; object-position:50% 50%; animation:none; transform:none}
 body[data-view="hochzeit"] .spill{display:none}
@@ -406,7 +412,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
 @media (max-width:600px){ .week{grid-template-columns:1fr} }
 @media (max-width:860px){
   .hero-grid,.config,.pickup-row{grid-template-columns:1fr}
-  .emblem{width:min(340px,100%); order:-1}
+  .emblem{width:130px; order:-1}
   .week,.steps{grid-template-columns:1fr}
   .week .ambi{aspect-ratio:4/3}
   .occ{grid-template-columns:1fr 1fr}
@@ -437,6 +443,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
     <img src="img/fruehling.jpg" data-s="fruehling" alt="" loading="lazy">
     <img src="img/sommer.jpg" data-s="sommer" alt="" loading="lazy">
     <img src="img/herbst.jpg" data-s="herbst" alt="" loading="lazy">
+    <img class="wiese" src="img/wiese.webp" alt="" fetchpriority="high">
     <img class="wedpic" id="wedpic" data-src="img/hochzeit/bogen-hortensien.jpg" alt="">
   </div>
   <div class="spill" aria-hidden="true">
@@ -448,7 +455,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   <div class="wrap">
     <nav class="top">
       <a class="brand" href="#start">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 69Q51 82 48 93" stroke="#e85d97" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M50 70C45 60 26 46 14 35Q12 27 18 24Q19 16 27 16Q30 9 38 12Q43 8 46 13L50 22L54 13Q57 8 62 12Q70 9 73 16Q81 16 82 24Q88 27 86 35C74 46 55 60 50 70Z" fill="#ff6fa8"/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24.7 5.6C23 6 21.9 7 20.3 9.5C19.4 11.1 19.2 11.3 18 11.5C17.7 11.6 17.2 11.7 17 11.7C16.8 11.8 16.3 11.9 15.9 12C15.5 12 15 12.1 14.8 12.2C14.6 12.3 14.2 12.4 13.9 12.5C11.9 13.1 9.7 14.7 8.8 16C8.8 16.2 8.6 16.5 8.4 16.7C6.8 19.2 6.8 21.9 8.4 24.9C9.2 26.2 9.8 27.1 11.7 29.2C12.5 30.2 15.6 33.2 16.3 33.8C16.6 34.1 17.6 35 18.1 35.5C18.3 35.6 18.6 35.9 18.8 36.1C19.2 36.4 20.1 37.2 21 38C21.3 38.3 21.8 38.8 22 38.9C23 39.7 23.8 40.5 24.5 41.3C24.8 41.6 25.7 42.6 26.4 43.4C26.6 43.6 26.9 43.9 27.1 44.1C27.2 44.3 27.6 44.7 28 45.1C29 46.2 29.8 47.1 30.1 47.6C30.3 47.8 30.6 48.3 30.8 48.5C31 48.7 31.3 49.2 31.5 49.5C31.7 49.8 31.9 50.2 32 50.4C33 51.9 34.1 54.3 34.4 55.6C34.5 55.9 34.6 56.3 34.6 56.5C34.7 56.9 34.8 57.3 34.9 58.5C35.1 59.7 34.9 62.2 34.7 63.4C34.6 63.6 34.5 64 34.5 64.3C34.3 65.3 33.9 67 33.7 67.7C33.6 67.9 33.5 68.3 33.4 68.6C33.4 68.8 33.3 69.2 33.2 69.4C33.1 69.6 33 70 32.9 70.3C32.7 70.9 32.1 72.6 31.9 73.4C31.4 74.6 31.2 75.2 31.1 75.4C31 75.5 30.9 75.8 30.8 76.1C30.6 76.4 30.3 77 30.1 77.4C29.9 77.9 29.5 78.7 29.3 79.3C29 79.8 28.5 80.8 28.2 81.4C28 81.9 27.5 82.9 27.2 83.5C26.6 84.7 26.4 85.2 26 85.7C25.7 86.2 25.5 86.7 25.3 87.2C25.2 87.4 25.1 87.6 25 87.8C24.9 87.9 24.7 88.3 24.4 88.6C24.2 88.9 23.9 89.3 23.8 89.5C23.7 89.7 23.5 90 23.4 90.2C23.3 90.4 23 90.8 22.9 91.1C22.8 91.3 22.5 91.8 22.3 92.2C20.8 95.1 22.2 94.5 24.4 91.3C24.5 91.1 24.8 90.8 25 90.7C25.6 90.1 26.3 89.3 27.8 87.1C28 86.9 28.3 86.5 28.4 86.3C28.6 86.1 28.8 85.8 28.9 85.6C29 85.4 29.2 85 29.4 84.9C29.5 84.7 29.9 84.2 30.2 83.7C30.7 82.9 31.6 81.7 32.2 80.7C32.4 80.4 32.7 80 32.8 79.8C33 79.6 33.3 79.2 33.5 78.9C33.7 78.6 34 78.2 34.1 78C34.3 77.8 34.6 77.4 34.8 77.1C35.3 76.3 36.1 75.3 36.6 74.6C36.9 74.3 37.2 73.9 37.3 73.7C37.8 73.2 38.1 72.8 38.7 72.1C39.1 71.8 39.6 71.2 39.9 70.9C40.7 69.9 41.2 69.4 43.8 67C44.9 66.1 46.3 64.9 47 64.5C48 63.7 48.3 63.5 48.8 63.2C51.2 61.8 53.4 61 55.9 60.8C56.2 60.7 56.7 60.7 57 60.6C57.7 60.5 58.3 60.5 58.9 60.6C59.5 60.8 59.5 60.8 61.2 60.9C62.7 61 62.9 61 63.6 61.1C63.8 61.2 64.2 61.2 64.4 61.3C64.7 61.3 65 61.3 65.1 61.3C65.1 61.4 65.5 61.4 65.8 61.4C66.2 61.5 66.7 61.6 66.9 61.6C67.2 61.7 67.7 61.8 68.1 61.8C68.9 61.9 69.2 62 71.4 62.4C72.4 62.6 73.2 62.8 73.6 62.8C74.5 62.9 76 63.1 76.7 63.1C77.9 63.3 81.7 63.2 82.7 63.1C84.5 62.7 84.8 62.7 85.6 62.4C86 62.2 86.6 62 86.9 62C87.6 61.7 88.8 61.1 89.3 60.7C91.8 58.7 93.2 56.2 93.3 53.8C93.4 52.5 93.3 52 92.5 51.1C91.7 50.1 91.4 49.4 91.2 48.3C91.1 47.9 91 47.6 91 47.5C90.9 47.2 90.7 45.7 90.6 45.3C90.6 45.2 90.6 44.8 90.5 44.5C90.4 44.2 90.3 43.7 90.2 43.3C89.8 41 89 39.7 87 38.3C84.5 36.5 83.3 34.8 81.2 30.3C80.9 29.8 80.7 29.2 80.7 29.1C80.6 29.1 80.4 28.7 80.2 28.2C80 27.8 79.8 27.2 79.6 27C77.5 22.2 75.3 20.1 72.2 20C70.1 19.9 68.5 19.4 67.6 18.6C67.4 18.4 67.1 18.2 66.9 18C66.8 17.9 66.4 17.6 66.1 17.3C64.6 15.9 64.5 15.8 63.9 15.5C62.2 14.7 60.9 15.2 58.9 17.2C58.1 18 58 18 57.8 18C57.6 17.9 57.5 17.4 57.6 16.7C57.9 14.6 57.5 12.5 56.6 11C56.1 10.4 54.4 8.6 54 8.4C52 7.5 50 7 48.3 6.9C47.8 6.8 47.1 6.8 46.7 6.8C45.8 6.7 41.9 6.8 40.9 6.9C40.6 6.9 40.2 6.9 40.1 6.9C39.9 6.9 39.6 7 39.5 7C38.5 7.1 36.4 7.3 35.6 7.2C33.4 7.1 32.1 6.9 31.5 6.7C31.2 6.7 30 6.4 29.5 6.3C29.4 6.3 29.2 6.3 29 6.2C28.8 6.2 28.4 6.1 28.2 6C27.9 6 27.5 5.9 27.2 5.8C26.4 5.6 25.4 5.5 24.7 5.6M25 8.3C24.3 8.5 23.9 9 22.9 10.5C21.9 12 20.8 13.1 20 13.5C19.7 13.6 19.2 13.9 19.1 14C18.3 14.5 17.4 14.8 15.8 15.1C15.4 15.2 14.9 15.3 14.7 15.3C14.5 15.4 14.2 15.4 14 15.5C11.8 15.8 10 17.3 9.7 19C9.3 20.9 10.6 24 12.9 26.4C13.1 26.6 13.5 27.1 13.7 27.3C14.3 28.2 15.4 29.2 16.6 30.3C17.9 31.4 19 32.5 19.6 33.1C20.1 33.6 20.2 33.7 20.9 34.2C20.9 34.2 21.2 34.4 21.4 34.6C21.6 34.9 22 35.2 22.3 35.4C22.8 35.7 23 35.9 24 37C24.7 37.6 25.4 38.3 25.7 38.5C26.2 39 28.2 41 28.8 41.7C30.6 43.7 31.2 44.4 32.4 46.2C34.6 49.4 36.5 53.4 37 55.8C37 56.1 37.1 56.6 37.2 56.9C37.6 58.6 37.7 62 37.3 63.5C37.3 63.6 37.2 63.9 37.1 64.3C36.6 66.1 37.5 65.4 38.5 62.9C38.6 62.7 38.9 62.1 39.1 61.7C39.5 60.9 40 59.7 40.6 58.5C40.8 58.1 41 57.6 41.1 57.3C41.3 57.1 41.5 56.5 41.8 56C42 55.5 42.3 54.8 42.5 54.4C42.7 54 42.9 53.6 43 53.4C43.1 53.1 43.3 52.7 43.4 52.3C43.6 52 43.9 51.4 44.1 51C44.3 50.5 44.5 50 44.6 49.8C44.7 49.6 44.8 49.3 44.9 49.2C45 49 45.2 48.5 45.5 48C45.7 47.5 46 46.8 46.2 46.5C46.4 46.1 46.6 45.7 46.7 45.6C46.8 45.2 48.8 41.2 49.4 40C50 38.8 50.8 37.1 51.3 36C51.5 35.4 52 34.4 52.3 33.9C53 32.7 53.4 33.2 52.9 34.7C52.8 34.9 52.7 35.4 52.6 35.8C52.4 36.6 52.2 37.1 51.2 39.6C51 40.1 50.8 40.7 50.5 41.4C50.3 41.9 50.1 42.6 49.9 43.2C49.8 43.4 49.7 43.7 49.6 44C49.5 44.2 49.4 44.5 49.3 44.6C49.3 44.7 49.1 45.1 49 45.4C48.8 46.1 48.3 47.2 48.3 47.4C48.2 47.4 48.1 47.7 48 47.9C47.6 49 46.9 50.6 46.4 51.4C46.2 51.9 46 52.3 46 52.4C46 52.4 45.5 53.3 45 54.5C43.6 57.2 43.4 57.5 42.6 59.3C41.9 60.7 41.5 61.5 41.2 61.9C41.2 62.1 41 62.4 40.9 62.6C40.7 62.9 40.5 63.3 40.4 63.5C40.3 63.7 39.9 64.4 39.6 64.9C39.3 65.5 39 66.1 38.9 66.2C38.9 66.3 38.6 66.9 38.3 67.4C38 67.9 37.7 68.5 37.6 68.7C37.5 68.9 37.4 69.2 37.3 69.4C37.2 69.6 37 70 36.9 70.3C36.2 71.7 36.4 71.7 37.5 70.3C42.4 63.8 46.9 60.5 52.3 59.3C52.6 59.2 53 59.1 53.2 59C53.6 58.9 54.6 58.7 55.4 58.6C55.8 58.6 56.4 58.5 56.8 58.5C57.6 58.4 60.7 58.4 61.4 58.5C61.6 58.5 62.2 58.6 62.8 58.6C64.5 58.8 65.6 58.9 66.4 59C66.9 59.1 67.5 59.2 68 59.2C68.4 59.3 69.1 59.4 69.5 59.4C70.4 59.6 71.9 59.8 72.5 59.8C72.7 59.9 73.1 59.9 73.3 60C73.6 60.1 75.7 60.3 76.4 60.4C76.6 60.4 77 60.4 77.3 60.5C80.1 60.9 83.7 60.6 85.5 59.8C86.9 59.2 87.9 58.4 88.8 57.3C89.5 56.4 90.3 54.7 90.6 53.7C90.8 52.6 90.7 52 90 50.9C89.5 50.1 89.3 49.9 89.1 49.4C89 49.1 88.9 48.8 88.8 48.7C88.6 48.2 88.2 46.5 88 45.1C87.7 43 86.7 41.2 85 39.9C82.1 37.6 81.3 36.5 79.6 32.1C78.8 30 78.4 29.2 77.6 27.5C75.6 23.4 74.7 22.5 72.4 22.3C69.8 22 67.7 21 65.3 18.8C65.1 18.6 64.8 18.4 64.6 18.2C64.4 18.1 64.1 17.9 64 17.8C62 16.1 59.4 18.4 56.5 24.1C55.6 25.9 55.5 26.1 55.2 26C55 25.9 55 25.1 55.2 24.1C55.3 24 55.4 23.5 55.4 23C55.6 22.1 55.6 21.7 55.8 21C55.8 20.7 55.9 20.1 55.9 19.6C55.9 19.2 56 18.5 56 18.1C56.1 16.4 56.1 15.2 55.8 14.4C55.2 11.9 53 9.8 50.3 9C50 8.9 49.7 8.9 49.6 8.8C48.6 8.4 43.4 8.4 41.3 8.9C41 8.9 40.5 9 40.3 9C40 9 39.6 9.1 39.4 9.1C39.1 9.1 38.6 9.2 38.3 9.2C38 9.3 37.5 9.3 37.2 9.4C37 9.4 36.5 9.5 36.2 9.5C35.9 9.5 35.5 9.6 35.3 9.6C33.9 9.8 31.6 9.6 30.4 9.3C30.2 9.2 29.8 9.1 29.5 9.1C29.3 9 28.9 8.9 28.5 8.8C26.9 8.2 25.6 8.1 25 8.3" fill="#ff5aa8" stroke="#ff5aa8" stroke-width="2.5" stroke-linejoin="round" fill-rule="evenodd"/></svg>
         Werkstatt Holzblume
       </a>
       <a class="btn btn-wa btn-sm wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich möchte gern etwas bestellen.">WhatsApp</a>
@@ -459,7 +466,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
     </div>
     <div class="hero-grid" id="hero-start">
       <div>
-        <p class="eyebrow" id="season-label">Winter in der Werkstatt</p>
+        <p class="eyebrow">Floristik und Holz aus Mering</p>
         <h1 style="margin-top:14px">Wo Blumen<br>auf Holz <em>treffen.</em></h1>
         <p class="lead">Sträuße, Kränze und Holzarbeiten aus Mering. Auf Bestellung und von Hand gemacht.</p>
         <div class="cta-row">
@@ -488,8 +495,8 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         <p class="eyebrow">Abholung · eingraviert</p>
         <dl>
           <dt>Ort</dt><dd>Kirchstraße 9, Mering</dd>
-          <dt>Montag</dt><dd>12:00 – 16:00 Uhr</dd>
-          <dt>Mittwoch</dt><dd>12:00 – 16:00 Uhr</dd>
+          <dt>Dienstag</dt><dd>9:00 – 13:00 Uhr</dd>
+          <dt>Donnerstag</dt><dd>14:00 – 18:00 Uhr</dd>
         </dl>
         <p class="note">Kein Ladengeschäft, alles auf Bestellung. Lieferung in Ausnahmefällen auf Anfrage.</p>
       </div>
@@ -525,7 +532,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
       <ol class="steps">
         <li><span class="ring" aria-hidden="true">1</span><div><h3>Aussuchen</h3><p>Aus „Diese Woche“ oder als Wunschstrauß.</p></div></li>
         <li><span class="ring" aria-hidden="true">2</span><div><h3>Per WhatsApp anfragen</h3><p>Silke bestätigt Preis und Termin.</p></div></li>
-        <li><span class="ring" aria-hidden="true">3</span><div><h3>Abholen</h3><p>Mo oder Mi in der Kirchstraße 9.</p></div></li>
+        <li><span class="ring" aria-hidden="true">3</span><div><h3>Abholen</h3><p>Di oder Do in der Kirchstraße 9.</p></div></li>
       </ol>
     </div>
   </section>
@@ -575,7 +582,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         <div class="pcopy">
           <div class="pstep on" data-i="0"><p class="tag">Strauß der Woche</p><h2 class="pname">Wildblau.</h2><p class="plead">Locker und wild gebunden. Wie ein Winterhimmel über dem Feld.</p></div>
           <div class="pstep" data-i="1"><p class="tag">Was drin ist</p><ul class="pfacts"><li><b>Hortensie</b> in zartem Blau</li><li><b>Weiße Blüten</b> und hellblaue Sternchen</li><li><b>Eukalyptus</b> und Gräser</li></ul></div>
-          <div class="pstep" data-i="2"><p class="tag">Deiner für</p><p class="pprice">ab 39 €</p><p class="plead">Abholung Montag oder Mittwoch in Mering.</p><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich hätte gern den Strauß der Woche (Strauß Wildblau).">Strauß anfragen</a></div>
+          <div class="pstep" data-i="2"><p class="tag">Deiner für</p><p class="pprice">ab 39 €</p><p class="plead">Abholung Dienstag oder Donnerstag in Mering.</p><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich hätte gern den Strauß der Woche (Strauß Wildblau).">Strauß anfragen</a></div>
           <div class="pdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
         </div>
       </div>
@@ -620,7 +627,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
         <ul>
           <li>Frische Kiefer und Tanne aus der Region</li>
           <li>Farben, Größe und Schmuck nach Wunsch</li>
-          <li>Abholung Montag oder Mittwoch in Mering</li>
+          <li>Abholung Dienstag oder Donnerstag in Mering</li>
         </ul>
         <div class="cta-row"><a class="btn btn-wa wa" href="https://wa.me/491777492410" target="_blank" rel="noopener" data-text="Hallo Silke, ich hätte gern einen Kranz. Können wir über Größe und Farben sprechen?">Kranz anfragen</a></div>
       </div>
@@ -933,19 +940,18 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   /* Emblem: Blüte aus Holzscheiben, Blütenblätter leuchten in der Saisonfarbe */
   var fc = document.getElementById("flower"), fx = fc.getContext("2d"), FW = 0;
   function sizeFlower(){ var r = fc.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); FW = r.width; fc.width = FW*dpr; fc.height = FW*dpr; fx.setTransform(dpr,0,0,dpr,0,0); }
-  /* Emblem: schlichtes Ginkgoblatt in Pink, eine ruhige Form, schwingt kaum merklich */
-  var LEAF = new Path2D("M50 70C45 60 26 46 14 35Q12 27 18 24Q19 16 27 16Q30 9 38 12Q43 8 46 13L50 22L54 13Q57 8 62 12Q70 9 73 16Q81 16 82 24Q88 27 86 35C74 46 55 60 50 70Z");
+  /* Emblem: Ginkgoblatt aus dem Briefkopf (Logo nachgezeichnet), schwingt kaum merklich */
+  var LEAF = new Path2D("M24.7 5.6C23 6 21.9 7 20.3 9.5C19.4 11.1 19.2 11.3 18 11.5C17.7 11.6 17.2 11.7 17 11.7C16.8 11.8 16.3 11.9 15.9 12C15.5 12 15 12.1 14.8 12.2C14.6 12.3 14.2 12.4 13.9 12.5C11.9 13.1 9.7 14.7 8.8 16C8.8 16.2 8.6 16.5 8.4 16.7C6.8 19.2 6.8 21.9 8.4 24.9C9.2 26.2 9.8 27.1 11.7 29.2C12.5 30.2 15.6 33.2 16.3 33.8C16.6 34.1 17.6 35 18.1 35.5C18.3 35.6 18.6 35.9 18.8 36.1C19.2 36.4 20.1 37.2 21 38C21.3 38.3 21.8 38.8 22 38.9C23 39.7 23.8 40.5 24.5 41.3C24.8 41.6 25.7 42.6 26.4 43.4C26.6 43.6 26.9 43.9 27.1 44.1C27.2 44.3 27.6 44.7 28 45.1C29 46.2 29.8 47.1 30.1 47.6C30.3 47.8 30.6 48.3 30.8 48.5C31 48.7 31.3 49.2 31.5 49.5C31.7 49.8 31.9 50.2 32 50.4C33 51.9 34.1 54.3 34.4 55.6C34.5 55.9 34.6 56.3 34.6 56.5C34.7 56.9 34.8 57.3 34.9 58.5C35.1 59.7 34.9 62.2 34.7 63.4C34.6 63.6 34.5 64 34.5 64.3C34.3 65.3 33.9 67 33.7 67.7C33.6 67.9 33.5 68.3 33.4 68.6C33.4 68.8 33.3 69.2 33.2 69.4C33.1 69.6 33 70 32.9 70.3C32.7 70.9 32.1 72.6 31.9 73.4C31.4 74.6 31.2 75.2 31.1 75.4C31 75.5 30.9 75.8 30.8 76.1C30.6 76.4 30.3 77 30.1 77.4C29.9 77.9 29.5 78.7 29.3 79.3C29 79.8 28.5 80.8 28.2 81.4C28 81.9 27.5 82.9 27.2 83.5C26.6 84.7 26.4 85.2 26 85.7C25.7 86.2 25.5 86.7 25.3 87.2C25.2 87.4 25.1 87.6 25 87.8C24.9 87.9 24.7 88.3 24.4 88.6C24.2 88.9 23.9 89.3 23.8 89.5C23.7 89.7 23.5 90 23.4 90.2C23.3 90.4 23 90.8 22.9 91.1C22.8 91.3 22.5 91.8 22.3 92.2C20.8 95.1 22.2 94.5 24.4 91.3C24.5 91.1 24.8 90.8 25 90.7C25.6 90.1 26.3 89.3 27.8 87.1C28 86.9 28.3 86.5 28.4 86.3C28.6 86.1 28.8 85.8 28.9 85.6C29 85.4 29.2 85 29.4 84.9C29.5 84.7 29.9 84.2 30.2 83.7C30.7 82.9 31.6 81.7 32.2 80.7C32.4 80.4 32.7 80 32.8 79.8C33 79.6 33.3 79.2 33.5 78.9C33.7 78.6 34 78.2 34.1 78C34.3 77.8 34.6 77.4 34.8 77.1C35.3 76.3 36.1 75.3 36.6 74.6C36.9 74.3 37.2 73.9 37.3 73.7C37.8 73.2 38.1 72.8 38.7 72.1C39.1 71.8 39.6 71.2 39.9 70.9C40.7 69.9 41.2 69.4 43.8 67C44.9 66.1 46.3 64.9 47 64.5C48 63.7 48.3 63.5 48.8 63.2C51.2 61.8 53.4 61 55.9 60.8C56.2 60.7 56.7 60.7 57 60.6C57.7 60.5 58.3 60.5 58.9 60.6C59.5 60.8 59.5 60.8 61.2 60.9C62.7 61 62.9 61 63.6 61.1C63.8 61.2 64.2 61.2 64.4 61.3C64.7 61.3 65 61.3 65.1 61.3C65.1 61.4 65.5 61.4 65.8 61.4C66.2 61.5 66.7 61.6 66.9 61.6C67.2 61.7 67.7 61.8 68.1 61.8C68.9 61.9 69.2 62 71.4 62.4C72.4 62.6 73.2 62.8 73.6 62.8C74.5 62.9 76 63.1 76.7 63.1C77.9 63.3 81.7 63.2 82.7 63.1C84.5 62.7 84.8 62.7 85.6 62.4C86 62.2 86.6 62 86.9 62C87.6 61.7 88.8 61.1 89.3 60.7C91.8 58.7 93.2 56.2 93.3 53.8C93.4 52.5 93.3 52 92.5 51.1C91.7 50.1 91.4 49.4 91.2 48.3C91.1 47.9 91 47.6 91 47.5C90.9 47.2 90.7 45.7 90.6 45.3C90.6 45.2 90.6 44.8 90.5 44.5C90.4 44.2 90.3 43.7 90.2 43.3C89.8 41 89 39.7 87 38.3C84.5 36.5 83.3 34.8 81.2 30.3C80.9 29.8 80.7 29.2 80.7 29.1C80.6 29.1 80.4 28.7 80.2 28.2C80 27.8 79.8 27.2 79.6 27C77.5 22.2 75.3 20.1 72.2 20C70.1 19.9 68.5 19.4 67.6 18.6C67.4 18.4 67.1 18.2 66.9 18C66.8 17.9 66.4 17.6 66.1 17.3C64.6 15.9 64.5 15.8 63.9 15.5C62.2 14.7 60.9 15.2 58.9 17.2C58.1 18 58 18 57.8 18C57.6 17.9 57.5 17.4 57.6 16.7C57.9 14.6 57.5 12.5 56.6 11C56.1 10.4 54.4 8.6 54 8.4C52 7.5 50 7 48.3 6.9C47.8 6.8 47.1 6.8 46.7 6.8C45.8 6.7 41.9 6.8 40.9 6.9C40.6 6.9 40.2 6.9 40.1 6.9C39.9 6.9 39.6 7 39.5 7C38.5 7.1 36.4 7.3 35.6 7.2C33.4 7.1 32.1 6.9 31.5 6.7C31.2 6.7 30 6.4 29.5 6.3C29.4 6.3 29.2 6.3 29 6.2C28.8 6.2 28.4 6.1 28.2 6C27.9 6 27.5 5.9 27.2 5.8C26.4 5.6 25.4 5.5 24.7 5.6M25 8.3C24.3 8.5 23.9 9 22.9 10.5C21.9 12 20.8 13.1 20 13.5C19.7 13.6 19.2 13.9 19.1 14C18.3 14.5 17.4 14.8 15.8 15.1C15.4 15.2 14.9 15.3 14.7 15.3C14.5 15.4 14.2 15.4 14 15.5C11.8 15.8 10 17.3 9.7 19C9.3 20.9 10.6 24 12.9 26.4C13.1 26.6 13.5 27.1 13.7 27.3C14.3 28.2 15.4 29.2 16.6 30.3C17.9 31.4 19 32.5 19.6 33.1C20.1 33.6 20.2 33.7 20.9 34.2C20.9 34.2 21.2 34.4 21.4 34.6C21.6 34.9 22 35.2 22.3 35.4C22.8 35.7 23 35.9 24 37C24.7 37.6 25.4 38.3 25.7 38.5C26.2 39 28.2 41 28.8 41.7C30.6 43.7 31.2 44.4 32.4 46.2C34.6 49.4 36.5 53.4 37 55.8C37 56.1 37.1 56.6 37.2 56.9C37.6 58.6 37.7 62 37.3 63.5C37.3 63.6 37.2 63.9 37.1 64.3C36.6 66.1 37.5 65.4 38.5 62.9C38.6 62.7 38.9 62.1 39.1 61.7C39.5 60.9 40 59.7 40.6 58.5C40.8 58.1 41 57.6 41.1 57.3C41.3 57.1 41.5 56.5 41.8 56C42 55.5 42.3 54.8 42.5 54.4C42.7 54 42.9 53.6 43 53.4C43.1 53.1 43.3 52.7 43.4 52.3C43.6 52 43.9 51.4 44.1 51C44.3 50.5 44.5 50 44.6 49.8C44.7 49.6 44.8 49.3 44.9 49.2C45 49 45.2 48.5 45.5 48C45.7 47.5 46 46.8 46.2 46.5C46.4 46.1 46.6 45.7 46.7 45.6C46.8 45.2 48.8 41.2 49.4 40C50 38.8 50.8 37.1 51.3 36C51.5 35.4 52 34.4 52.3 33.9C53 32.7 53.4 33.2 52.9 34.7C52.8 34.9 52.7 35.4 52.6 35.8C52.4 36.6 52.2 37.1 51.2 39.6C51 40.1 50.8 40.7 50.5 41.4C50.3 41.9 50.1 42.6 49.9 43.2C49.8 43.4 49.7 43.7 49.6 44C49.5 44.2 49.4 44.5 49.3 44.6C49.3 44.7 49.1 45.1 49 45.4C48.8 46.1 48.3 47.2 48.3 47.4C48.2 47.4 48.1 47.7 48 47.9C47.6 49 46.9 50.6 46.4 51.4C46.2 51.9 46 52.3 46 52.4C46 52.4 45.5 53.3 45 54.5C43.6 57.2 43.4 57.5 42.6 59.3C41.9 60.7 41.5 61.5 41.2 61.9C41.2 62.1 41 62.4 40.9 62.6C40.7 62.9 40.5 63.3 40.4 63.5C40.3 63.7 39.9 64.4 39.6 64.9C39.3 65.5 39 66.1 38.9 66.2C38.9 66.3 38.6 66.9 38.3 67.4C38 67.9 37.7 68.5 37.6 68.7C37.5 68.9 37.4 69.2 37.3 69.4C37.2 69.6 37 70 36.9 70.3C36.2 71.7 36.4 71.7 37.5 70.3C42.4 63.8 46.9 60.5 52.3 59.3C52.6 59.2 53 59.1 53.2 59C53.6 58.9 54.6 58.7 55.4 58.6C55.8 58.6 56.4 58.5 56.8 58.5C57.6 58.4 60.7 58.4 61.4 58.5C61.6 58.5 62.2 58.6 62.8 58.6C64.5 58.8 65.6 58.9 66.4 59C66.9 59.1 67.5 59.2 68 59.2C68.4 59.3 69.1 59.4 69.5 59.4C70.4 59.6 71.9 59.8 72.5 59.8C72.7 59.9 73.1 59.9 73.3 60C73.6 60.1 75.7 60.3 76.4 60.4C76.6 60.4 77 60.4 77.3 60.5C80.1 60.9 83.7 60.6 85.5 59.8C86.9 59.2 87.9 58.4 88.8 57.3C89.5 56.4 90.3 54.7 90.6 53.7C90.8 52.6 90.7 52 90 50.9C89.5 50.1 89.3 49.9 89.1 49.4C89 49.1 88.9 48.8 88.8 48.7C88.6 48.2 88.2 46.5 88 45.1C87.7 43 86.7 41.2 85 39.9C82.1 37.6 81.3 36.5 79.6 32.1C78.8 30 78.4 29.2 77.6 27.5C75.6 23.4 74.7 22.5 72.4 22.3C69.8 22 67.7 21 65.3 18.8C65.1 18.6 64.8 18.4 64.6 18.2C64.4 18.1 64.1 17.9 64 17.8C62 16.1 59.4 18.4 56.5 24.1C55.6 25.9 55.5 26.1 55.2 26C55 25.9 55 25.1 55.2 24.1C55.3 24 55.4 23.5 55.4 23C55.6 22.1 55.6 21.7 55.8 21C55.8 20.7 55.9 20.1 55.9 19.6C55.9 19.2 56 18.5 56 18.1C56.1 16.4 56.1 15.2 55.8 14.4C55.2 11.9 53 9.8 50.3 9C50 8.9 49.7 8.9 49.6 8.8C48.6 8.4 43.4 8.4 41.3 8.9C41 8.9 40.5 9 40.3 9C40 9 39.6 9.1 39.4 9.1C39.1 9.1 38.6 9.2 38.3 9.2C38 9.3 37.5 9.3 37.2 9.4C37 9.4 36.5 9.5 36.2 9.5C35.9 9.5 35.5 9.6 35.3 9.6C33.9 9.8 31.6 9.6 30.4 9.3C30.2 9.2 29.8 9.1 29.5 9.1C29.3 9 28.9 8.9 28.5 8.8C26.9 8.2 25.6 8.1 25 8.3");
   function drawFlower(t){
     var s = FW; if (!s) { if (!reduce) requestAnimationFrame(drawFlower); return; }
     fx.clearRect(0,0,s,s);
     var k = s/100, sway = reduce ? 0 : Math.sin(t/2600)*.035;
     fx.save();
-    fx.translate(50*k, 92*k); fx.rotate(sway); fx.translate(-50*k, -92*k);
-    fx.translate(11*k, 10*k); fx.scale(k*.78, k*.78);
-    fx.strokeStyle = "#e85d97"; fx.lineWidth = 2.2; fx.lineCap = "round";
-    fx.beginPath(); fx.moveTo(50, 69); fx.quadraticCurveTo(51, 82, 48, 93); fx.stroke();
-    fx.shadowColor = "rgba(255,95,162,.6)"; fx.shadowBlur = 9*k;
-    fx.fillStyle = "#ff6fa8"; fx.fill(LEAF);
+    fx.translate(24*k, 92*k); fx.rotate(sway); fx.translate(-24*k, -92*k);
+    fx.translate(6*k, 6*k); fx.scale(k*.88, k*.88);
+    fx.fillStyle = "#ff5aa8";
+    fx.shadowColor = "rgba(40,18,10,.75)"; fx.shadowBlur = 7*k; fx.fill(LEAF, "evenodd");
+    fx.shadowBlur = 0; fx.fill(LEAF, "evenodd");
     fx.restore();
     if (!reduce) requestAnimationFrame(drawFlower);
   }
@@ -954,13 +960,11 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
   window.addEventListener("resize", sizeFlower);
 
   /* Jahreszeiten */
-  var labels = {winter:"Winter in der Werkstatt", fruehling:"Frühling in der Werkstatt", sommer:"Sommer in der Werkstatt", herbst:"Herbst in der Werkstatt"};
   document.querySelectorAll(".seasons button").forEach(function(btn){
     btn.addEventListener("click", function(){
       var s = btn.dataset.s;
       if (s === "winter") document.documentElement.removeAttribute("data-season"); else document.documentElement.setAttribute("data-season", s);
       document.querySelectorAll(".seasons button").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      document.getElementById("season-label").textContent = labels[s];
       document.querySelectorAll(".scene img, .spill img").forEach(function(im){ im.classList.toggle("on", im.dataset.s === s); });
       if (reduce) drawFlower(0);
     });
@@ -1016,7 +1020,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
     });
   })();
 
-  /* Prototyp Abhol-Slot: nächste Mo/Mi, Halbstunden-Slots, einige belegt */
+  /* Prototyp Abhol-Slot: nächste Di/Do, Halbstunden-Slots, einige belegt */
   (function(){
     var PROD = ["Strauß der Woche „Wildblau“", "Gravierte Holzkarte", "Wunschstrauß (Details per WhatsApp)"];
     var WD = ["So","Mo","Di","Mi","Do","Fr","Sa"];
@@ -1024,12 +1028,14 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
     function iso(x){ return x.getFullYear() + "-" + String(x.getMonth()+1).padStart(2,"0") + "-" + String(x.getDate()).padStart(2,"0"); }
     var EXTRA = "2026-12-12";
     if (iso(new Date()) > EXTRA){ var nt = document.getElementById("notice"); if (nt) nt.hidden = true; }
-    /* Tage ohne Abholung, z. B. Feiertage. 6.1. = Heilige Drei Könige (Bayern) */
-    var CLOSED = ["2027-01-06"];
+    /* Abholzeiten: Wochentag (0 = So, 2 = Di, 4 = Do) und Stunden von/bis. Ebenfalls auf dem Holzschild oben ändern. */
+    var HOURS = {2:[9,13], 4:[14,18]};
+    /* Tage ohne Abholung, z. B. Feiertage in Bayern: Christi Himmelfahrt, Fronleichnam */
+    var CLOSED = ["2027-05-06", "2027-05-27"];
     var days = [], d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + 1);
-    while (days.length < 4){ if (CLOSED.indexOf(iso(d)) < 0 && (d.getDay() === 1 || d.getDay() === 3 || iso(d) === EXTRA)) days.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    while (days.length < 4){ if (CLOSED.indexOf(iso(d)) < 0 && (HOURS[d.getDay()] || iso(d) === EXTRA)) days.push(new Date(d)); d.setDate(d.getDate() + 1); }
     function label(x){ return WD[x.getDay()] + ", " + x.getDate() + "." + (x.getMonth()+1) + "."; }
-    function slotsFor(x){ var s = [], from = iso(x) === EXTRA ? 9*60 : 12*60, to = iso(x) === EXTRA ? 12*60 : 16*60; for (var m = from; m < to; m += 30) s.push(Math.floor(m/60) + ":" + (m%60 ? "30" : "00")); return s; }
+    function slotsFor(x){ var s = [], h = iso(x) === EXTRA ? [9,12] : HOURS[x.getDay()], from = h[0]*60, to = h[1]*60; for (var m = from; m < to; m += 30) s.push(Math.floor(m/60) + ":" + (m%60 ? "30" : "00")); return s; }
     /* Belegte Slots pflegt Silke hier, Format "JJJJ-MM-TT HH:MM" (später eigene Datei) */
     var BLOCKED = [];
     /* Sträuße brauchen mindestens 24 Stunden Vorlauf */
@@ -1250,7 +1256,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:12px 24px; flex-wr
     svg += '<path d="M78 128 L100 165 L122 128 Z" fill="#d9b98f" stroke="#7a4a2a" stroke-width="1.2"/><path d="M90 140h20" stroke="#7a4a2a" stroke-width="1"/>';
     document.getElementById("bq").innerHTML = svg;
     document.getElementById("bqglow").style.background = "radial-gradient(circle, " + p[0] + ", " + p[1] + " 50%, transparent 72%)";
-    var text = "Hallo Silke, ich hätte gern einen Wunschstrauß:\nStil: " + state.stil + "\nFarbe: " + state.farbe + "\nBudget: " + state.budget + "\nAbholung: Montag oder Mittwoch";
+    var text = "Hallo Silke, ich hätte gern einen Wunschstrauß:\nStil: " + state.stil + "\nFarbe: " + state.farbe + "\nBudget: " + state.budget + "\nAbholung: Dienstag oder Donnerstag";
     document.getElementById("msg").textContent = text;
     document.getElementById("wa-cfg").href = waLink(text);
   }
