@@ -19,7 +19,8 @@ Blumen treffen Holz. Die Webseite der Werkstatt Holzblume in Mering, gebaut mit 
 - **Trauergalerie, Fotos fertiger Arbeiten:** Foto verkleinert und ohne Standortdaten nach `public/img/trauer/` legen und in `src/data/trauer.json` unter `arbeiten` eintragen: `{ "bild": "trauer/foto1.jpg", "titel": "Kranz in Weiß", "gruppe": "Kränze & Herzen", "alt": "Bildbeschreibung" }`. Dazu gehört immer eine kleine Fassung für die Übersicht (etwa 560 px breit) mit der Endung `-k`, z. B. `foto1-k.jpg`. Keine Namen von Verstorbenen zeigen.
 - **Hochzeitsseite:** Kapitel, Texte und Fotos stehen in `src/data/hochzeit.json`, das erste Foto eines Kapitels erscheint groß. Fotos nach `public/img/hochzeit/` legen, dazu eine kleine Fassung mit `-k`. Jeder Bildtitel darf nur einmal vorkommen. Keine Namen von Brautpaaren zeigen.
 - **Belegte Abhol-Slots sperren:** In `index.astro` die Liste `BLOCKED` ergänzen, z. B. `"2026-12-14 12:30"`.
-- **Abholzeiten:** Holzschild (`Montag`, `Mittwoch`) und im Bestell-Assistenten `slotsFor` und `getDay()` anpassen.
+- **Kopfbild der Startseite:** `public/img/wiese.webp` ersetzen (ganzjährig; die übrigen Seiten zeigen das Jahreszeitenbild).
+- **Abholzeiten:** Holzschild (`Dienstag`, `Donnerstag`) und im Bestell-Assistenten `HOURS` anpassen, dazu die Texte mit „Dienstag oder Donnerstag“ bzw. „Di oder Do“. Feiertage unter `CLOSED` eintragen.
 - **Einmaliger Ausweichtermin:** Variable `EXTRA` (Datum) und der Hinweis mit `id="notice"`.
 
 ## Lokal ansehen
